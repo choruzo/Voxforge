@@ -27,7 +27,7 @@ from voxforge.engines.base import (
     SynthesisRequest,
     ValidationError,
 )
-from voxforge.engines.rust_pocket import RustPocketEngine
+from voxforge.engines.rust_pocket import RustPocketEngine, validate_internal_voice_url
 from voxforge.voices.catalog import (
     CASTILIAN_24L_WEIGHTS_SHA256,
     VoiceCompatibilityError,
@@ -248,10 +248,18 @@ def test_idle_timeout_stops_worker_cleanly(tmp_path: Path) -> None:
     [
         "https://evil.example/a.safetensors",
         "http://169.254.169.254/internal/voices/a.safetensors",
+        "http://[2001:db8::1]:1234/internal/voices/a.safetensors",
+        "http://user:pass@127.0.0.1:1234/internal/voices/a.safetensors",
+        "http://user@[::1]:1234/internal/voices/a.safetensors",
         "http://127.0.0.1:1234/internal/voices/../evil.safetensors",
+        "http://[::1]:1234/internal/voices/../evil.safetensors",
         "http://127.0.0.1:1234/internal/voices/sub/a.safetensors",
         "http://127.0.0.1:1234/internal/voices/a.txt",
         "http://127.0.0.1:1234/other/a.safetensors",
+        "http://127.0.0.1:1234/internal/voices/a.safetensors?x=1",
+        "http://127.0.0.1:1234/internal/voices/a.safetensors#frag",
+        "http://[::1]:1234/internal/voices/a.safetensors?x=1",
+        "http://[::1]:1234/internal/voices/a.safetensors#frag",
     ],
 )
 def test_engine_rejects_untrusted_voice_url(tmp_path: Path, voice_url: str) -> None:
@@ -266,6 +274,36 @@ def test_engine_rejects_untrusted_voice_url(tmp_path: Path, voice_url: str) -> N
 
     asyncio.run(_run())
     assert not _events(config), "invalid voice_url must be rejected before requesting the worker"
+
+
+@pytest.mark.parametrize(
+    "voice_url",
+    [
+        "http://127.0.0.1:1234/internal/voices/a.safetensors",
+        "http://localhost:1234/internal/voices/a.safetensors",
+        "http://[::1]:1234/internal/voices/a.safetensors",
+    ],
+)
+def test_validate_internal_voice_url_accepts_loopback_variants(voice_url: str) -> None:
+    validate_internal_voice_url(voice_url)
+
+
+def test_engine_accepts_ipv6_loopback_voice_url(tmp_path: Path) -> None:
+    _settings, engine, config = _make_engine(
+        tmp_path,
+        config_overrides={"pcm_delay_s": 0.0, "chunks": 1, "chunk_size": 1200},
+    )
+    ipv6_voice_url = "http://[::1]:1234/internal/voices/alba.safetensors"
+
+    async def _run() -> None:
+        chunks = await _collect(engine, _request(voice_url=ipv6_voice_url))
+        assert chunks and chunks[0].data[:4] == b"RIFF"
+        await engine.close()
+
+    asyncio.run(_run())
+    request_lines = [line for line in _events(config) if line.startswith("request_start")]
+    assert len(request_lines) == 1
+    assert f"voice_url={ipv6_voice_url}" in request_lines[0]
 
 
 def test_engine_clients_ignore_environment_proxy(

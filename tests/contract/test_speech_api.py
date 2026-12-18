@@ -30,10 +30,23 @@ FIXTURE_WORKER = Path(__file__).resolve().parents[1] / "fixtures" / "fake_pocket
 MODELS = ("castilian-24l", "castilian-24l-q8", "castilian-24l-q8_0")
 
 
-def _free_port() -> int:
-    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as sock:
-        sock.bind(("127.0.0.1", 0))
+def _free_port(host: str = "127.0.0.1") -> int:
+    family = socket.AF_INET6 if ":" in host else socket.AF_INET
+    with socket.socket(family, socket.SOCK_STREAM) as sock:
+        if family == socket.AF_INET6:
+            sock.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
+        sock.bind((host, 0))
         return int(sock.getsockname()[1])
+
+
+def _ipv6_loopback_available() -> bool:
+    try:
+        with socket.socket(socket.AF_INET6, socket.SOCK_STREAM) as sock:
+            sock.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 1)
+            sock.bind(("::1", 0))
+    except OSError:
+        return False
+    return True
 
 
 def _write_fake_worker(tmp_path: Path) -> Path:
@@ -76,6 +89,7 @@ def _make_engine(
     drain_timeout_s: float = 5.0,
     idle_timeout_s: float = 0.0,
     voice_manifest_path: Path | None = None,
+    host: str = "127.0.0.1",
 ) -> tuple[Settings, RustPocketEngine, Path]:
     tmp_path.mkdir(parents=True, exist_ok=True)
     binary = _write_fake_worker(tmp_path)
@@ -94,6 +108,7 @@ def _make_engine(
     voice_state = tmp_path / "alba.safetensors"
     voice_state.write_bytes(b"fake-castilian-24l-voice-state")
     settings = Settings(
+        host=host,
         artifacts_dir=tmp_path,
         default_model="castilian-24l",
         default_voice="alba",
@@ -121,12 +136,12 @@ def _make_engine(
 
 
 @contextlib.contextmanager
-def _run_app(app: FastAPI) -> Iterator[str]:
-    port = _free_port()
+def _run_app(app: FastAPI, host: str = "127.0.0.1") -> Iterator[str]:
+    port = _free_port(host)
     server = uvicorn.Server(
         uvicorn.Config(
             app,
-            host="127.0.0.1",
+            host=host,
             port=port,
             log_level="warning",
             access_log=False,
@@ -134,11 +149,12 @@ def _run_app(app: FastAPI) -> Iterator[str]:
     )
     thread = threading.Thread(target=server.run, daemon=True)
     thread.start()
-    base_url = f"http://127.0.0.1:{port}"
+    host_for_url = f"[{host}]" if ":" in host else host
+    base_url = f"http://{host_for_url}:{port}"
     deadline = time.monotonic() + 5.0
     while time.monotonic() < deadline:
         try:
-            response = httpx.get(f"{base_url}/health", timeout=0.2)
+            response = httpx.get(f"{base_url}/health", timeout=0.2, trust_env=False)
             if response.status_code == 200:
                 break
         except httpx.HTTPError:
@@ -429,6 +445,56 @@ def test_malicious_host_header_cannot_inject_voice_url(tmp_path: Path) -> None:
     request_lines = [line for line in events if line.startswith("request_start")]
     assert len(request_lines) == 1
     expected = f"voice_url=http://127.0.0.1:{app_port}/internal/voices/roberto.safetensors"
+    assert expected in request_lines[0]
+    assert "evil.attacker.com" not in request_lines[0]
+
+
+@pytest.mark.skipif(not _ipv6_loopback_available(), reason="IPv6 loopback is unavailable")
+@pytest.mark.parametrize("malicious_host", [None, "evil.attacker.com:9999"])
+def test_ipv6_loopback_host_derives_bracketed_voice_url(
+    tmp_path: Path,
+    malicious_host: str | None,
+) -> None:
+    from voxforge.voices.catalog import VoiceEntry
+
+    settings, engine, config = _make_engine(
+        tmp_path,
+        host="::1",
+        config_overrides={"pcm_delay_s": 0.0, "chunks": 1, "chunk_size": 1200},
+    )
+    catalog = VoiceCatalog(
+        artifacts_dir=settings.artifacts_dir,
+        enable_cloning=settings.enable_voice_cloning,
+    )
+    catalog.add(
+        VoiceEntry(
+            voice_id="roberto",
+            model_id="castilian-24l",
+            model_weights_sha256=CASTILIAN_24L_WEIGHTS_SHA256,
+            license="CC-BY-4.0",
+            source="test/second-voice.wav",
+            voice_state_path=tmp_path / "roberto.safetensors",
+        )
+    )
+    registry = EngineRegistry()
+    registry.register(engine, models=MODELS)
+    registry.set_default_model("castilian-24l")
+    app = create_app(settings, registry=registry, catalog=catalog)
+    with _run_app(app, host="::1") as base_url:
+        app_port = int(base_url.rsplit(":", 1)[1])
+        headers = {"Host": malicious_host} if malicious_host is not None else None
+        response = httpx.post(
+            f"{base_url}/v1/audio/speech",
+            json=_speech_payload(voice="roberto"),
+            headers=headers,
+            timeout=10.0,
+        )
+        assert response.status_code == 200, response.text
+        assert response.content[:4] == b"RIFF"
+    events = _events(config)
+    request_lines = [line for line in events if line.startswith("request_start")]
+    assert len(request_lines) == 1
+    expected = f"voice_url=http://[::1]:{app_port}/internal/voices/roberto.safetensors"
     assert expected in request_lines[0]
     assert "evil.attacker.com" not in request_lines[0]
 
