@@ -1,10 +1,12 @@
 # Hito M1 — Plan del prototipo CPU de síntesis castellana
 
 Estado: **EN CURSO — autorizado el 2026-12-18 (ver
-[ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md)).** M0 quedó
-formalmente cerrado (`M0-T6 PASS`, `Q-001`..`Q-008` resueltas) y M1 se ejecuta en la
-rama `m1/cpu-prototype`. Duración orientativa: 5–8 jornadas efectivas (estimación, no
-compromiso).
+[ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md)); M1-T1 y M1-T2
+ejecutados, M1 ABIERTO y pendiente de escucha humana `M1-AC-10` y auditoría
+independiente `M1-T3`.** M0 quedó formalmente cerrado (`M0-T6 PASS`,
+`Q-001`..`Q-008` resueltas) y M1 se ejecuta en la rama `m1/cpu-prototype`. Duración
+orientativa: 5–8 jornadas efectivas (estimación, no compromiso). Ver resultados
+exactos de M1-T2 en [§11](#11-estado-de-ejecución-m1-t2-2026-12-18).
 
 ## 1. Objetivo
 
@@ -196,3 +198,74 @@ M1 se cierra solo si:
 4. `docs/project_status.md` refleja resultados, limitaciones y riesgos residuales.
 5. Gemini 4 Carbon revisa y Neon aprueba el cierre y autoriza M2. El implementador no
    se autoconcede el cierre.
+
+## 11. Estado de ejecución M1-T2 (2026-12-18)
+
+**M1 sigue ABIERTO.** M1-T2 ejecutó los tests de integración reales, el corpus, el
+benchmark reproducible `M1-E01` (`run_id` `2026-12-18T13-43-40Z`), la evaluación
+auxiliar Voxmancer/acústica y el pack de escucha ciega. Evidencia principal:
+
+- Informe generado desde JSON: [benchmarks/m1/m1_report.md](../benchmarks/m1/m1_report.md).
+- Run: `docs/benchmarks/m1/M1-E01/2026-12-18T13-43-40Z/{fingerprint.json,results.jsonl,warmups.jsonl,summary.json,quality_summary.json}`.
+- Hoja ciega: [benchmarks/m1/human_listening_sheet.md](../benchmarks/m1/human_listening_sheet.md)
+  (`pendiente_escucha_humana`); muestras y clave ciega solo en
+  `artifacts/m1/listening_pack/` (`blind_key.json` fuera de `docs/`).
+- Tests reales: `tests/integration/test_rust_worker_real.py`; scripts
+  `tools/bench/{run_m1,score_m1,report_m1,m1_common,python_ref_m1}.py`; corpus
+  `tools/bench/phrases_m1.json` y diccionario configurable
+  `tools/bench/m1_custom_dictionary.json`.
+
+Resumen exacto medido en `summary.json` / `quality_summary.json` (`212` filas
+medidas: `200` warm + `6` cold + `6` referencia Python; `21` warmups aparte):
+
+- Castilian 24L Q8_0 (`n=60`, 12 frases, 4 hilos): `internal_rtf` mediana
+  `0.345499` (`internal_rtfx` `2.894363`), `wall_rtf` mediana `0.343470` (IQR
+  `0.013096`, bootstrap IC95 `[0.339217, 0.347823]`), `weighted_rtf` `0.345985`,
+  `ttfa_s` mediana `0.260502` / p95 `0.419292`, `P01_S_CAST` p50 TTFA `0.238960 s`
+  (objetivo ≤2,0 s cumplido), peak RSS `1748.31 MB`, hilos reales 20–21.
+- Castilian 24L FP32 (`n=30`, 6 core): `internal_rtf` `0.855851`, `wall_rtf`
+  `0.847737`, `weighted_rtf` `0.849119`, `ttfa_s` `0.337460`, peak RSS `2579.05 MB`.
+- Spanish 6L Q8_0 (`n=30`, 6 core): `internal_rtf` `0.147328`, `wall_rtf`
+  `0.148827`, `ttfa_s` `0.094701`, peak RSS `631.32 MB`.
+- Barrido de hilos Q8_0 (core): `wall_rtf` mediana `0.545154` (1), `0.381538` (2),
+  `0.350273` (4); hilos reales 17–21.
+- Frío `cold_uncontrolled` (`n=3`): Castilian 24L Q8 `load_time_s` `0.989466`,
+  `voice_state_time_s` `0.027239`, primer `ttfa_s` `0.391016`, primer `wall_rtf`
+  `0.388706`; Spanish 6L Q8 `0.335547`, `0.009600`, `0.200197`, `0.176675`.
+- Referencia auxiliar Python FP32 (Q-003, `n=6` = 3 reps P01/P02): `wall_rtf`
+  mediana `1.146301`, `ttfa_s` `0.783998`, peak RSS `2933.62 MB`, `internal_rtf =
+  null` (`not_supported`).
+- `text_norm` OFF vs ON (7 frases pareadas): ΔWER (OFF−ON) `0.134331` IC95
+  `[0.061654, 0.211905]`; ΔCER `0.058389` IC95 `[-0.001363, 0.132743]` (cruza 0);
+  `P02_S_TECH` WER OFF `0.815789` → ON `0.784211` (reducción relativa `0.039`).
+- Q8_0 vs FP32 (6 core): ΔWER `0.003367` IC95 `[0.0, 0.007071]`; ΔCER `0.004139`
+  IC95 `[0.000208, 0.008145]`; acústica: Δduración mediana `0.0 s`, Δ`mean_volume`
+  `+0.5 dB`, Δ`max_volume` `-0.1 dB`, `0` clips y `0` silencios anómalos en ambos.
+- Verificación real: 165 muestras HTTP con primer chunk antes de completar y
+  cabeceras streaming coherentes (delta máx `0.010739 s`); PCM OK (`ttfa 0.233187 s`);
+  cancelación `0.032032 s` y `0` huérfanos; `slow-reader` con timeout observado
+  `21.6037 s` (drain 0,5 s, métrica +1, siguiente petición `1.357840 s`, mismo PID);
+  offline `strace`: `0` conexiones externas; `233` WAV validados (24 kHz mono s16le,
+  RMS no nulo).
+- Retro-transcripción auxiliar (212 muestras): WER/CER corpus Q8 `0.398000`/
+  `0.344232`, `text_norm` OFF `0.618100`/`0.503037`, FP32 `0.392070`/`0.324597`,
+  Spanish 6L `0.386784`/`0.320968`.
+
+Criterios `M1-AC` al cierre de M1-T2 (ver tabla detallada en el informe):
+
+- `M1-AC-01..05`, `M1-AC-07..09`: evidencia automática en verde.
+- `M1-AC-06`: **objetivo auxiliar no alcanzado** en `P02_S_TECH` (WER ON `0.784211`,
+  ≤0,30/≥50 % no cumplido); se documenta y queda pendiente revisar `text_norm`/causa
+  ASR y la escucha humana.
+- `M1-AC-10`: **`pendiente_escucha_humana`** (hoja y pack listos; no se inventan
+  puntuaciones).
+- `M1-AC-11`: **no cumple en perfil eco Spanish 6L Q8_0** (`631.32 MB` > 600 MB);
+  Castilian 24L Q8 (`1748.31 MB`), API (`83.21 MB`) y `MemAvailable` mínimo
+  (`2821.4 MB`) cumplen. Se documenta sin cambiar el umbral.
+- `M1-AC-12`: **`pendiente_auditoría_M1-T3`**; el implementador no concede el cierre de M1.
+
+Trazabilidad: `summary.json → post_run_refresh` registra el refresco posterior al
+primer run (probe `slow-reader` con warmup para no disparar el watchdog antes del
+primer chunk y referencia Python auxiliar con 3 reps exactas). Límites: frío
+`cold_uncontrolled`; `voice_state_time_s = null` en warm (`not_separated_in_serve`);
+RAPL no legible → `energy_j = null`, `energy_reason = "no_permission"`.

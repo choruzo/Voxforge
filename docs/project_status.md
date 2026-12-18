@@ -10,8 +10,12 @@ completadas (`M0-T4 PASS_WITH_MINOR_NOTES`, `M0-T5` remediación F-01..F-09,
 `0001`..`0004` en estado `Aceptado`). Resultados M0 clasificados como exploratorios.
 **M1-T1:** implementación base, manifiestos/instalador verificable, `text_norm`
 desacoplado, adaptador Rust, API/CLI y tests unitarios/de contrato **completados y
-en verde**; pendiente de revisión/auditoría. M1-T2 no iniciado; M1 no cerrado ni
-aprobado.
+en verde**; pendiente de revisión/auditoría. **M1-T2:** tests de integración reales,
+corpus de 12 frases, benchmark reproducible `M1-E01` (`run_id`
+`2026-12-18T13-43-40Z`), evaluación auxiliar Voxmancer/acústica y pack de escucha
+ciega **ejecutados**; `M1-AC-10` queda `pendiente_escucha_humana`, la auditoría
+independiente `M1-T3` está pendiente y **M1 sigue abierto y no aprobado** (ver
+[3.3](#33-m1-t2--integración-real-benchmark-y-evaluación-2026-12-18)).
 
 **Rama de trabajo activa:** `m1/cpu-prototype` (creada desde el estado final aceptado
 de `m0/research-architecture`). `main` intacto en
@@ -166,6 +170,84 @@ Entregables añadidos en la rama `m1/cpu-prototype`:
     s16le válido. Las cifras de este smoke son solo comprobación de funcionamiento y
     no sustituyen al protocolo M1-T2.
 
+### 3.3. M1-T2 — integración real, benchmark y evaluación (2026-12-18)
+
+Estado: **entregables ejecutados y medidos; M1 ABIERTO / pendiente de auditoría
+independiente `M1-T3` y de escucha humana `M1-AC-10`.** Todas las cifras siguientes
+proceden de `docs/benchmarks/m1/M1-E01/2026-12-18T13-43-40Z/{fingerprint,summary,quality_summary}.json`
+y del informe generado automáticamente
+[`docs/benchmarks/m1/m1_report.md`](benchmarks/m1/m1_report.md); no se copian a mano
+al informe.
+
+Entregables añadidos en `m1/cpu-prototype`:
+
+- `tests/integration/test_rust_worker_real.py`: tests marcados `integration` con
+  worker Rust real (`serve --quantize` y FP32), Castilian 24L Q8_0/FP32 y Spanish
+  6L Q8_0, CLI real `voxforge synth`, validación `ffprobe`/`ffmpeg volumedetect` de
+  WAV/PCM, streaming/TTFA (`byte > 44` WAV, `byte > 0` PCM), `X-Voxforge-TTFA-Ms`,
+  cabecera WAV streaming coherente, backpressure `slow-reader`, cancelación por
+  desconexión con latencia y cero huérfanos, y offline estricto con `strace` +
+  `HF_HUB_OFFLINE=1` + proxies inválidos. (8 tests, verdes en la puerta final.)
+- `tools/bench/phrases_m1.json` (12 frases con `id`, `category`, `raw_text`,
+  `spoken_reference`, `subset` core/ablation, incluida `P12_LONG_FORM` diseñada para
+  >25 s de audio y fragmentación a 50 tokens) y
+  `tools/bench/m1_custom_dictionary.json` (diccionario configurable para P11).
+- `tools/bench/run_m1.py` (runner reproducible, fingerprint sanitizado sin UUID raíz,
+  warmups aparte, 5 reps, semilla 1234, bootstrap 1000/20261218, energía
+  `null`/`no_permission`), `tools/bench/score_m1.py` (CrispASR + Cohere Nano Q4_K
+  solo lectura, WER/CER, comparaciones pareadas bootstrap, diagnóstico acústico y
+  pack ciego), `tools/bench/report_m1.py` y `tools/bench/m1_common.py` /
+  `python_ref_m1.py`.
+- `docs/benchmarks/m1/M1-E01/2026-12-18T13-43-40Z/`: `fingerprint.json`,
+  `results.jsonl` (212 filas medidas), `warmups.jsonl` (21 calentamientos
+  excluidos), `summary.json`, `quality_summary.json`. WAVs y pack ciego fuera de
+  Git bajo `artifacts/m1/E01/2026-12-18T13-43-40Z/` y
+  `artifacts/m1/listening_pack/` (18 muestras `SAMPLE_01.wav`..`SAMPLE_18.wav`,
+  clave solo en `artifacts/m1/listening_pack/blind_key.json`).
+- `docs/benchmarks/m1/human_listening_sheet.md`: hoja ciega en español con estados
+  `pendiente_escucha_humana` y columnas vacías (sin puntuaciones inventadas).
+- `src/voxforge/text_norm/rules.py` + `tests/unit/test_text_norm.py`: correcciones
+  mínimas descubiertas por el corpus (`14:30 h`, `la versión v2.14.3`,
+  `capítulo IV`, `Carlos III`, `Isabel II`) con tests golden nuevos.
+
+Resultados clave medidos (run `2026-12-18T13-43-40Z`, `elapsed_s = 1384.329`):
+
+| Medida | Valor medido (JSON) |
+|---|---|
+| Castilian 24L Q8_0 (`n=60`, 12 frases, 4 hilos) | `internal_rtf` mediana `0.345499` (`internal_rtfx` `2.894363`), `wall_rtf` mediana `0.343470` (IQR `0.013096`, IC95 bootstrap `[0.339217, 0.347823]`), `weighted_rtf` `0.345985`, `ttfa_s` mediana `0.260502`/p95 `0.419292`, `P01_S_CAST` p50 TTFA `0.238960 s` (≤ 2,0 s), peak RSS `1748.31 MB`, hilos reales 20–21 |
+| Castilian 24L FP32 (`n=30`, 6 frases core) | `internal_rtf` mediana `0.855851`, `wall_rtf` mediana `0.847737`, `weighted_rtf` `0.849119`, `ttfa_s` mediana `0.337460`, peak RSS `2579.05 MB` |
+| Spanish 6L Q8_0 eco (`n=30`, 6 frases core) | `internal_rtf` mediana `0.147328`, `wall_rtf` mediana `0.148827`, `ttfa_s` mediana `0.094701`, peak RSS **`631.32 MB`** |
+| Barrido de hilos Q8_0 (core `P01/P02/P12`) | `wall_rtf` mediana: 1 hilo `0.545154`, 2 hilos `0.381538`, 4 hilos `0.350273`; hilos reales 17–21 según `RAYON_NUM_THREADS` |
+| Frío `cold_uncontrolled` (`n=3` cada uno) | Castilian 24L Q8: `load_time_s` `0.989466`, `voice_state_time_s` `0.027239`, primer `ttfa_s` `0.391016`, primer `wall_rtf` `0.388706`; Spanish 6L Q8: `0.335547`, `0.009600`, `0.200197`, `0.176675` |
+| Referencia auxiliar Python FP32 (Q-003, `n=6`: 3 reps P01/P02) | `wall_rtf` mediana `1.146301`, `ttfa_s` `0.783998`, peak RSS `2933.62 MB`, `internal_rtf = null` (`not_supported`) |
+| Retro-transcripción auxiliar (212 muestras) | WER/CER corpus: Castilian 24L Q8 `0.398000`/`0.344232`; `text_norm` OFF `0.618100`/`0.503037`; FP32 `0.392070`/`0.324597`; Spanish 6L Q8 `0.386784`/`0.320968` |
+| `text_norm` OFF vs ON (7 frases pareadas, bootstrap por frase) | ΔWER (OFF−ON) medio `0.134331` IC95 `[0.061654, 0.211905]`; ΔCER medio `0.058389` IC95 `[-0.001363, 0.132743]` (cruza 0); `P02_S_TECH` WER OFF `0.815789` → ON `0.784211` (reducción 3,9 %) |
+| Q8_0 vs FP32 (6 frases core) | ΔWER (Q8−FP32) `0.003367` IC95 `[0.0, 0.007071]`; ΔCER `0.004139` IC95 `[0.000208, 0.008145]`; diagnóstico acústico: Δduración mediana `0.0 s`, Δ`mean_volume` `+0.5 dB`, Δ`max_volume` `-0.1 dB`, 0 clips y 0 silencios anómalos en ambos |
+| Verificación runtime | streaming 165 muestras HTTP: 100 % primer chunk antes de completar y cabeceras WAV coherentes, delta máx cabecera TTFA-cliente `0.010739 s`; PCM OK; cancelación `0.032032 s` y 0 huérfanos; `slow-reader` timeout observado `21.6037 s` (drain 0,5 s), métrica de error +1, siguiente petición OK, mismo PID; offline `strace`: 0 líneas `connect()` externas; 233 WAV validados (24 kHz mono s16le, RMS no nulo) |
+
+Anomalías y límites observados (no ocultados):
+
+- **`M1-AC-06` no alcanzado:** WER auxiliar de `P02_S_TECH` ON `0.784211` (objetivo
+  ≤0,30 o reducción ≥50 % frente a M0); la mejora pareada global en 7 frases sí es
+  positiva (IC95 WER excluye 0), pero la causa TTS/ASR en `S_TECH` sigue sin
+  aislarse y requiere escucha humana y revisión de `text_norm`/ASR.
+- **`M1-AC-11` no cumple en el perfil eco 6L Q8_0:** peak RSS medido `631.32 MB`
+  (>600 MB); Castilian 24L Q8 `1748.31 MB` (≤2 GB), API `83.21 MB` (<200 MB) y
+  `MemAvailable` mínimo `2821.4 MB` (≥1 GiB) sí cumplen. No se altera el umbral.
+- **`M1-AC-10` pendiente de escucha humana:** ASR auxiliar, diagnóstico acústico y
+  pack ciego listo; hoja vacía en `pendiente_escucha_humana`; no se ha inventado
+  ninguna puntuación.
+- **Auditoría independiente `M1-T3` pendiente:** `M1-AC-12` queda pendiente de
+  auditoría; el implementador no concede el cierre de M1.
+- **Trazabilidad del run:** tras la primera ejecución se corrigieron dos detalles
+  de procedimiento con el código final (`slow-reader` con warmup previo para no
+  disparar el watchdog antes del primer chunk, y referencia Python auxiliar con
+  exactamente 3 repeticiones), y su refresco queda declarado en
+  `summary.json → post_run_refresh`; los WAV se revalidaron completos.
+- **Límites de método:** el frío es `cold_uncontrolled` (caché del SO no controlada);
+  `voice_state_time_s` en `warm` es `null` (`not_separated_in_serve`); RAPL no
+  legible sin `sudo` → `energy_j = null`, `energy_reason = "no_permission"`.
+
 ## 4. Resumen cuantitativo de las sondas M0
 
 Son **sondas desechables** (`n = 1` por config/frase, 2 frases, un host), no
@@ -278,14 +360,21 @@ propietario el 2026-12-18. Ver detalle completo en
 
 1. **M1-T1 (`m1/cpu-prototype`, DeepSeek V4 Flash):** **implementación completada y
    en verde** (2026-12-18); pendiente de revisión/auditoría independiente.
-2. **M1-T2 (`m1/cpu-prototype`, DeepSeek V4 Flash):** ejecutar pruebas reales en CPU
-   (`serve` streaming, TTFA `byte > 44`, cancelación, `slow-reader`, offline),
-   protocolo reproducible (warmup, 5 reps, semillas, hilos, dispersión), comparativa
-   **FP32 vs Q8_0** (rendimiento y calidad acústica con Voxmancer + pack de escucha
-   humana ciega).
-3. **M1-T3 / M1-T4:** auditoría independiente de M1 por Gemini 4 Carbon
+2. **M1-T2 (`m1/cpu-prototype`, DeepSeek V4 Flash):** **ejecutado** (2026-12-18):
+   tests de integración reales, benchmark `M1-E01` (`2026-12-18T13-43-40Z`),
+   evaluación auxiliar y pack ciego generados; ver [3.3](#33-m1-t2--integración-real-benchmark-y-evaluación-2026-12-18).
+   Queda pendiente la escucha humana (`M1-AC-10`) y la auditoría independiente `M1-T3`.
+   Anomalías abiertas para revisión: `M1-AC-06` objetivo auxiliar no alcanzado en
+   `P02_S_TECH`, `M1-AC-11` perfil eco 6L excede 600 MB (631,32 MB), y revisión de
+   `text_norm`/ASR para `S_TECH`.
+3. **Escucha humana nativa (`M1-AC-10`):** completar
+   [`docs/benchmarks/m1/human_listening_sheet.md`](benchmarks/m1/human_listening_sheet.md)
+   escuchando `artifacts/m1/listening_pack/SAMPLE_01.wav`..`SAMPLE_18.wav` sin leer
+   `artifacts/m1/listening_pack/blind_key.json` hasta terminar.
+4. **M1-T3 / M1-T4:** auditoría independiente de M1 por Gemini 4 Carbon
    (`thought_level: "medium"` para revisión documental o según riesgo), remediación si
-   aplica y revisión final de Neon.
+   aplica y revisión final de Neon. M1 no se cierra hasta completar `M1-AC-01..12`
+   verificados, escucha humana y auditoría/aprobación.
 
 ## 8. Mapa de documentación viva
 
