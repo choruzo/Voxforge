@@ -4,10 +4,13 @@ Voxforge is a local, CPU-first text-to-speech project focused on European Spanis
 (Castilian). It aims to turn text into natural 24 kHz speech on consumer hardware,
 offline by default, with a small, observable and OpenAI-compatible service boundary.
 
-> **Status: M0 closed and approved (2026-12-18,
-> [ADR 0004](docs/decisions/0004-m0-approval-and-m1-authorization.md)); M1 CPU
-> prototype in progress on branch `m1/cpu-prototype`.** There is no shipped release
-> yet; M0 probe figures remain exploratory and non-definitive.
+> **Status: M0 closed and approved
+> ([ADR 0004](docs/decisions/0004-m0-approval-and-m1-authorization.md)); M1 closed
+> and approved with reproducible baseline `M1-E01`
+> ([ADR 0005](docs/decisions/0005-m1-approval-baseline-and-m2-authorization.md),
+> 2026-12-18); M2 in progress on branch `m2/text-norm-and-api`.** There is no shipped
+> public release yet; all measurements remain local experimental baselines on the
+> reference host (`AMD Ryzen 7 7730U`).
 
 ## Why Voxforge exists
 
@@ -62,6 +65,22 @@ retro-transcription tool for TTS evaluation, with explicit caveats. See
 - **OpenAI-compatible `POST /v1/audio/speech`** with strict, honest errors (HTTP 422
   for unsupported parameters) and LiteLLM contract tests.
 
+## Reproducible baseline (M1-E01, reference host)
+
+Measured on `AMD Ryzen 7 7730U` (8C/16T, AVX2, ~11.1 GiB RAM, `powersave` governor,
+offline after SHA-256 verification). Experimental reference on this host only, keeping
+internal generation metrics separate from end-to-end service latency:
+
+| Model / profile | Wall RTF (median) | TTFA (median) | Peak RSS (`VmHWM`) | Notes |
+|---|---:|---:|---:|---|
+| Castilian 24L Q8_0 (`rust`) | `0.3435` | `261 ms` | `1748.3 MB` | TTFA p95 `419 ms`; `internal_rtf` `0.3455` (`2.89x`) |
+| Castilian 24L FP32 (`rust`) | `0.8477` | `337 ms` | `2579.1 MB` | Q8_0 vs FP32 orthographic `ΔWER` `0.0053`, `0` clips |
+| Spanish 6L Q8_0 (`rust`, eco) | `0.1488` | `95 ms` | `631.3 MB` | Steady RSS max `506.0 MB`; provisional `700 MB` startup / M3 `≤ 600 MB` goal |
+| Python FP32 (auxiliary Q-003) | `1.1463` | `784 ms` | `2933.6 MB` | Experimental reference only (1 Torch thread) |
+
+Additional baseline checks: API process max RSS `83.2 MB`; `P02_S_TECH` auxiliary
+orthographic WER `0.7400` (`text_norm OFF`) → `0.1600` (`text_norm ON`).
+
 ## Repository map
 
 - [AGENTS.md](AGENTS.md) — operating rules for agents and contributors.
@@ -85,17 +104,25 @@ retro-transcription tool for TTS evaluation, with explicit caveats. See
   — ADR 0003: OpenAI speech contract (`Accepted`).
 - [docs/decisions/0004-m0-approval-and-m1-authorization.md](docs/decisions/0004-m0-approval-and-m1-authorization.md)
   — ADR 0004: formal M0 closure, Q-001..Q-008 resolutions and M1 authorization (`Accepted`).
+- [docs/decisions/0005-m1-approval-baseline-and-m2-authorization.md](docs/decisions/0005-m1-approval-baseline-and-m2-authorization.md)
+  — ADR 0005: formal M1 closure, M1-E01 baseline, eco memory scope for M3 and M2 authorization (`Accepted`).
 - [docs/open_questions.md](docs/open_questions.md) — Q-001..Q-008 (resolved in ADR 0004).
 - [docs/roadmap.md](docs/roadmap.md) — revised roadmap M0–M10.
 - [docs/milestones/m0-research-and-architecture.md](docs/milestones/m0-research-and-architecture.md)
   — M0 specification and acceptance criteria.
 - [docs/milestones/m1-cpu-prototype-plan.md](docs/milestones/m1-cpu-prototype-plan.md)
-  — M1 CPU prototype plan.
+  — M1 CPU prototype plan (`Closed`).
+- [docs/milestones/m1-closure-report.md](docs/milestones/m1-closure-report.md)
+  — M1 formal closure report and M1-E01 baseline summary.
 - [docs/benchmarks/m0/m0_probe_report.md](docs/benchmarks/m0/m0_probe_report.md) —
   M0 disposable probe report (not final M1 benchmarks).
+- [docs/benchmarks/m1/m1_report.md](docs/benchmarks/m1/m1_report.md) —
+  M1-E01 reproducible CPU benchmark and evaluation report.
 - [docs/reviews/m0-audit.md](docs/reviews/m0-audit.md) — independent M0 audit
   (M0-T4), M0-T5 remediation traceability, M0-T6 `PASS` re-verification and Neon
   technical acceptance.
+- [docs/reviews/m1-audit.md](docs/reviews/m1-audit.md) — independent M1 audit
+  (`M1-T3`/`M1-T5` by GLM 5.3 Flash), M1-T4 remediation traceability and formal closure.
 
 ## Licence
 

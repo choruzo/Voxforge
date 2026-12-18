@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "pocket-tts-rust-3.3.0-linux-x86_64",
+  "kind": "binary",
+  "name": "Pocket TTS official Rust binary (release v4.0.1, binary 3.3.0, linux x86_64)",
+  "license": "MIT",
+  "repository": "kyutai-labs/pocket-tts",
+  "release": "v4.0.1",
+  "binary_version": "3.3.0",
+  "archive_filename": "pocket-tts-3.3.0-x86_64-unknown-linux-gnu.tar.gz",
+  "url": "https://github.com/kyutai-labs/pocket-tts/releases/download/v4.0.1/pocket-tts-3.3.0-x86_64-unknown-linux-gnu.tar.gz",
+  "size_bytes": 8641335,
+  "sha256": "9abff0aa138a804e44052952d8c3bdaae247fb267ca8f4b83fe178897d1a0559",
+  "executable": {
+    "path": "pocket-tts-3.3.0-x86_64-unknown-linux-gnu/pocket-tts",
+    "size_bytes": 24634728,
+    "sha256": "3bb8962b52b04be0144fba2ac01f4a9f2b390337649d7b2460b722f1830f4c51",
+    "local_path": "bin/pocket-tts"
+  },
+  "local_archive_path": "bin/pocket-tts-3.3.0-x86_64-unknown-linux-gnu.tar.gz"
+}

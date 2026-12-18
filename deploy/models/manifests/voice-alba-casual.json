@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "voice-alba-casual",
+  "kind": "voice",
+  "name": "Alba Mackenna casual voice reference (CC-BY-4.0)",
+  "voice_id": "alba",
+  "license": "CC-BY-4.0",
+  "gated": false,
+  "files": [
+    {
+      "role": "audio",
+      "repo_id": "kyutai/tts-voices",
+      "filename": "alba-mackenna/casual.wav",
+      "revision": "323332d33f997de8394f24a193e1a76df720e01a",
+      "url": "https://huggingface.co/kyutai/tts-voices/resolve/323332d33f997de8394f24a193e1a76df720e01a/alba-mackenna/casual.wav",
+      "size_bytes": 958542,
+      "sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+      "local_path": "voices/source/alba-mackenna/casual.wav"
+    }
+  ]
+}

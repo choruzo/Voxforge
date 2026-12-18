@@ -4,13 +4,12 @@ Este documento define cómo trabajan los agentes (humanos o IA) en Voxforge. Si 
 instrucción puntual del propietario entra en conflicto con este documento, prevalece
 la del propietario, pero debe quedar registrada y este documento debe actualizarse.
 
-**Estado del proyecto:** **M0 CERRADO Y APROBADO (2026-12-18; ver
-[ADR 0004](docs/decisions/0004-m0-approval-and-m1-authorization.md)); M1 EN CURSO en
-la rama `m1/cpu-prototype`.** La auditoría independiente M0-T4 (Gemini 4 Carbon)
-devolvió `PASS_WITH_MINOR_NOTES`, M0-T5 aplicó la remediación de F-01..F-09, M0-T6
-cerró con `PASS`, Orchestrator (Neon) aprobó técnicamente M0 y el propietario (Javier)
-resolvió `Q-001`..`Q-008` cerrando formalmente M0 y autorizando M1. Los resultados de
-M0 son exploratorios y no sustituyen benchmarks definitivos de M1+.
+**Estado del proyecto:** **M0 CERRADO Y APROBADO ([ADR 0004](docs/decisions/0004-m0-approval-and-m1-authorization.md));
+M1 CERRADO Y APROBADO ([ADR 0005](docs/decisions/0005-m1-approval-baseline-and-m2-authorization.md),
+2026-12-18; `M1-T5 PASS` por GLM 5.3 Flash, línea base `M1-E01`); M2 EN CURSO en
+la rama `m2/text-norm-and-api`.** Ciclo autónomo autorizado dentro de los hitos del
+roadmap aprobado con mantenimiento estricto de las reglas de seguridad, licencias,
+evidencias y restricciones Git.
 
 ## 1. Principios no negociables
 
@@ -49,15 +48,32 @@ registran credenciales ni tokens.
 | Investigación y auditoría técnica | Gemini 4 Hydrogen | Antigravity | `gemini-4-hydrogen` |
 | Auditoría independiente M0-T4 | Gemini 4 Carbon | Antigravity | `gemini-4-carbon` |
 | Implementación M0-T3 / M0-T5 | DeepSeek V4 Flash | OpenCode / NaN | `nan/deepseek-v4-flash` |
+| Validación y auditoría independiente habitual | GLM 5.3 Flash | OpenCode / NaN | `nan/glm5.3-flash` |
 
-Regla: el implementador no se autoconcede el cierre de M0. La auditoría M0-T4 la
-realiza Gemini 4 Carbon y la aprobación corresponde a Neon. Los subagentes solo se
-lanzan si la tarea lo autoriza; en M0-T3 y M0-T5 se trabajó sin subagentes.
+Regla: el implementador no se autoconcede el cierre de ningún hito. En M1+, las
+auditorías independientes y re-verificaciones habituales corresponden a **GLM 5.3
+Flash** (`nan/glm5.3-flash`), la implementación principal a **DeepSeek V4 Flash**
+(`nan/deepseek-v4-flash`), la dirección, arquitectura y aprobación técnica final a
+**Orchestrator (Neon)**, y el cierre formal / decisiones estratégicas al propietario
+(**Javier**). Cada hito ejecuta el ciclo completo `PLANIFICAR → DELEGAR →
+IMPLEMENTAR → AUDITAR → REMEDIAR → REVERIFICAR → ACEPTAR → DOCUMENTAR` con las 12
+secciones obligatorias y escalado `Q-XXX` al propietario en cambios estratégicos,
+criterios de aceptación, evaluaciones humanas obligatorias, licencias, costes,
+regresiones relevantes, publicaciones o bloqueos reales (`ADR 0005`). Los subagentes
+solo se lanzan si la tarea lo autoriza; implementador y auditor se mantienen siempre
+separados.
 
-**Directiva de gestión de recursos del propietario (2026-12-18):** *"Para auditorías
-documentales y re-verificaciones rutinarias en Gemini 4 Carbon usar
+**Directiva de gestión de recursos del propietario (2026-12-18, histórica M0):**
+*"Para auditorías documentales y re-verificaciones rutinarias en Gemini 4 Carbon usar
 `thought_level: "medium"` (o delegar en Gemini 4 Hydrogen cuando proceda), reservando
 `high` para revisiones de alto riesgo o seguridad crítica."*
+
+**Directiva de validación y auditoría del propietario (2026-12-18):** *"Para validar
+el trabajo y realizar auditorías independientes habituales usar `GLM 5.3 Flash`
+(`nan/glm5.3-flash`) en OpenCode/NaN con el nivel de razonamiento adecuado
+(`variant`), reservando los modelos de Google/Antigravity (`gemini-4-neon`,
+`gemini-4-carbon`, `gemini-4-hydrogen`) para arquitectura, orquestación y tareas
+complejas."*
 
 ## 3. Idiomas y documentación
 
@@ -119,8 +135,8 @@ Permitido **solo** previa autorización de la tarea:
 
 - `git status`, `git diff`, `git log`, `git ls-files`.
 - `git add` y `git commit` en la rama del hito activo (`m0/research-architecture` en
-  M0; `m1/cpu-prototype` en M1), en commits pequeños y auditables, mensajes en inglés
-  imperativo.
+  M0; `m1/cpu-prototype` en M1; `m2/text-norm-and-api` en M2), en commits pequeños y
+  auditables, mensajes en inglés imperativo.
 
 Prohibido sin autorización explícita:
 

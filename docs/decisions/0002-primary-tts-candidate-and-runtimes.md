@@ -6,7 +6,7 @@
 - **Relacionado:** `docs/research/tts_candidates.md`,
   `docs/research/inference_and_quantization.md`,
   `docs/benchmarks/m0/m0_probe_report.md`, `docs/open_questions.md` (Q-001, Q-003,
-  Q-004), ADR 0001, ADR 0004
+  Q-004), ADR 0001, ADR 0004, [ADR 0005](0005-m1-approval-baseline-and-m2-authorization.md)
 
 ## Contexto
 
@@ -107,3 +107,13 @@ RAM, sin token HF):
 - El benchmark M1 mide el mismo modelo con Rust Q8_0 y Python FP32 de referencia y
   reporta ambos por separado.
 - Cualquier cambio de default se registra en ADR y en `docs/project_status.md`.
+
+## Actualización tras cierre de M1 (ADR 0005, 2026-12-18)
+
+El experimento reproducible `M1-E01` confirmó en el host objetivo (Ryzen 7 7730U):
+- **Castilian 24L Q8_0 (Rust):** `wall_rtf` mediana `0,3435` (`internal_rtf` `0,3455` / `2,89x`), TTFA mediana `261 ms` (`p95 419 ms`), pico RSS `1748,3 MB`.
+- **Castilian 24L FP32 (Rust):** `wall_rtf` mediana `0,8477`, TTFA `337 ms`, pico RSS `2579,1 MB`; frente a Q8_0, `ΔWER` ortográfica `0,0053`, `0` clips y `0` silencios anómalos.
+- **Spanish 6L Q8_0 (perfil Eco):** `wall_rtf` mediana `0,1488` (`6,79x`), TTFA `95 ms`, RSS estable máximo `506,0 MB` y `VmHWM` pico de cuantización en arranque `631,3 MB`.
+- **Python FP32 (auxiliar Q-003):** `wall_rtf` `1,1463`, TTFA `784 ms`, pico RSS `2933,6 MB`.
+
+Conforme al [ADR 0005](0005-m1-approval-baseline-and-m2-authorization.md), para el perfil Eco `Spanish 6L Q8_0` (`M1-AC-11`, combinación B+C) se fija un límite provisional de `VmHWM` al arranque de **`≤ 700 MB`** y RSS estable **`≤ 600 MB`**, manteniendo como objetivo de optimización en **M3** un `VmHWM ≤ 600 MB` mediante investigación experimental comparada frente a `M1-E01` de: pesos GGUF precuantizados, cuantización offline, eliminación/reducción de copias temporales en carga, carga por `mmap`, cuantizaciones Q4/Q5/Q6/Q8, precisiones mixtas por componente/capa y reducción de RAM en arranque e inferencia.

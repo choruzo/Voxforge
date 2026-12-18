@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "pocket-tts-spanish-6l",
+  "kind": "model",
+  "name": "Pocket TTS Spanish 6L base (eco profile)",
+  "license": "CC-BY-4.0 + Prohibited use",
+  "gated": false,
+  "config_output": "spanish-6l.local.yaml",
+  "files": [
+    {
+      "role": "weights",
+      "repo_id": "kyutai/pocket-tts-without-voice-cloning",
+      "filename": "languages/spanish/model.safetensors",
+      "revision": "1e08e6a23401048648a9fdcfde2f89348215c2a7",
+      "url": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/resolve/1e08e6a23401048648a9fdcfde2f89348215c2a7/languages/spanish/model.safetensors",
+      "size_bytes": 219029196,
+      "sha256": "c4988ff376692f2ab1e85b17350755b08f16e49c0b5f0de8b271efa9abd71de7",
+      "local_path": "spanish-6l/model.safetensors"
+    },
+    {
+      "role": "tokenizer",
+      "repo_id": "kyutai/pocket-tts-without-voice-cloning",
+      "filename": "languages/spanish/tokenizer.json",
+      "revision": "4e1e0a3e611c51c0b4ed8174fc10f32a54644303",
+      "url": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/resolve/4e1e0a3e611c51c0b4ed8174fc10f32a54644303/languages/spanish/tokenizer.json",
+      "size_bytes": 246610,
+      "sha256": "9ade09bbdc64ab2b59952b90773fa0890b780ece4fd5aef0d36a00c6ad5f0531",
+      "local_path": "spanish-6l/tokenizer.json"
+    },
+    {
+      "role": "voice",
+      "voice_id": "lola",
+      "repo_id": "kyutai/pocket-tts-without-voice-cloning",
+      "filename": "languages/spanish/embeddings/lola.safetensors",
+      "revision": "a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+      "url": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/resolve/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish/embeddings/lola.safetensors",
+      "size_bytes": 5457720,
+      "sha256": "967b8f08639345ff5ad1a912a5542fe421518c3f80b87d52078c6726348ab1e7",
+      "local_path": "spanish-6l/lola.safetensors"
+    }
+  ]
+}
