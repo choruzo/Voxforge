@@ -8,6 +8,10 @@ completadas (`M0-T4 PASS_WITH_MINOR_NOTES`, `M0-T5` remediación F-01..F-09,
 `M0-T6 PASS`), aprobación técnica de Neon concedida y resolución formal de
 `Q-001`..`Q-008` por Javier con 8 directivas adicionales (`LICENSE` Apache-2.0, ADRs
 `0001`..`0004` en estado `Aceptado`). Resultados M0 clasificados como exploratorios.
+**M1-T1:** implementación base, manifiestos/instalador verificable, `text_norm`
+desacoplado, adaptador Rust, API/CLI y tests unitarios/de contrato **completados y
+en verde**; pendiente de revisión/auditoría. M1-T2 no iniciado; M1 no cerrado ni
+aprobado.
 
 **Rama de trabajo activa:** `m1/cpu-prototype` (creada desde el estado final aceptado
 de `m0/research-architecture`). `main` intacto en
@@ -84,6 +88,83 @@ audio en `1956 ms` (2,66×) + `5600 ms` en `2064 ms` (2,71×) ⇒ `internal_audi
 2.6866` (no el primer chunk truncado). Los campos antiguos intercambiados
 (`internal_gen_ms`, `internal_audio_ms`, `internal_gen_rtf`, `internal_gen_rtfx`) se
 eliminaron; el detalle está en `m0_t3_parser_correction` del JSON.
+
+### 3.2. M1-T1 — implementación base (2026-12-18)
+
+Estado: **completada la implementación y las puertas locales; pendiente de
+revisión/auditoría independiente.** No cierra M1 ni sustituye M1-T2.
+
+Entregables añadidos en la rama `m1/cpu-prototype`:
+
+- `pyproject.toml` + `uv.lock` + entorno local `.venv` (Python 3.12, Apache-2.0,
+  `voxforge 0.1.0a0`) con dependencias runtime mínimas (sin `torch`,
+  `transformers`, `onnxruntime`, `torchao` ni `pocket-tts`). `dev` incluye `openai`,
+  `pytest`, `pytest-asyncio`, `ruff`, `mypy` y `types-PyYAML`. **No se añadió
+  `litellm`** para evitar bloat/conflictos: la interoperabilidad se verifica con el
+  SDK oficial `openai` (`AsyncOpenAI` y `OpenAI`) y un proxy HTTP local con `httpx`
+  que simula el proveedor `openai` de LiteLLM y conserva los HTTP 422.
+- `deploy/models/manifests/`: 4 manifiestos versionados con URL, revisión, licencia,
+  tamaño y SHA-256 (`pocket-tts-rust-3.3.0-linux-x86_64.json`,
+  `pocket-tts-castilian-24l.json`, `pocket-tts-spanish-6l.json`,
+  `voice-alba-casual.json`).
+- `src/voxforge/artifacts.py` + `tools/fetch_artifacts.py` (también
+  `voxforge fetch-artifacts`): reutiliza cachés locales verificadas o descarga sin
+  `HF_TOKEN`, verifica siempre SHA-256 fallando cerrado, instala en
+  `.voxforge/artifacts/` (ignorado), genera `castilian-24l.local.yaml` y
+  `spanish-6l.local.yaml` sin URL remotas y ejecuta
+  `pocket-tts export-voice --config <castilian> alba-mackenna/casual.wav
+  voices/alba_castilian24l.safetensors`, escribiendo `voice_manifest.json` con
+  `model_weights_sha256`, `config_sha256`, `source_audio_sha256`,
+  `voice_state_sha256` y licencia. Ejecución local verificada en modo `--offline`
+  (todos los artefactos reutilizados de caché y export con el binario Rust);
+  artefactos resultantes fuera de Git.
+- `src/voxforge/config.py`: Pydantic Settings v2 con prefijo `VOXFORGE_`, clonación
+  desactivada por defecto y `offline_mode=True`.
+- `src/voxforge/text_norm/`: módulo desacoplado de motores/API con API tipada
+  `normalize_spanish(...)`, diccionario por defecto + carga JSON/YAML, reglas es-ES
+  (cardinales/apócope/género, ordinales, decimales, rangos, porcentajes, fechas,
+  horas, moneda, unidades, IPs/host:puerto, versiones, códigos mixtos, romanos,
+  abreviaturas, siglas IT, términos bilingües), preservación de `¿¡`/puntuación y
+  fragmentación respetando `MAX_TOKEN_PER_CHUNK = 50`.
+- `src/voxforge/engines/`: protocolo `Synthesizer`, capacidades declaradas, errores
+  estables, registro sin ramas por motor fuera de `engines/` y adaptador
+  `RustPocketEngine` (subproceso loopback con `--quantize` para Q8_0 u omitido para
+  FP32, `RAYON_NUM_THREADS`/`POCKET_TTS_SEED`/`HF_HUB_OFFLINE=1`, verificación
+  F-01 de `voice_manifest.json`, `/health`, muestreo `/proc/<pid>/status`,
+  `idle_timeout`, `SIGTERM`→`SIGKILL`, sustitución tras muerte, parseo de todas las
+  líneas `Generated:` de stderr, retención de cabecera WAV de 44 B hasta el primer
+  PCM real, modo PCM sin cabecera, `stream_drain_timeout_s` y `voice_url` para
+  voces locales servidas por endpoint interno loopback).
+- `src/voxforge/voices/catalog.py`, `synthesis/service.py`,
+  `observability/metrics.py`, `api/app.py`, `cli.py`: catálogo estricto con rechazo
+  de voces/licencias `CC-BY-NC` y validación por `model_weights_sha256`, servicio
+  voces→`text_norm`→motor→métricas, métricas Prometheus (`energy_j` disponible = 0,
+  sin etiquetas de usuario), API `/health`, `/ready`, `/metrics`,
+  `/api/v1/text/normalize` y `/v1/audio/speech` estricta (ADR 0003: 422 con cuerpo
+  OpenAI, cabeceras retenidas hasta el primer PCM, TTFA al primer byte PCM, cierre
+  abrupto + métrica ante fallo intra-stream), y CLI `synth`, `normalize`, `serve`,
+  `fetch-artifacts`.
+- Tests: `tests/unit/` (imports prohibidos AST + `sys.modules`, ≥35 golden tests de
+  `text_norm` —129 casos en `test_text_norm.py`, 154 unitarios y 30 de contrato,
+  184 recogidos en total—, config/catálogo/manifiestos, integridad de artefactos y
+  CLI) y `tests/contract/` (motor falso HTTP asíncrono
+  con cabecera WAV temprana, PCM retardado, modo lento/fallo intra-stream; todas las
+  filas de ADR 0003, SDK `openai` sync/async, proxy estilo LiteLLM, retención de
+  cabeceras, TTFA, cancelación por desconexión, lector lento con timeout de drenaje
+  y recuperación, fallo intra-stream + métrica, y contrato del adaptador Rust).
+- Verificación local M1-T1 (2026-12-18):
+  - `uv run pytest -m "not integration"`: **verde** (todos los tests unitarios y de
+    contrato; 100 %).
+  - `uv run ruff check src tests tools`: **0 errores**.
+  - `uv run ruff format --check src tests tools`: **0 diffs**.
+  - `uv run mypy src/voxforge`: **0 errores** en modo estricto.
+  - `git ls-files`: sin `.wav`, `.mp3`, `.flac`, `.pcm`, `.safetensors`, `.onnx`,
+    `.gguf`, `.pt` ni `.env`; `.voxforge/` y `.venv/` ignorados.
+  - Smoke test real rápido (no benchmark): `voxforge synth` con el worker Rust real
+    y las configs locales offline funcionó para `spanish-6l` Q8_0 (`lola`) y
+    `castilian-24l` Q8_0 (`alba`, verificando `voice_manifest.json`); WAV 24 kHz mono
+    s16le válido. Las cifras de este smoke son solo comprobación de funcionamiento y
+    no sustituyen al protocolo M1-T2.
 
 ## 4. Resumen cuantitativo de las sondas M0
 
@@ -195,11 +276,8 @@ propietario el 2026-12-18. Ver detalle completo en
 
 ## 7. Próximos pasos exactos
 
-1. **M1-T1 (`m1/cpu-prototype`, DeepSeek V4 Flash):** implementar `pyproject.toml`
-   (Apache-2.0, sin torch), manifiestos SHA-256 + `tools/fetch_artifacts.py`,
-   `text_norm` desacoplado con diccionarios configurables, adaptador `RustPocketEngine`
-   (`--quantize` Q8_0 + FP32 comparativo), servicio `/health`/`/ready`/`/metrics`/
-   `/v1/audio/speech` estricto + CLI y tests unitarios/de contrato (OpenAI SDK).
+1. **M1-T1 (`m1/cpu-prototype`, DeepSeek V4 Flash):** **implementación completada y
+   en verde** (2026-12-18); pendiente de revisión/auditoría independiente.
 2. **M1-T2 (`m1/cpu-prototype`, DeepSeek V4 Flash):** ejecutar pruebas reales en CPU
    (`serve` streaming, TTFA `byte > 44`, cancelación, `slow-reader`, offline),
    protocolo reproducible (warmup, 5 reps, semillas, hilos, dispersión), comparativa
