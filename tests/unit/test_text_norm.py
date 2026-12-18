@@ -66,6 +66,22 @@ S_CAST = (
             "Guarda los datos en /datos/Voxforge.",
             "Guarda los datos en barra datos barra vóxforch.",
         ),
+        # URLs are preserved verbatim next to paths, dates and acronyms
+        ("Ve a https://example.com/ruta/x", "Ve a https://example.com/ruta/x"),
+        (
+            "Consulta http://localhost:8000/health",
+            "Consulta http://localhost:8000/health",
+        ),
+        (
+            "El 18/12/2026 HTTP en /datos/Voxforge visita https://example.com/ruta/x",
+            "El dieciocho de diciembre de dos mil veintiséis hache te te pe en "
+            "barra datos barra vóxforch visita https://example.com/ruta/x",
+        ),
+        (
+            "Abre http://127.0.0.1:8000/health?q=HTTP y 18/12/2026",
+            "Abre http://127.0.0.1:8000/health?q=HTTP y "
+            "dieciocho de diciembre de dos mil veintiséis",
+        ),
         ("21 euros", "veintiún euros"),
         ("21 páginas", "veintiuna páginas"),
         ("1 euro", "un euro"),
@@ -208,6 +224,13 @@ def test_acronyms_it_terms_and_code_switching(term: str, spoken: str) -> None:
     result = normalize_spanish(f"Uso {term} aquí")
     assert result.normalized_text == f"Uso {spoken} aquí"
     assert "dictionary" in result.applied_rules
+
+
+def test_url_preservation_is_traceable_and_does_not_trigger_paths() -> None:
+    result = normalize_spanish("Ve a https://example.com/ruta/x")
+    assert result.normalized_text == "Ve a https://example.com/ruta/x"
+    assert "urls" in result.applied_rules
+    assert "paths" not in result.applied_rules
 
 
 def test_applied_rules_and_result_fields() -> None:

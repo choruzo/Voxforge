@@ -406,6 +406,10 @@ POSIX_PATH_RE = re.compile(
     r"(?:/[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*)*"
 )
 
+# HTTP(S) URLs are preserved verbatim: scheme, host, port, punctuation and path
+# must not be split by host:port, dotted-version, dictionary or spacing rules.
+URL_RE = re.compile(r"https?://[^\s]+", re.IGNORECASE)
+
 
 def _apply_hundreds(n: int, gender: str) -> str:
     hundreds = n // 100
@@ -643,6 +647,19 @@ def apply_rules(
     work = re.sub(r"[\u00a0\u202f\u2009]", " ", work)
     work = re.sub(r"[ \t\r\n]+", " ", work).strip()
     record("whitespace", before)
+
+    # 1b. Protect HTTP(S) URLs with temporary markers so later rules cannot
+    # fragment schemes (HTTPS), host:port pairs, dots in hosts/paths or paths.
+    before = work
+    protected_urls: list[str] = []
+
+    def _protect_url(match: re.Match[str]) -> str:
+        index = len(protected_urls)
+        protected_urls.append(match.group(0))
+        return f"\x00{chr(0xE000 + index)}\x00"
+
+    work = URL_RE.sub(_protect_url, work)
+    record("urls", before)
 
     # 2. Abbreviations and Spanish multi-word abbreviations.
     before = work
@@ -1126,6 +1143,9 @@ def apply_rules(
     work = re.sub(r"([,.;:!?])(?=[^\s,.;:!?])", r"\1 ", work)
     work = re.sub(r" {2,}", " ", work).strip()
     record("spacing", before)
+
+    for index, url in enumerate(protected_urls):
+        work = work.replace(f"\x00{chr(0xE000 + index)}\x00", url)
 
     return work, rules, warnings
 
