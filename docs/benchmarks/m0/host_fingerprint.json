@@ -1,0 +1,564 @@
+{
+  "generated_at_utc": "2026-12-18T12:01:26.372637+00:00",
+  "hostname": "antares-monitor",
+  "os": {
+    "PRETTY_NAME": "Ubuntu 26.04.1 LTS",
+    "NAME": "Ubuntu",
+    "VERSION_ID": "26.04",
+    "VERSION": "26.04.1 LTS (Resolute Raccoon)",
+    "VERSION_CODENAME": "resolute",
+    "ID": "ubuntu",
+    "ID_LIKE": "debian",
+    "HOME_URL": "https://www.ubuntu.com/",
+    "SUPPORT_URL": "https://help.ubuntu.com/",
+    "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+    "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+    "UBUNTU_CODENAME": "resolute",
+    "LOGO": "ubuntu-logo"
+  },
+  "os_pretty": "Linux-7.0.0-48-generic-x86_64-desconocido-with-glibc2.43",
+  "kernel": "7.0.0-48-generic",
+  "kernel_version": "#48-Ubuntu SMP PREEMPT_DYNAMIC Wed Dec  2 13:12:37 UTC 2026",
+  "machine": "x86_64",
+  "cpu_model": "AMD Ryzen 7 7730U with Radeon Graphics",
+  "cores": 8,
+  "threads": 16,
+  "lscpu_json": {
+    "lscpu": [
+      {
+        "field": "Arquitectura:",
+        "data": "x86_64"
+      },
+      {
+        "field": "modo(s) de operación de las CPUs:",
+        "data": "32-bit, 64-bit"
+      },
+      {
+        "field": "Tamaños de las direcciones:",
+        "data": "48 bits physical, 48 bits virtual"
+      },
+      {
+        "field": "Orden de los bytes:",
+        "data": "Little Endian"
+      },
+      {
+        "field": "CPU(s):",
+        "data": "16"
+      },
+      {
+        "field": "Lista de la(s) CPU(s) en línea:",
+        "data": "0-15"
+      },
+      {
+        "field": "ID de fabricante:",
+        "data": "AuthenticAMD"
+      },
+      {
+        "field": "Nombre del modelo:",
+        "data": "AMD Ryzen 7 7730U with Radeon Graphics"
+      },
+      {
+        "field": "Familia de CPU:",
+        "data": "25"
+      },
+      {
+        "field": "Modelo:",
+        "data": "80"
+      },
+      {
+        "field": "Hilo(s) de procesamiento por núcleo:",
+        "data": "2"
+      },
+      {
+        "field": "Núcleo(s) por «socket»:",
+        "data": "8"
+      },
+      {
+        "field": "«Socket(s)»:",
+        "data": "1"
+      },
+      {
+        "field": "Revisión:",
+        "data": "0"
+      },
+      {
+        "field": "Aumento de frecuencia:",
+        "data": "activada"
+      },
+      {
+        "field": "CPU(s) factor de escala MHz:",
+        "data": "63%"
+      },
+      {
+        "field": "CPU MHz máx.:",
+        "data": "4547,9458"
+      },
+      {
+        "field": "CPU MHz mín.:",
+        "data": "410,9590"
+      },
+      {
+        "field": "BogoMIPS:",
+        "data": "3992,61"
+      },
+      {
+        "field": "Indicadores:",
+        "data": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpb cat_l3 cdp_l3 hw_pstate ssbd mba ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif v_spec_ctrl umip pku ospke vaes vpclmulqdq rdpid overflow_recov succor smca fsrm debug_swap"
+      },
+      {
+        "field": "Virtualización:",
+        "data": "AMD-V"
+      },
+      {
+        "field": "Caché L1d:",
+        "data": "256 KiB (8 instancias)"
+      },
+      {
+        "field": "Caché L1i:",
+        "data": "256 KiB (8 instancias)"
+      },
+      {
+        "field": "Caché L2:",
+        "data": "4 MiB (8 instancias)"
+      },
+      {
+        "field": "Caché L3:",
+        "data": "16 MiB (1 instancia)"
+      },
+      {
+        "field": "Modo(s) NUMA:",
+        "data": "1"
+      },
+      {
+        "field": "CPU(s) del nodo NUMA 0:",
+        "data": "0-15"
+      },
+      {
+        "field": "Vulnerabilidad Gather data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Ghostwrite:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Indirect target selection:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Itlb multihit:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad L1tf:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Mds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Meltdown:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Mmio stale data:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Old microcode:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Reg file data sampling:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Retbleed:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Spec rstack overflow:",
+        "data": "Mitigation; Safe RET"
+      },
+      {
+        "field": "Vulnerabilidad Spec store bypass:",
+        "data": "Mitigation; Speculative Store Bypass disabled via prctl"
+      },
+      {
+        "field": "Vulnerabilidad Spectre v1:",
+        "data": "Mitigation; usercopy/swapgs barriers and __user pointer sanitization"
+      },
+      {
+        "field": "Vulnerabilidad Spectre v2:",
+        "data": "Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP always-on; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Srbds:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Tsa:",
+        "data": "Mitigation; Clear CPU buffers"
+      },
+      {
+        "field": "Vulnerabilidad Tsx async abort:",
+        "data": "Not affected"
+      },
+      {
+        "field": "Vulnerabilidad Vmscape:",
+        "data": "Mitigation; IBPB before exit to userspace"
+      }
+    ]
+  },
+  "cpu_flags": [
+    "3dnowprefetch",
+    "abm",
+    "adx",
+    "aes",
+    "aperfmperf",
+    "apic",
+    "arat",
+    "avic",
+    "avx",
+    "avx2",
+    "bmi1",
+    "bmi2",
+    "bpext",
+    "cat_l3",
+    "cdp_l3",
+    "clflush",
+    "clflushopt",
+    "clwb",
+    "clzero",
+    "cmov",
+    "cmp_legacy",
+    "constant_tsc",
+    "cpb",
+    "cppc",
+    "cpuid",
+    "cqm",
+    "cqm_llc",
+    "cqm_mbm_local",
+    "cqm_mbm_total",
+    "cqm_occup_llc",
+    "cr8_legacy",
+    "cx16",
+    "cx8",
+    "de",
+    "debug_swap",
+    "decodeassists",
+    "erms",
+    "extapic",
+    "extd_apicid",
+    "f16c",
+    "flushbyasid",
+    "fma",
+    "fpu",
+    "fsgsbase",
+    "fsrm",
+    "fxsr",
+    "fxsr_opt",
+    "ht",
+    "hw_pstate",
+    "ibpb",
+    "ibrs",
+    "ibs",
+    "invpcid",
+    "irperf",
+    "lahf_lm",
+    "lbrv",
+    "lm",
+    "mba",
+    "mca",
+    "mce",
+    "misalignsse",
+    "mmx",
+    "mmxext",
+    "monitor",
+    "movbe",
+    "msr",
+    "mtrr",
+    "mwaitx",
+    "nonstop_tsc",
+    "nopl",
+    "npt",
+    "nrip_save",
+    "nx",
+    "ospke",
+    "osvw",
+    "overflow_recov",
+    "pae",
+    "pat",
+    "pausefilter",
+    "pclmulqdq",
+    "pdpe1gb",
+    "perfctr_core",
+    "perfctr_llc",
+    "perfctr_nb",
+    "pfthreshold",
+    "pge",
+    "pku",
+    "pni",
+    "popcnt",
+    "pse",
+    "pse36",
+    "rapl",
+    "rdpid",
+    "rdpru",
+    "rdrand",
+    "rdseed",
+    "rdt_a",
+    "rdtscp",
+    "rep_good",
+    "sep",
+    "sha_ni",
+    "skinit",
+    "smap",
+    "smca",
+    "smep",
+    "ssbd",
+    "sse",
+    "sse2",
+    "sse4_1",
+    "sse4_2",
+    "sse4a",
+    "ssse3",
+    "stibp",
+    "succor",
+    "svm",
+    "svm_lock",
+    "syscall",
+    "tce",
+    "topoext",
+    "tsc",
+    "tsc_scale",
+    "umip",
+    "user_shstk",
+    "v_spec_ctrl",
+    "v_vmsave_vmload",
+    "vaes",
+    "vgif",
+    "vmcb_clean",
+    "vme",
+    "vmmcall",
+    "vpclmulqdq",
+    "wbnoinvd",
+    "wdt",
+    "xgetbv1",
+    "xsave",
+    "xsavec",
+    "xsaveerptr",
+    "xsaveopt",
+    "xsaves",
+    "xtopology"
+  ],
+  "cpu_flag_booleans": {
+    "avx": true,
+    "avx2": true,
+    "fma": true,
+    "f16c": true,
+    "avx512f": false,
+    "avx512_vnni": false,
+    "amx_tile": false
+  },
+  "ram_total_bytes": 11885113344,
+  "ram_available_bytes": 4905553920,
+  "swap_total_bytes": 4294963200,
+  "meminfo_all_bytes": {
+    "MemTotal": 11885113344,
+    "MemFree": 254062592,
+    "MemAvailable": 4905553920,
+    "Buffers": 960569344,
+    "Cached": 3142651904,
+    "SwapCached": 25145344,
+    "Active": 4722798592,
+    "Inactive": 4551192576,
+    "Unevictable": 135168,
+    "Mlocked": 135168,
+    "SwapTotal": 4294963200,
+    "SwapFree": 1360752640,
+    "Zswap": 0,
+    "Zswapped": 0,
+    "Dirty": 88625152,
+    "Writeback": 0,
+    "AnonPages": 5146636288,
+    "Mapped": 1171464192,
+    "Shmem": 34246656,
+    "KReclaimable": 931360768,
+    "Slab": 1382793216,
+    "SReclaimable": 931360768,
+    "SUnreclaim": 451432448,
+    "KernelStack": 30932992,
+    "PageTables": 96612352,
+    "SecPageTables": 4702208,
+    "NFS_Unstable": 0,
+    "Bounce": 0,
+    "WritebackTmp": 0,
+    "CommitLimit": 10237517824,
+    "Committed_AS": 23180980224,
+    "VmallocTotal": 35184372087808,
+    "VmallocUsed": 98611200,
+    "VmallocChunk": 0,
+    "Percpu": 31916032,
+    "HardwareCorrupted": 0,
+    "AnonHugePages": 0,
+    "ShmemHugePages": 0,
+    "ShmemPmdMapped": 0,
+    "FileHugePages": 90177536,
+    "FilePmdMapped": 90177536,
+    "CmaTotal": 0,
+    "CmaFree": 87240704,
+    "Unaccepted": 0,
+    "Balloon": 0,
+    "GPUActive": 2449682432,
+    "GPUReclaim": 0,
+    "Hugepagesize": 2097152,
+    "Hugetlb": 0,
+    "DirectMap4k": 2020073472,
+    "DirectMap2M": 10760486912,
+    "DirectMap1G": 0
+  },
+  "cpu_governor": "powersave",
+  "loadavg": "0.56 0.29 0.21 2/1887 220184",
+  "python_versions": {
+    "uv_python_list_only_installed": {
+      "cmd": [
+        "uv",
+        "python",
+        "list",
+        "--only-installed"
+      ],
+      "exit_code": 0,
+      "stdout": "cpython-3.14.4-linux-x86_64-gnu     /usr/bin/python3.14\ncpython-3.14.4-linux-x86_64-gnu     /usr/bin/python3 -> python3.14\ncpython-3.12.16-linux-x86_64-gnu    /home/ai/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12\ncpython-3.11.15-linux-x86_64-gnu    /home/ai/.local/bin/python3.11 -> /home/ai/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11\ncpython-3.11.15-linux-x86_64-gnu    /home/ai/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11\n",
+      "stderr": ""
+    },
+    "usr_bin_python3_version": {
+      "cmd": [
+        "/usr/bin/python3",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.14.4\n",
+      "stderr": ""
+    }
+  },
+  "ffmpeg_version": {
+    "cmd": [
+      "ffmpeg",
+      "-version"
+    ],
+    "exit_code": 0,
+    "stdout": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers\nbuilt with gcc 15 (Ubuntu 15.2.0-13ubuntu3)\nconfiguration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared\nlibavutil      60.  8.100 / 60.  8.100\nlibavcodec     62. 11.100 / 62. 11.100\nlibavformat    62.  3.100 / 62.  3.100\nlibavdevice    62.  1.100 / 62.  1.100\nlibavfilter    11.  4.100 / 11.  4.100\nlibswscale      9.  1.100 /  9.  1.100\nlibswresample   6.  1.100 /  6.  1.100\n\nExiting with exit code 0\n",
+    "stderr": ""
+  },
+  "ffprobe_version": {
+    "cmd": [
+      "ffprobe",
+      "-version"
+    ],
+    "exit_code": 0,
+    "stdout": "ffprobe version 8.0.1-3ubuntu2 Copyright (c) 2007-2025 the FFmpeg developers\nbuilt with gcc 15 (Ubuntu 15.2.0-13ubuntu3)\nconfiguration: --prefix=/usr --extra-version=3ubuntu2 --toolchain=hardened --libdir=/usr/lib/x86_64-linux-gnu --incdir=/usr/include/x86_64-linux-gnu --arch=amd64 --enable-gpl --disable-stripping --disable-pocketsphinx --disable-libcaca --disable-libmfx --disable-omx --enable-gnutls --enable-libaom --enable-libass --enable-libbs2b --enable-libcdio --enable-libcodec2 --enable-libdav1d --enable-libflite --enable-libfontconfig --enable-libfreetype --enable-libfribidi --enable-libglslang --enable-libgme --enable-libgsm --enable-libharfbuzz --enable-libmp3lame --enable-libmysofa --enable-libopenjpeg --enable-libopenmpt --enable-libopus --enable-librubberband --enable-libshine --enable-libsnappy --enable-libsoxr --enable-libspeex --enable-libtheora --enable-libtwolame --enable-libvidstab --enable-libvorbis --enable-libvpx --enable-libwebp --enable-libx265 --enable-libxml2 --enable-libxvid --enable-libzimg --enable-openal --enable-opencl --enable-opengl --disable-sndio --enable-libvpl --enable-libdc1394 --enable-libdrm --enable-libiec61883 --enable-chromaprint --enable-frei0r --enable-ladspa --enable-libbluray --enable-libdvdnav --enable-libdvdread --enable-libjack --enable-libjxl --enable-libpulse --enable-librabbitmq --enable-librist --enable-libsrt --enable-libssh --enable-libsvtav1 --enable-libx264 --enable-libzmq --enable-libzvbi --enable-lv2 --enable-sdl2 --enable-libplacebo --enable-librav1e --enable-librsvg --enable-shared\nlibavutil      60.  8.100 / 60.  8.100\nlibavcodec     62. 11.100 / 62. 11.100\nlibavformat    62.  3.100 / 62.  3.100\nlibavdevice    62.  1.100 / 62.  1.100\nlibavfilter    11.  4.100 / 11.  4.100\nlibswscale      9.  1.100 /  9.  1.100\nlibswresample   6.  1.100 /  6.  1.100\n",
+    "stderr": ""
+  },
+  "docker_version": {
+    "cmd": [
+      "docker",
+      "version"
+    ],
+    "exit_code": 0,
+    "stdout": "Client: Docker Engine - Community\n Version:           29.9.2\n API version:       1.56\n Go version:        go1.26.10\n Git commit:        a82e528\n Built:             Tue Oct 20 18:44:40 2026\n OS/Arch:           linux/amd64\n Context:           default\n\nServer: Docker Engine - Community\n Engine:\n  Version:          29.9.2\n  API version:      1.56 (minimum version 1.40)\n  Go version:       go1.26.10\n  Git commit:       0367cbe\n  Built:            Tue Oct 20 18:44:40 2026\n  OS/Arch:          linux/amd64\n  Experimental:     false\n containerd:\n  Version:          v2.4.2\n  GitCommit:        b7a25261e029d68978bbf290df0a62fc819b3c51\n runc:\n  Version:          1.5.2\n  GitCommit:        v1.5.2-0-g29dd3dc2\n docker-init:\n  Version:          0.19.0\n  GitCommit:        de40ad0\n",
+    "stderr": ""
+  },
+  "rapl_readable_without_sudo": false,
+  "rapl_details": [
+    {
+      "path": "/sys/class/powercap/intel-rapl:0/energy_uj",
+      "mode": "0o100400",
+      "uid": 0,
+      "gid": 0,
+      "os_access_R_OK": false,
+      "value": null,
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/class/powercap/intel-rapl:0/energy_uj'"
+    },
+    {
+      "path": "/sys/class/powercap/intel-rapl:0:0/energy_uj",
+      "mode": "0o100400",
+      "uid": 0,
+      "gid": 0,
+      "os_access_R_OK": false,
+      "value": null,
+      "error": "PermissionError: [Errno 13] Permission denied: '/sys/class/powercap/intel-rapl:0:0/energy_uj'"
+    }
+  ],
+  "turbostat_usable_without_sudo": false,
+  "turbostat_details": {
+    "default_invocation": {
+      "cmd": [
+        "turbostat",
+        "sleep",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "turbostat version 2026.02.14 - Len Brown <lenb@kernel.org>\nKernel command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-48-generic root=UUID=<REDACTED> ro quiet splash crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M\nturbostat: Failed to access /dev/cpu/0/msr. Some of the counters may not be available\n\tRun as root to enable them or use --no-msr to disable the access explicitly\nturbostat: Failed to access perf instructions retired counter. Some of the counters may not be available\n\tRun as root to enable them or use '--hide IPC' or '--no-perf' to disable the access explicitly\nCPUID(0): AuthenticAMD 0x10 CPUID levels\nCPUID(1): family:model:stepping 0x19:50:0 (25:80:0)\nCPUID(0x80000000): max_extended_levels: 0x80000023\nCPUID(1): SSE3 MONITOR No-SMX No-EIST No-TM2 No-HV TSC MSR No-ACPI-TM HT No-TM\nCPUID(6): APERF, No-TURBO, No-DTS, No-PTM, No-HWP, No-HWPnotify, No-HWPwindow, No-HWPepp, No-HWPpkg, No-EPB\nCPUID(7): No-SGX No-Hybrid\ncpu0: cpufreq driver: amd-pstate-epp\ncpu0: cpufreq governor: powersave\ncpufreq boost: 1\ncurrent_driver: acpi_idle\ncurrent_governor: menu\ncurrent_governor_ro: menu\ncpu0: POLL: CPUIDLE CORE POLL IDLE\ncpu0: C1: ACPI FFH MWAIT 0x0\ncpu0: C2: ACPI IOPORT 0x414\ncpu0: C3: ACPI IOPORT 0x415\nintel-rapl:0: package-0 disabled\nintel-rapl:0/intel-rapl:0:0: core disabled\n1.005943 sec\nCore\tCPU\tTSC_MHz\tIRQ\tNMI\tPOLL%\tC1%\tC2%\tC3%\n-\t-\t1995\t4488\t0\t0.00\t0.12\t3.86\t94.56\n0\t0\t1996\t306\t0\t0.00\t0.02\t4.96\t92.58\n0\t1\t1996\t54\t0\t0.00\t0.00\t0.10\t99.78\n1\t2\t1996\t642\t0\t0.00\t0.07\t11.78\t84.60\n1\t3\t1996\t179\t0\t0.00\t0.01\t0.89\t98.49\n2\t4\t1996\t428\t0\t0.00\t0.07\t6.88\t91.77\n2\t5\t1996\t438\t0\t0.00\t0.29\t2.64\t96.12\n3\t6\t1996\t278\t0\t0.00\t0.37\t4.56\t93.68\n3\t7\t1996\t169\t0\t0.00\t0.01\t1.54\t98.17\n4\t8\t1996\t298\t0\t0.00\t0.18\t3.57\t94.58\n4\t9\t1996\t375\t0\t0.00\t0.07\t5.91\t93.12\n5\t10\t1996\t251\t0\t0.00\t0.01\t2.24\t96.89\n5\t11\t1996\t135\t0\t0.00\t0.00\t3.09\t96.34\n6\t12\t1996\t296\t0\t0.00\t0.31\t5.05\t92.52\n6\t13\t1996\t151\t0\t0.00\t0.23\t0.60\t97.90\n7\t14\t1996\t359\t0\t0.00\t0.09\t6.79\t89.64\n7\t15\t1996\t129\t0\t0.00\t0.16\t1.13\t97.34\n"
+    },
+    "no_msr_no_perf_invocation": {
+      "cmd": [
+        "turbostat",
+        "--no-msr",
+        "--no-perf",
+        "sleep",
+        "1"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "turbostat version 2026.02.14 - Len Brown <lenb@kernel.org>\nKernel command line: BOOT_IMAGE=/boot/vmlinuz-7.0.0-48-generic root=UUID=<REDACTED> ro quiet splash crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M\nCPUID(0): AuthenticAMD 0x10 CPUID levels\nCPUID(1): family:model:stepping 0x19:50:0 (25:80:0)\nCPUID(0x80000000): max_extended_levels: 0x80000023\nCPUID(1): SSE3 MONITOR No-SMX No-EIST No-TM2 No-HV TSC MSR No-ACPI-TM HT No-TM\nCPUID(6): APERF, No-TURBO, No-DTS, No-PTM, No-HWP, No-HWPnotify, No-HWPwindow, No-HWPepp, No-HWPpkg, No-EPB\nCPUID(7): No-SGX No-Hybrid\ncpu0: cpufreq driver: amd-pstate-epp\ncpu0: cpufreq governor: powersave\ncpufreq boost: 1\ncurrent_driver: acpi_idle\ncurrent_governor: menu\ncurrent_governor_ro: menu\ncpu0: POLL: CPUIDLE CORE POLL IDLE\ncpu0: C1: ACPI FFH MWAIT 0x0\ncpu0: C2: ACPI IOPORT 0x414\ncpu0: C3: ACPI IOPORT 0x415\nintel-rapl:0: package-0 disabled\nintel-rapl:0/intel-rapl:0:0: core disabled\n1.011481 sec\nCore\tCPU\tTSC_MHz\tIRQ\tNMI\tPOLL%\tC1%\tC2%\tC3%\n-\t-\t1985\t4578\t0\t0.00\t0.29\t3.74\t93.83\n0\t0\t1996\t401\t0\t0.00\t0.13\t5.03\t92.70\n0\t1\t1996\t65\t0\t0.00\t0.13\t0.74\t98.79\n1\t2\t1996\t228\t0\t0.00\t0.21\t3.95\t94.28\n1\t3\t1996\t164\t0\t0.00\t0.27\t1.63\t97.47\n2\t4\t1996\t516\t0\t0.00\t0.42\t6.75\t91.40\n2\t5\t1996\t324\t0\t0.01\t0.50\t2.77\t95.85\n3\t6\t1996\t150\t0\t0.00\t0.23\t2.14\t96.02\n3\t7\t1996\t178\t0\t0.00\t0.20\t2.28\t96.64\n4\t8\t1996\t796\t0\t0.01\t0.49\t9.53\t87.49\n4\t9\t1996\t236\t0\t0.00\t0.02\t2.56\t96.89\n5\t10\t1996\t318\t0\t0.00\t0.44\t4.51\t93.62\n5\t11\t1996\t111\t0\t0.00\t0.20\t2.03\t97.10\n6\t12\t1996\t409\t0\t0.00\t0.29\t6.57\t89.92\n6\t13\t1996\t160\t0\t0.00\t0.06\t1.85\t97.23\n7\t14\t1996\t422\t0\t0.00\t0.65\t6.94\t86.51\n7\t15\t1996\t100\t0\t0.00\t0.39\t0.93\t97.77\n"
+    },
+    "reason": "Access to /dev/cpu/0/msr denied without root; default invocation emits 'Failed to access /dev/cpu/0/msr' and 'Failed to access perf instructions retired counter', so package/CPU counters are not reliably usable without sudo. With --no-msr --no-perf it prints mostly CPUID/topology info."
+  },
+  "hf_token_configured": false,
+  "hf_token_details": {
+    "HF_TOKEN_env_present": false,
+    "token_file_present": false
+  },
+  "voxmancer_local_check": {
+    "voxmancer_repo_path": "/home/ai/Documentos/Voxmancer",
+    "note": "Read-only inspection; no files written or modified.",
+    "paths": {
+      "binary_validation_copy": {
+        "path": "/home/ai/voxmancer-validation/engines/crispasr-linux-x86_64/crispasr",
+        "exists": true,
+        "size_bytes": 33818904,
+        "sha256": "4d29d4c23777ac9de64f2e122a1b575cb0ffb9eff224029f23d7cc3cb5d05f3b"
+      },
+      "model_q4_k_home": {
+        "path": "/home/ai/models/voxmancer/cohere-nano/cohere-transcribe-2-nano-q4_k.gguf",
+        "exists": true,
+        "size_bytes": 283641920,
+        "sha256": "8371a9b6f043166d2775094de78bf070f949959abb5739be247c5300b8deb3b6"
+      },
+      "model_q8_0_home": {
+        "path": "/home/ai/models/voxmancer/cohere-nano/cohere-transcribe-2-nano-q8_0.gguf",
+        "exists": true,
+        "size_bytes": 504498240,
+        "sha256": "190d17c4cc5eb57cea55d4b8dae41ec1c033c6f7e8a7bd1efcd526d0cc4e9037"
+      },
+      "model_f16_home": {
+        "path": "/home/ai/models/voxmancer/cohere-nano/cohere-transcribe-2-nano-f16.gguf",
+        "exists": true,
+        "size_bytes": 918603776,
+        "sha256": "c3dca05556a881d37d9af2aeeb0b0fe90b2c11be9fda668369522524887f824c"
+      },
+      "voxmancer_cache_dir": {
+        "path": "/home/ai/Documentos/Voxmancer/.cache/crispasr",
+        "exists": true,
+        "contents": [
+          "scratch"
+        ]
+      }
+    }
+  },
+  "cores_note": "8 physical cores (core(s) per socket=8, socket(s)=1), 16 logical threads (2 threads/core)",
+  "sanitization_note": "Kernel cmdline root partition UUID redacted for repository hygiene."
+}

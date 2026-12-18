@@ -1,0 +1,3851 @@
+{
+  "milestone": "M0",
+  "task": "M0-T1",
+  "generated_at_utc": "2026-12-18T12:20:40.622457+00:00",
+  "channel_verification": {
+    "harness": "T3 Code -> OpenCode harness",
+    "agent_model_reported_by_runtime": "nan/deepseek-v4-flash",
+    "t3_thread_id": "97215003-f2b6-4368-8d2d-49d9d2d62a9c",
+    "opencode_binary": "/home/ai/.opencode/bin/opencode",
+    "opencode_version": "2.5.1",
+    "observed_processes": "opencode serve (0.1.16 runtime as shown by T3 env) and opencode-pty daemon running under user ai",
+    "subagents_launched": false,
+    "notes": "Channel verified by runtime metadata and local process/binary inspection; no secret values were recorded."
+  },
+  "repository_integrity": {
+    "voxforge": {
+      "path": "/datos/Voxforge",
+      "expected_head": "a78f45546a4b4b4df2e49ad0c9cc976af7d09c87",
+      "observed_head": "a78f45546a4b4b4df2e49ad0c9cc976af7d09c87",
+      "git_status_porcelain": "",
+      "clean": true,
+      "files_written_by_probe_inside_repo": []
+    },
+    "voxmancer": {
+      "path": "/home/ai/Documentos/Voxmancer",
+      "observed_head": "217bc2f4ffa494c0bd7a82b51871f18c611950ce",
+      "preexisting_git_status_porcelain": [
+        " M .opencode/opencode.jsonc",
+        " M AGENTS.md",
+        " M docs/project_status.md",
+        "?? .opencode/d1-guard.json"
+      ],
+      "preexisting_mtimes": {
+        ".opencode/opencode.jsonc": "2026-12-11 09:21:13 +0100",
+        "AGENTS.md": "2026-12-14 05:49:47 +0100",
+        "docs/project_status.md": "2026-12-14 08:24:10 +0100",
+        ".opencode/d1-guard.json": "2026-12-10 23:13:24 +0100"
+      },
+      "files_newer_than_probe_start_1255": [],
+      "files_written_by_probe_inside_repo": [],
+      "cache_dir_observed": "/home/ai/Documentos/Voxmancer/.cache/crispasr contains only empty scratch/ (mtime Dec 14 00:04)"
+    }
+  },
+  "host_summary": {
+    "hostname": "antares-monitor",
+    "os": "Ubuntu 26.04.1 LTS",
+    "kernel": "7.0.0-48-generic",
+    "cpu_model": "AMD Ryzen 7 7730U with Radeon Graphics",
+    "cores": 8,
+    "threads": 16,
+    "cpu_flag_booleans": {
+      "avx": true,
+      "avx2": true,
+      "fma": true,
+      "f16c": true,
+      "avx512f": false,
+      "avx512_vnni": false,
+      "amx_tile": false
+    },
+    "ram_total_bytes": 11885113344,
+    "ram_available_bytes": 4905553920,
+    "swap_total_bytes": 4294963200,
+    "cpu_governor": "powersave",
+    "loadavg": "0.56 0.29 0.21 2/1887 220184",
+    "rapl_readable_without_sudo": false,
+    "rapl_details": [
+      {
+        "path": "/sys/class/powercap/intel-rapl:0/energy_uj",
+        "mode": "0o100400",
+        "uid": 0,
+        "gid": 0,
+        "os_access_R_OK": false,
+        "value": null,
+        "error": "PermissionError: [Errno 13] Permission denied: '/sys/class/powercap/intel-rapl:0/energy_uj'"
+      },
+      {
+        "path": "/sys/class/powercap/intel-rapl:0:0/energy_uj",
+        "mode": "0o100400",
+        "uid": 0,
+        "gid": 0,
+        "os_access_R_OK": false,
+        "value": null,
+        "error": "PermissionError: [Errno 13] Permission denied: '/sys/class/powercap/intel-rapl:0:0/energy_uj'"
+      }
+    ],
+    "turbostat_usable_without_sudo": false,
+    "turbostat_reason": "Access to /dev/cpu/0/msr denied without root; default invocation emits 'Failed to access /dev/cpu/0/msr' and 'Failed to access perf instructions retired counter', so package/CPU counters are not reliably usable without sudo. With --no-msr --no-perf it prints mostly CPUID/topology info.",
+    "hf_token_configured": false,
+    "docker_version": "Client: Docker Engine - Community",
+    "ffmpeg_version": "ffmpeg version 8.0.1-3ubuntu2 Copyright (c) 2000-2025 the FFmpeg developers",
+    "ffprobe_version": "ffprobe version 8.0.1-3ubuntu2 Copyright (c) 2007-2025 the FFmpeg developers",
+    "python_versions": {
+      "uv_python_list_only_installed": {
+        "cmd": [
+          "uv",
+          "python",
+          "list",
+          "--only-installed"
+        ],
+        "exit_code": 0,
+        "stdout": "cpython-3.14.4-linux-x86_64-gnu     /usr/bin/python3.14\ncpython-3.14.4-linux-x86_64-gnu     /usr/bin/python3 -> python3.14\ncpython-3.12.16-linux-x86_64-gnu    /home/ai/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12\ncpython-3.11.15-linux-x86_64-gnu    /home/ai/.local/bin/python3.11 -> /home/ai/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11\ncpython-3.11.15-linux-x86_64-gnu    /home/ai/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11\n",
+        "stderr": ""
+      },
+      "usr_bin_python3_version": {
+        "cmd": [
+          "/usr/bin/python3",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stdout": "Python 3.14.4\n",
+        "stderr": ""
+      }
+    },
+    "voxmancer_local_check": {
+      "voxmancer_repo_path": "/home/ai/Documentos/Voxmancer",
+      "note": "Read-only inspection; no files written or modified.",
+      "paths": {
+        "binary_validation_copy": {
+          "path": "/home/ai/voxmancer-validation/engines/crispasr-linux-x86_64/crispasr",
+          "exists": true,
+          "size_bytes": 33818904,
+          "sha256": "4d29d4c23777ac9de64f2e122a1b575cb0ffb9eff224029f23d7cc3cb5d05f3b"
+        },
+        "model_q4_k_home": {
+          "path": "/home/ai/models/voxmancer/cohere-nano/cohere-transcribe-2-nano-q4_k.gguf",
+          "exists": true,
+          "size_bytes": 283641920,
+          "sha256": "8371a9b6f043166d2775094de78bf070f949959abb5739be247c5300b8deb3b6"
+        },
+        "model_q8_0_home": {
+          "path": "/home/ai/models/voxmancer/cohere-nano/cohere-transcribe-2-nano-q8_0.gguf",
+          "exists": true,
+          "size_bytes": 504498240,
+          "sha256": "190d17c4cc5eb57cea55d4b8dae41ec1c033c6f7e8a7bd1efcd526d0cc4e9037"
+        },
+        "model_f16_home": {
+          "path": "/home/ai/models/voxmancer/cohere-nano/cohere-transcribe-2-nano-f16.gguf",
+          "exists": true,
+          "size_bytes": 918603776,
+          "sha256": "c3dca05556a881d37d9af2aeeb0b0fe90b2c11be9fda668369522524887f824c"
+        },
+        "voxmancer_cache_dir": {
+          "path": "/home/ai/Documentos/Voxmancer/.cache/crispasr",
+          "exists": true,
+          "contents": [
+            "scratch"
+          ]
+        }
+      }
+    },
+    "evidence_file": "/tmp/voxforge-m0-probe/evidence/host_fingerprint.json"
+  },
+  "python_probe": {
+    "evidence_file": "/tmp/voxforge-m0-probe/evidence/python_env.json",
+    "venv": "/tmp/voxforge-m0-probe/venv-py",
+    "installed_versions": {
+      "pocket-tts": "4.0.1",
+      "torch": "2.16.0+cpu",
+      "torchao": "0.18.0+cpu",
+      "onnxruntime": null,
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "tokenizers": "0.23.3",
+      "sentencepiece": "0.2.3",
+      "huggingface-hub": "2.8.0",
+      "soundfile": "0.14.0",
+      "safetensors": "0.8.0",
+      "sherpa-onnx": null
+    },
+    "all_installed_distributions": [
+      "Jinja2==3.1.6",
+      "MarkupSafe==3.0.3",
+      "PyYAML==6.0.5",
+      "Pygments==2.21.0",
+      "annotated-doc==0.0.7",
+      "annotated-types==0.8.0",
+      "anyio==4.16.0",
+      "certifi==2022.12.7",
+      "cffi==2.1.1",
+      "charset-normalizer==2.1.1",
+      "click==8.5.1",
+      "einops==0.8.2",
+      "fastapi==0.168.3",
+      "filelock==4.6.1",
+      "fsspec==2026.9.0",
+      "h11==0.16.0",
+      "hf-xet==1.8.2",
+      "httpcore2==2.3.0",
+      "httpx2==2.3.0",
+      "huggingface_hub==2.8.0",
+      "idna==3.4",
+      "markdown-it-py==4.4.0",
+      "mdurl==0.1.2",
+      "mpmath==1.3.0",
+      "networkx==3.7",
+      "numpy==2.5.5",
+      "opentelemetry-api==1.46.2",
+      "packaging==24.1",
+      "pocket-tts==4.0.1",
+      "pycparser==3.12",
+      "pydantic==2.14.4",
+      "pydantic_core==2.50.5",
+      "python-multipart==0.0.36",
+      "requests==2.28.1",
+      "rich==15.0.0",
+      "safetensors==0.8.0",
+      "scipy==1.18.1",
+      "sentencepiece==0.2.3",
+      "setuptools==78.1.0",
+      "shellingham==1.5.4",
+      "soundfile==0.14.0",
+      "starlette==1.10.0",
+      "sympy==1.14.0",
+      "tokenizers==0.23.3",
+      "torch==2.16.0+cpu",
+      "torchao==0.18.0+cpu",
+      "tqdm==4.66.5",
+      "truststore==0.10.5",
+      "typer==0.29.4",
+      "typing-inspection==0.4.5",
+      "typing_extensions==4.16.0",
+      "urllib3==1.26.13",
+      "uvicorn==0.58.0"
+    ],
+    "incidents": [
+      {
+        "package": "tokenizers",
+        "initial_version_installed_by_resolver": "1.0.0",
+        "error": "'tokenizers.Tokenizer' object has no attribute 'get_vocab_size'",
+        "where": "pocket_tts/modules/text_conditioner.py:61 JsonTokenizer.__init__ called by TTSModel.load_model",
+        "resolution": "Pinned tokenizers<1 inside isolated venv -> tokenizers==0.23.3; pocket-tts requires tokenizers>=0.21 with no upper bound, so latest 1.0.0 is incompatible with pocket-tts 4.0.1",
+        "installed_after_fix": "0.23.3"
+      },
+      {
+        "note": "torchao prints a warning 'Detected no triton, on systems without Triton certain kernels will not work'; quantization still runs via _get_backend() == 'torchao'."
+      }
+    ],
+    "threads_note": "pocket_tts/models/tts_model.py calls torch.set_num_threads(1) at import; default measured num_threads=1. Explicit 4-thread runs set torch.set_num_threads(4) after import. torch.get_num_interop_threads()=16 (default observed).",
+    "seed": 1234,
+    "phrases": {
+      "S_CAST": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la plaza del centro a las siete y cuarto?",
+      "S_TECH": "El servidor HTTP devuelve código 422 con RTF de 0,35 en CPU Ryzen 7 7730U usando Docker y JSON."
+    },
+    "metric_definitions": "ttfa_s = seconds from calling generate_audio_stream to first yielded chunk; gen_time_s = total stream call wall time; audio_duration_s = num_samples/24000; rtf = gen_time_s/audio_duration_s (<1 faster than real time); rtxf = audio_duration_s/gen_time_s; peak_rss_mb = VmHWM from /proc/self/status at process end (after warm pass if any).",
+    "hf_weights_downloaded_without_token": true,
+    "hf_cache_files": [
+      {
+        "repo_id": "kyutai/pocket-tts-without-voice-cloning",
+        "filename": "languages/spanish/model.safetensors",
+        "ok": true,
+        "size_bytes": 219029196,
+        "sha256": "c4988ff376692f2ab1e85b17350755b08f16e49c0b5f0de8b271efa9abd71de7",
+        "resolved_path": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/1e08e6a23401048648a9fdcfde2f89348215c2a7/languages/spanish/model.safetensors",
+        "real_path": "/home/ai/.cache/huggingface/hub/blobs/ff/ff86eee4bbc1eb694546bf5c4368eedbc9c776ef2785cde3007c98aaa137f6ad"
+      },
+      {
+        "repo_id": "kyutai/pocket-tts-without-voice-cloning",
+        "filename": "languages/spanish/tokenizer.json",
+        "ok": true,
+        "size_bytes": 246610,
+        "sha256": "9ade09bbdc64ab2b59952b90773fa0890b780ece4fd5aef0d36a00c6ad5f0531",
+        "resolved_path": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/4e1e0a3e611c51c0b4ed8174fc10f32a54644303/languages/spanish/tokenizer.json",
+        "real_path": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/blobs/3688d1dc50e27ea062c46d0472b1ba82fdbcb7c2"
+      },
+      {
+        "repo_id": "kyutai/pocket-tts-without-voice-cloning",
+        "filename": "languages/spanish/embeddings/lola.safetensors",
+        "ok": true,
+        "size_bytes": 5457720,
+        "sha256": "967b8f08639345ff5ad1a912a5542fe421518c3f80b87d52078c6726348ab1e7",
+        "resolved_path": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish/embeddings/lola.safetensors",
+        "real_path": "/home/ai/.cache/huggingface/hub/blobs/ad/ad498047ed51d4ba67ec14c589d6d07845d93e9f159e19f012e3149d41b2684a"
+      },
+      {
+        "repo_id": "kyutai/pocket-tts-without-voice-cloning",
+        "filename": "languages/spanish_24l/model.safetensors",
+        "ok": true,
+        "size_bytes": 672178676,
+        "sha256": "0e9dcb4dbd3da8a2bd3570e9bd3aeb4f3588164fe357fb19980472457863818f",
+        "resolved_path": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/4e1e0a3e611c51c0b4ed8174fc10f32a54644303/languages/spanish_24l/model.safetensors",
+        "real_path": "/home/ai/.cache/huggingface/hub/blobs/8c/8c72e6fe10ba039d099d726b99a26502746bc066d2f3ef5c986fc22f5d560ac8"
+      },
+      {
+        "repo_id": "kyutai/pocket-tts-without-voice-cloning",
+        "filename": "languages/spanish_24l/tokenizer.json",
+        "ok": true,
+        "size_bytes": 246610,
+        "sha256": "9ade09bbdc64ab2b59952b90773fa0890b780ece4fd5aef0d36a00c6ad5f0531",
+        "resolved_path": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/4e1e0a3e611c51c0b4ed8174fc10f32a54644303/languages/spanish_24l/tokenizer.json",
+        "real_path": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/blobs/3688d1dc50e27ea062c46d0472b1ba82fdbcb7c2"
+      },
+      {
+        "repo_id": "kyutai/pocket-tts-without-voice-cloning",
+        "filename": "languages/spanish_24l/embeddings/lola.safetensors",
+        "ok": true,
+        "size_bytes": 21831000,
+        "sha256": "3faac2398fb97f01c11af3ce45023063b0aa30b7b5569ab724fe57b87f46e43a",
+        "resolved_path": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish_24l/embeddings/lola.safetensors",
+        "real_path": "/home/ai/.cache/huggingface/hub/blobs/57/570e9e03059abdde06f737352a899f8ac5429f824c7ea793f41d2a1d28a11800"
+      },
+      {
+        "repo_id": "inferencekey/pocket-tts-spanish-24l-castilian",
+        "filename": "config.yaml",
+        "ok": true,
+        "size_bytes": 1276,
+        "sha256": "4a750e2156aac45825a1c2015f24376dfbe4ed7471ebe64cf729abca86fb4402",
+        "resolved_path": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/config.yaml",
+        "real_path": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/blobs/6d2483c4bc8065f2e2fe96c6697ee029596c9d47"
+      },
+      {
+        "repo_id": "inferencekey/pocket-tts-spanish-24l-castilian",
+        "filename": "model.safetensors",
+        "ok": true,
+        "size_bytes": 1344315200,
+        "sha256": "c40496bfc6357a56dccfd836d698b7f420f5d9eaa1072efde40bde049d7d690d",
+        "resolved_path": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/model.safetensors",
+        "real_path": "/home/ai/.cache/huggingface/hub/blobs/b0/b0e7508abc4f6609e1f19025674e079e11a6401d1ba885b09f3aec2bbf2d403b"
+      },
+      {
+        "repo_id": "kyutai/tts-voices",
+        "filename": "alba-mackenna/casual.wav",
+        "ok": true,
+        "size_bytes": 958542,
+        "sha256": "46264e83cb99115c3d210260e029117566d9c64f20266d10daa78107759ede3e",
+        "resolved_path": "/home/ai/.cache/huggingface/hub/models--kyutai--tts-voices/snapshots/323332d33f997de8394f24a193e1a76df720e01a/alba-mackenna/casual.wav",
+        "real_path": "/home/ai/.cache/huggingface/hub/blobs/05/055876f70ad9d44d26e9a3091951a5d22e4fb1c8632db88edaa19d6a596183fb"
+      }
+    ],
+    "hf_repo_metadata": {
+      "kyutai/pocket-tts-without-voice-cloning": {
+        "sha": "0fc18535ef60b43603130f82832a2b6dbbe6b04b",
+        "gated": false,
+        "private": false,
+        "lastModified": "2026-12-03 19:23:57+00:00"
+      },
+      "inferencekey/pocket-tts-spanish-24l-castilian": {
+        "sha": "283ca276b39f7aec8f58a88a3e07ef386d69e241",
+        "gated": false,
+        "private": false,
+        "lastModified": "2026-10-14 11:20:17+00:00"
+      },
+      "kyutai/tts-voices": {
+        "sha": "323332d33f997de8394f24a193e1a76df720e01a",
+        "gated": false,
+        "private": false,
+        "lastModified": "2026-03-09 16:05:29+00:00"
+      },
+      "kyutai/pocket-tts": {
+        "sha": "64d365c78d353ddeadadf12dd2a2baaeeb7ae602",
+        "gated": "auto",
+        "private": false,
+        "lastModified": "2026-12-03 19:23:54+00:00"
+      }
+    },
+    "gated_repo_behavior": "kyutai/pocket-tts is gated and fails without token with GatedRepoError 401; pocket-tts Python and Rust automatically fall back to public kyutai/pocket-tts-without-voice-cloning weights (has_voice_cloning=false; lola precomputed voice works). inferencekey/pocket-tts-spanish-24l-castilian is public/non-gated (HF API gated=false) and downloads/runs without token; its default voice is alba casual.wav from public kyutai/tts-voices cloned at runtime.",
+    "runs": {
+      "py_es6l_fp32": {
+        "default_threads_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 1.0686,
+          "voice_state_time_s": 0.0025,
+          "num_threads": 1,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": false,
+          "origin": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+          "num_flow_layers": 6,
+          "quant_backend": null,
+          "sample_quant_types": null,
+          "sample_rate": 24000,
+          "voice_source": "lola",
+          "peak_rss_mb": 1000.17,
+          "rss_final": {
+            "VmPeak": 3015196,
+            "VmPeak_mb": 2944.53,
+            "VmHWM": 1024176,
+            "VmHWM_mb": 1000.17,
+            "VmRSS": 915528,
+            "VmRSS_mb": 894.07
+          },
+          "castilian_extra": null,
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 0.2787,
+                "gen_time_s": 2.4382,
+                "audio_duration_s": 6.32,
+                "num_samples": 151680,
+                "num_chunks": 79,
+                "rtf": 0.3858,
+                "rtfx": 2.5921,
+                "rms_linear": 0.0662267878651619,
+                "rms_dbfs": -23.58,
+                "peak_abs": 0.40118300914764404,
+                "peak_dbfs": -7.93,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3015196,
+                  "VmPeak_mb": 2944.53,
+                  "VmHWM": 1024176,
+                  "VmHWM_mb": 1000.17,
+                  "VmRSS": 852904,
+                  "VmRSS_mb": 832.91
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_fp32_S_CAST.wav",
+                "wav_size_bytes": 303404,
+                "wav_sha256": "7fdbb2d8e220a05867240d551c2015c176e6dc322ed458572059fd4ed425a371"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 0.162,
+                "gen_time_s": 4.4349,
+                "audio_duration_s": 12.24,
+                "num_samples": 293760,
+                "num_chunks": 153,
+                "rtf": 0.3623,
+                "rtfx": 2.7599,
+                "rms_linear": 0.05237158015370369,
+                "rms_dbfs": -25.62,
+                "peak_abs": 0.4250502288341522,
+                "peak_dbfs": -7.43,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3015196,
+                  "VmPeak_mb": 2944.53,
+                  "VmHWM": 1024176,
+                  "VmHWM_mb": 1000.17,
+                  "VmRSS": 915528,
+                  "VmRSS_mb": 894.07
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_fp32_S_TECH.wav",
+                "wav_size_bytes": 587564,
+                "wav_sha256": "f744c77c6e7796bcfae73b40697578a8051a70207954e780c9533ea3d8bd0415"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+              "elapsed_s": 0.0
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts/languages/spanish/model.safetensors@3e82814a68665eec246ff649b14c71331f955c06",
+              "ok": false,
+              "error_type": "GatedRepoError",
+              "error": "401 Client Error. (Request ID: Root=1-6b252125-72f4b2df38b2a36d7d82e07b;0951a1d7-73ed-4e0b-a2f3-3a4f69e0ed77)\n\nCannot access gated repo for url https://huggingface.co/kyutai/pocket-tts/resolve/3e82814a68665eec246ff649b14c71331f955c06/languages/spanish/model.safetensors.\nAccess to model kyutai/pocket-tts is restricted. You must have access to it and be authenticated to access it. Please log in.",
+              "elapsed_s": 0.3057
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish/model.safetensors@1e08e6a23401048648a9fdcfde2f89348215c2a7",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/1e08e6a23401048648a9fdcfde2f89348215c2a7/languages/spanish/model.safetensors",
+              "elapsed_s": 0.0031
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish/embeddings/lola.safetensors@a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish/embeddings/lola.safetensors",
+              "elapsed_s": 0.0002
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es6l_fp32__tdefault__cold.json"
+        },
+        "threads_4_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 1.0333,
+          "voice_state_time_s": 0.0032,
+          "num_threads": 4,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": false,
+          "origin": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+          "num_flow_layers": 6,
+          "quant_backend": null,
+          "sample_quant_types": null,
+          "sample_rate": 24000,
+          "voice_source": "lola",
+          "peak_rss_mb": 1000.25,
+          "rss_final": {
+            "VmPeak": 3665256,
+            "VmPeak_mb": 3579.35,
+            "VmHWM": 1024252,
+            "VmHWM_mb": 1000.25,
+            "VmRSS": 917800,
+            "VmRSS_mb": 896.29
+          },
+          "castilian_extra": null,
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 0.1432,
+                "gen_time_s": 2.3614,
+                "audio_duration_s": 6.32,
+                "num_samples": 151680,
+                "num_chunks": 79,
+                "rtf": 0.3736,
+                "rtfx": 2.6764,
+                "rms_linear": 0.0662267878651619,
+                "rms_dbfs": -23.58,
+                "peak_abs": 0.40118300914764404,
+                "peak_dbfs": -7.93,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3665256,
+                  "VmPeak_mb": 3579.35,
+                  "VmHWM": 1024252,
+                  "VmHWM_mb": 1000.25,
+                  "VmRSS": 854424,
+                  "VmRSS_mb": 834.4
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_fp32_t4_S_CAST.wav",
+                "wav_size_bytes": 303404,
+                "wav_sha256": "9157375e51928d99d726b26f6eeb3e2b888ea7bb94fee1d699b6807f25a0d2cc"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 0.1061,
+                "gen_time_s": 4.6442,
+                "audio_duration_s": 12.24,
+                "num_samples": 293760,
+                "num_chunks": 153,
+                "rtf": 0.3794,
+                "rtfx": 2.6355,
+                "rms_linear": 0.05237158015370369,
+                "rms_dbfs": -25.62,
+                "peak_abs": 0.4250502288341522,
+                "peak_dbfs": -7.43,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3665256,
+                  "VmPeak_mb": 3579.35,
+                  "VmHWM": 1024252,
+                  "VmHWM_mb": 1000.25,
+                  "VmRSS": 917800,
+                  "VmRSS_mb": 896.29
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_fp32_t4_S_TECH.wav",
+                "wav_size_bytes": 587564,
+                "wav_sha256": "1d39492f451af460fd71ac71a3e5878f9e162b7535ae8eaf56fe98c03a6021ce"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+              "elapsed_s": 0.0
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts/languages/spanish/model.safetensors@3e82814a68665eec246ff649b14c71331f955c06",
+              "ok": false,
+              "error_type": "GatedRepoError",
+              "error": "401 Client Error. (Request ID: Root=1-6b252280-39e550244c134ba71591b9a1;96e5fb22-763d-49a8-bbff-a8715ba6c273)\n\nCannot access gated repo for url https://huggingface.co/kyutai/pocket-tts/resolve/3e82814a68665eec246ff649b14c71331f955c06/languages/spanish/model.safetensors.\nAccess to model kyutai/pocket-tts is restricted. You must have access to it and be authenticated to access it. Please log in.",
+              "elapsed_s": 0.2988
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish/model.safetensors@1e08e6a23401048648a9fdcfde2f89348215c2a7",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/1e08e6a23401048648a9fdcfde2f89348215c2a7/languages/spanish/model.safetensors",
+              "elapsed_s": 0.0047
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish/embeddings/lola.safetensors@a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish/embeddings/lola.safetensors",
+              "elapsed_s": 0.0004
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es6l_fp32__t4__cold.json"
+        }
+      },
+      "py_es6l_int8": {
+        "default_threads_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 1.599,
+          "voice_state_time_s": 0.001,
+          "num_threads": 1,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": false,
+          "origin": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+          "num_flow_layers": 6,
+          "quant_backend": "torchao",
+          "sample_quant_types": {
+            "self_attn_q": "StreamingMultiheadAttention",
+            "linear1": "Linear",
+            "linear2": "Linear",
+            "mimi_conv_type": "StreamingConv1d"
+          },
+          "sample_rate": 24000,
+          "voice_source": "lola",
+          "peak_rss_mb": 1000.06,
+          "rss_final": {
+            "VmPeak": 3015056,
+            "VmPeak_mb": 2944.39,
+            "VmHWM": 1024064,
+            "VmHWM_mb": 1000.06,
+            "VmRSS": 711484,
+            "VmRSS_mb": 694.81
+          },
+          "castilian_extra": null,
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 1.5008,
+                "gen_time_s": 5.8931,
+                "audio_duration_s": 6.32,
+                "num_samples": 151680,
+                "num_chunks": 79,
+                "rtf": 0.9324,
+                "rtfx": 1.0724,
+                "rms_linear": 0.06554193794727325,
+                "rms_dbfs": -23.67,
+                "peak_abs": 0.39477354288101196,
+                "peak_dbfs": -8.07,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3015056,
+                  "VmPeak_mb": 2944.39,
+                  "VmHWM": 1024064,
+                  "VmHWM_mb": 1000.06,
+                  "VmRSS": 711052,
+                  "VmRSS_mb": 694.39
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_S_CAST.wav",
+                "wav_size_bytes": 303404,
+                "wav_sha256": "fa65186a25d35a419328c67d22e1794407f64c2882cb683469e72aa4f5391092"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 1.124,
+                "gen_time_s": 10.8254,
+                "audio_duration_s": 11.84,
+                "num_samples": 284160,
+                "num_chunks": 148,
+                "rtf": 0.9143,
+                "rtfx": 1.0937,
+                "rms_linear": 0.05263650417327881,
+                "rms_dbfs": -25.57,
+                "peak_abs": 0.4247135818004608,
+                "peak_dbfs": -7.44,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3015056,
+                  "VmPeak_mb": 2944.39,
+                  "VmHWM": 1024064,
+                  "VmHWM_mb": 1000.06,
+                  "VmRSS": 711448,
+                  "VmRSS_mb": 694.77
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_S_TECH.wav",
+                "wav_size_bytes": 568364,
+                "wav_sha256": "aa7a5c0e04ce5c55ee8713f2554c4abd63b4e1122ae2db9d937acd62ffb547be"
+              }
+            },
+            "warm": {
+              "S_CAST": {
+                "pass": "warm",
+                "ttfa_s": 1.4828,
+                "gen_time_s": 5.8811,
+                "audio_duration_s": 6.32,
+                "num_samples": 151680,
+                "num_chunks": 79,
+                "rtf": 0.9306,
+                "rtfx": 1.0746,
+                "rms_linear": 0.06554193794727325,
+                "rms_dbfs": -23.67,
+                "peak_abs": 0.39477354288101196,
+                "peak_dbfs": -8.07,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3015056,
+                  "VmPeak_mb": 2944.39,
+                  "VmHWM": 1024064,
+                  "VmHWM_mb": 1000.06,
+                  "VmRSS": 711468,
+                  "VmRSS_mb": 694.79
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_S_CAST_warm.wav",
+                "wav_size_bytes": 303404,
+                "wav_sha256": "fa65186a25d35a419328c67d22e1794407f64c2882cb683469e72aa4f5391092"
+              },
+              "S_TECH": {
+                "pass": "warm",
+                "ttfa_s": 1.1286,
+                "gen_time_s": 10.7896,
+                "audio_duration_s": 11.84,
+                "num_samples": 284160,
+                "num_chunks": 148,
+                "rtf": 0.9113,
+                "rtfx": 1.0974,
+                "rms_linear": 0.05263650417327881,
+                "rms_dbfs": -25.57,
+                "peak_abs": 0.4247135818004608,
+                "peak_dbfs": -7.44,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3015056,
+                  "VmPeak_mb": 2944.39,
+                  "VmHWM": 1024064,
+                  "VmHWM_mb": 1000.06,
+                  "VmRSS": 711484,
+                  "VmRSS_mb": 694.81
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_S_TECH_warm.wav",
+                "wav_size_bytes": 568364,
+                "wav_sha256": "aa7a5c0e04ce5c55ee8713f2554c4abd63b4e1122ae2db9d937acd62ffb547be"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+              "elapsed_s": 0.0
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts/languages/spanish/model.safetensors@3e82814a68665eec246ff649b14c71331f955c06",
+              "ok": false,
+              "error_type": "GatedRepoError",
+              "error": "401 Client Error. (Request ID: Root=1-6b252134-524c8090156314081c677ee8;35ac1429-f01d-42b7-8268-15a03a480d56)\n\nCannot access gated repo for url https://huggingface.co/kyutai/pocket-tts/resolve/3e82814a68665eec246ff649b14c71331f955c06/languages/spanish/model.safetensors.\nAccess to model kyutai/pocket-tts is restricted. You must have access to it and be authenticated to access it. Please log in.",
+              "elapsed_s": 0.2668
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish/model.safetensors@1e08e6a23401048648a9fdcfde2f89348215c2a7",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/1e08e6a23401048648a9fdcfde2f89348215c2a7/languages/spanish/model.safetensors",
+              "elapsed_s": 0.0003
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish/embeddings/lola.safetensors@a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish/embeddings/lola.safetensors",
+              "elapsed_s": 0.0005
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es6l_int8__tdefault__cold.json"
+        },
+        "threads_4_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 1.4669,
+          "voice_state_time_s": 0.0009,
+          "num_threads": 4,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": false,
+          "origin": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+          "num_flow_layers": 6,
+          "quant_backend": "torchao",
+          "sample_quant_types": {
+            "self_attn_q": "StreamingMultiheadAttention",
+            "linear1": "Linear",
+            "linear2": "Linear",
+            "mimi_conv_type": "StreamingConv1d"
+          },
+          "sample_rate": 24000,
+          "voice_source": "lola",
+          "peak_rss_mb": 1001.16,
+          "rss_final": {
+            "VmPeak": 3424672,
+            "VmPeak_mb": 3344.41,
+            "VmHWM": 1025188,
+            "VmHWM_mb": 1001.16,
+            "VmRSS": 762428,
+            "VmRSS_mb": 744.56
+          },
+          "castilian_extra": null,
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 0.5576,
+                "gen_time_s": 3.2111,
+                "audio_duration_s": 6.32,
+                "num_samples": 151680,
+                "num_chunks": 79,
+                "rtf": 0.5081,
+                "rtfx": 1.9682,
+                "rms_linear": 0.06554193794727325,
+                "rms_dbfs": -23.67,
+                "peak_abs": 0.3947734832763672,
+                "peak_dbfs": -8.07,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3424672,
+                  "VmPeak_mb": 3344.41,
+                  "VmHWM": 1025188,
+                  "VmHWM_mb": 1001.16,
+                  "VmRSS": 714108,
+                  "VmRSS_mb": 697.37
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_t4_S_CAST.wav",
+                "wav_size_bytes": 303404,
+                "wav_sha256": "1fc1f5bbce22f357c8ecc5a8aeec66c998572e7330a88cbcd76d51e1c6b2605f"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 0.4181,
+                "gen_time_s": 5.929,
+                "audio_duration_s": 11.84,
+                "num_samples": 284160,
+                "num_chunks": 148,
+                "rtf": 0.5008,
+                "rtfx": 1.9969,
+                "rms_linear": 0.05263650417327881,
+                "rms_dbfs": -25.57,
+                "peak_abs": 0.42471349239349365,
+                "peak_dbfs": -7.44,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3424672,
+                  "VmPeak_mb": 3344.41,
+                  "VmHWM": 1025188,
+                  "VmHWM_mb": 1001.16,
+                  "VmRSS": 762428,
+                  "VmRSS_mb": 744.56
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_t4_S_TECH.wav",
+                "wav_size_bytes": 568364,
+                "wav_sha256": "d05c80261f64df706fa74a345044935e6f0d904fa2841452e9fe2d486a7cb6ab"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+              "elapsed_s": 0.0
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts/languages/spanish/model.safetensors@3e82814a68665eec246ff649b14c71331f955c06",
+              "ok": false,
+              "error_type": "GatedRepoError",
+              "error": "401 Client Error. (Request ID: Root=1-6b25228b-7a304a5d1ce23da50b3b5816;35f419c4-5369-4411-9d18-8675bce00407)\n\nCannot access gated repo for url https://huggingface.co/kyutai/pocket-tts/resolve/3e82814a68665eec246ff649b14c71331f955c06/languages/spanish/model.safetensors.\nAccess to model kyutai/pocket-tts is restricted. You must have access to it and be authenticated to access it. Please log in.",
+              "elapsed_s": 0.2718
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish/model.safetensors@1e08e6a23401048648a9fdcfde2f89348215c2a7",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/1e08e6a23401048648a9fdcfde2f89348215c2a7/languages/spanish/model.safetensors",
+              "elapsed_s": 0.0003
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish/embeddings/lola.safetensors@a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish/embeddings/lola.safetensors",
+              "elapsed_s": 0.0003
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es6l_int8__t4__cold.json"
+        },
+        "offline_stream_blocked_net": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 1.4941,
+          "voice_state_time_s": 0.0009,
+          "num_threads": 1,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": false,
+          "origin": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+          "num_flow_layers": 6,
+          "quant_backend": "torchao",
+          "sample_quant_types": {
+            "self_attn_q": "StreamingMultiheadAttention",
+            "linear1": "Linear",
+            "linear2": "Linear",
+            "mimi_conv_type": "StreamingConv1d"
+          },
+          "sample_rate": 24000,
+          "voice_source": "lola",
+          "peak_rss_mb": 999.95,
+          "rss_final": {
+            "VmPeak": 3015236,
+            "VmPeak_mb": 2944.57,
+            "VmHWM": 1023948,
+            "VmHWM_mb": 999.95,
+            "VmRSS": 710000,
+            "VmRSS_mb": 693.36
+          },
+          "castilian_extra": null,
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 1.505,
+                "gen_time_s": 5.9183,
+                "audio_duration_s": 6.32,
+                "num_samples": 151680,
+                "num_chunks": 79,
+                "rtf": 0.9364,
+                "rtfx": 1.0679,
+                "rms_linear": 0.06554193794727325,
+                "rms_dbfs": -23.67,
+                "peak_abs": 0.39477354288101196,
+                "peak_dbfs": -8.07,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3015236,
+                  "VmPeak_mb": 2944.57,
+                  "VmHWM": 1023948,
+                  "VmHWM_mb": 999.95,
+                  "VmRSS": 709812,
+                  "VmRSS_mb": 693.18
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_offline_S_CAST.wav",
+                "wav_size_bytes": 303404,
+                "wav_sha256": "fa65186a25d35a419328c67d22e1794407f64c2882cb683469e72aa4f5391092"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 1.1246,
+                "gen_time_s": 10.8398,
+                "audio_duration_s": 11.84,
+                "num_samples": 284160,
+                "num_chunks": 148,
+                "rtf": 0.9155,
+                "rtfx": 1.0923,
+                "rms_linear": 0.05263650417327881,
+                "rms_dbfs": -25.57,
+                "peak_abs": 0.4247135818004608,
+                "peak_dbfs": -7.44,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 3015236,
+                  "VmPeak_mb": 2944.57,
+                  "VmHWM": 1023948,
+                  "VmHWM_mb": 999.95,
+                  "VmRSS": 710000,
+                  "VmRSS_mb": 693.36
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_offline_S_TECH.wav",
+                "wav_size_bytes": 568364,
+                "wav_sha256": "aa7a5c0e04ce5c55ee8713f2554c4abd63b4e1122ae2db9d937acd62ffb547be"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish.yaml",
+              "elapsed_s": 0.0
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts/languages/spanish/model.safetensors@3e82814a68665eec246ff649b14c71331f955c06",
+              "ok": false,
+              "error_type": "LocalEntryNotFoundError",
+              "error": "An error happened while trying to locate the file on the Hub and we cannot find the requested files in the local cache. Please check your connection and try again or make sure your Internet connection is on.",
+              "elapsed_s": 0.1353
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish/model.safetensors@1e08e6a23401048648a9fdcfde2f89348215c2a7",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/1e08e6a23401048648a9fdcfde2f89348215c2a7/languages/spanish/model.safetensors",
+              "elapsed_s": 0.0002
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish/embeddings/lola.safetensors@a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish/embeddings/lola.safetensors",
+              "elapsed_s": 0.0003
+            }
+          ],
+          "env": {
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_DATASETS_OFFLINE": "1",
+            "http_proxy": "http://127.0.0.1:9",
+            "https_proxy": "http://127.0.0.1:9",
+            "HTTP_PROXY": "http://127.0.0.1:9",
+            "HTTPS_PROXY": "http://127.0.0.1:9"
+          },
+          "block_net_requested": true,
+          "network_blocked_by_probe": true,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es6l_int8__tdefault__offline.json"
+        }
+      },
+      "py_es24l_base_fp32": {
+        "default_threads_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 2.6088,
+          "voice_state_time_s": 0.0097,
+          "num_threads": 1,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": false,
+          "origin": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+          "num_flow_layers": 24,
+          "quant_backend": null,
+          "sample_quant_types": null,
+          "sample_rate": 24000,
+          "voice_source": "lola",
+          "peak_rss_mb": 2292.04,
+          "rss_final": {
+            "VmPeak": 4786664,
+            "VmPeak_mb": 4674.48,
+            "VmHWM": 2347048,
+            "VmHWM_mb": 2292.04,
+            "VmRSS": 1751580,
+            "VmRSS_mb": 1710.53
+          },
+          "castilian_extra": null,
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 0.6815,
+                "gen_time_s": 7.1896,
+                "audio_duration_s": 6.24,
+                "num_samples": 149760,
+                "num_chunks": 78,
+                "rtf": 1.1522,
+                "rtfx": 0.8679,
+                "rms_linear": 0.06861777603626251,
+                "rms_dbfs": -23.27,
+                "peak_abs": 0.3921729326248169,
+                "peak_dbfs": -8.13,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 4786664,
+                  "VmPeak_mb": 4674.48,
+                  "VmHWM": 2347048,
+                  "VmHWM_mb": 2292.04,
+                  "VmRSS": 1749780,
+                  "VmRSS_mb": 1708.77
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_fp32_S_CAST.wav",
+                "wav_size_bytes": 299564,
+                "wav_sha256": "1c860f64e40dd6ce7063d4ffce0c069e97ab095cf1e83a8ad5765f88a3dcf236"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 0.5271,
+                "gen_time_s": 12.3868,
+                "audio_duration_s": 10.88,
+                "num_samples": 261120,
+                "num_chunks": 136,
+                "rtf": 1.1385,
+                "rtfx": 0.8784,
+                "rms_linear": 0.055258866399526596,
+                "rms_dbfs": -25.15,
+                "peak_abs": 0.34154728055000305,
+                "peak_dbfs": -9.33,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 4786664,
+                  "VmPeak_mb": 4674.48,
+                  "VmHWM": 2347048,
+                  "VmHWM_mb": 2292.04,
+                  "VmRSS": 1798140,
+                  "VmRSS_mb": 1756.0
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_fp32_S_TECH.wav",
+                "wav_size_bytes": 522284,
+                "wav_sha256": "72540a44d8fbfb407b1edbacc042899e121d08d9d0c6eb1c3762fe8885bca0cc"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+              "elapsed_s": 0.0
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts/languages/spanish_24l/model.safetensors@2dd944b099d06bb9edbd221fef138685711d9bf0",
+              "ok": false,
+              "error_type": "GatedRepoError",
+              "error": "401 Client Error. (Request ID: Root=1-6b25215b-2f6be52825aed2cb2fc14383;a48dba86-eaf6-4be5-b51b-026bf223cb2c)\n\nCannot access gated repo for url https://huggingface.co/kyutai/pocket-tts/resolve/2dd944b099d06bb9edbd221fef138685711d9bf0/languages/spanish_24l/model.safetensors.\nAccess to model kyutai/pocket-tts is restricted. You must have access to it and be authenticated to access it. Please log in.",
+              "elapsed_s": 0.3538
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish_24l/model.safetensors@4e1e0a3e611c51c0b4ed8174fc10f32a54644303",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/4e1e0a3e611c51c0b4ed8174fc10f32a54644303/languages/spanish_24l/model.safetensors",
+              "elapsed_s": 0.0003
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish_24l/embeddings/lola.safetensors@a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish_24l/embeddings/lola.safetensors",
+              "elapsed_s": 0.0002
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es24l_base_fp32__tdefault__cold.json"
+        },
+        "threads_4_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 2.5555,
+          "voice_state_time_s": 0.0122,
+          "num_threads": 4,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": false,
+          "origin": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+          "num_flow_layers": 24,
+          "quant_backend": null,
+          "sample_quant_types": null,
+          "sample_rate": 24000,
+          "voice_source": "lola",
+          "peak_rss_mb": 2297.54,
+          "rss_final": {
+            "VmPeak": 5007864,
+            "VmPeak_mb": 4890.49,
+            "VmHWM": 2352676,
+            "VmHWM_mb": 2297.54,
+            "VmRSS": 1771940,
+            "VmRSS_mb": 1730.41
+          },
+          "castilian_extra": null,
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 0.437,
+                "gen_time_s": 7.0103,
+                "audio_duration_s": 6.24,
+                "num_samples": 149760,
+                "num_chunks": 78,
+                "rtf": 1.1234,
+                "rtfx": 0.8901,
+                "rms_linear": 0.06861777603626251,
+                "rms_dbfs": -23.27,
+                "peak_abs": 0.3921729624271393,
+                "peak_dbfs": -8.13,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 5007864,
+                  "VmPeak_mb": 4890.49,
+                  "VmHWM": 2352676,
+                  "VmHWM_mb": 2297.54,
+                  "VmRSS": 1773904,
+                  "VmRSS_mb": 1732.33
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_fp32_t4_S_CAST.wav",
+                "wav_size_bytes": 299564,
+                "wav_sha256": "496ab63e97a905eae17bc78edbdd7ee2c554afde7830f05bbb2a20ce837b7faf"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 0.3257,
+                "gen_time_s": 12.0271,
+                "audio_duration_s": 10.88,
+                "num_samples": 261120,
+                "num_chunks": 136,
+                "rtf": 1.1054,
+                "rtfx": 0.9046,
+                "rms_linear": 0.055258866399526596,
+                "rms_dbfs": -25.15,
+                "peak_abs": 0.34154728055000305,
+                "peak_dbfs": -9.33,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 5007864,
+                  "VmPeak_mb": 4890.49,
+                  "VmHWM": 2352676,
+                  "VmHWM_mb": 2297.54,
+                  "VmRSS": 1771940,
+                  "VmRSS_mb": 1730.41
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_fp32_t4_S_TECH.wav",
+                "wav_size_bytes": 522284,
+                "wav_sha256": "53a7aafcab36ffb635112a74b19268e71ab2cf5c9ce61ad4568998025183f80f"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+              "elapsed_s": 0.0
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts/languages/spanish_24l/model.safetensors@2dd944b099d06bb9edbd221fef138685711d9bf0",
+              "ok": false,
+              "error_type": "GatedRepoError",
+              "error": "401 Client Error. (Request ID: Root=1-6b25229a-5a20f40f399130154b42fae1;3efe393c-bf2e-44cc-a62e-5ec30c1a68a4)\n\nCannot access gated repo for url https://huggingface.co/kyutai/pocket-tts/resolve/2dd944b099d06bb9edbd221fef138685711d9bf0/languages/spanish_24l/model.safetensors.\nAccess to model kyutai/pocket-tts is restricted. You must have access to it and be authenticated to access it. Please log in.",
+              "elapsed_s": 0.2974
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish_24l/model.safetensors@4e1e0a3e611c51c0b4ed8174fc10f32a54644303",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/4e1e0a3e611c51c0b4ed8174fc10f32a54644303/languages/spanish_24l/model.safetensors",
+              "elapsed_s": 0.0002
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish_24l/embeddings/lola.safetensors@a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish_24l/embeddings/lola.safetensors",
+              "elapsed_s": 0.0003
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es24l_base_fp32__t4__cold.json"
+        }
+      },
+      "py_es24l_base_int8": {
+        "default_threads_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 4.4594,
+          "voice_state_time_s": 0.0017,
+          "num_threads": 1,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": false,
+          "origin": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+          "num_flow_layers": 24,
+          "quant_backend": "torchao",
+          "sample_quant_types": {
+            "self_attn_q": "StreamingMultiheadAttention",
+            "linear1": "Linear",
+            "linear2": "Linear",
+            "mimi_conv_type": "StreamingConv1d"
+          },
+          "sample_rate": 24000,
+          "voice_source": "lola",
+          "peak_rss_mb": 2298.01,
+          "rss_final": {
+            "VmPeak": 4786668,
+            "VmPeak_mb": 4674.48,
+            "VmHWM": 2353160,
+            "VmHWM_mb": 2298.01,
+            "VmRSS": 951740,
+            "VmRSS_mb": 929.43
+          },
+          "castilian_extra": null,
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 5.9307,
+                "gen_time_s": 21.5289,
+                "audio_duration_s": 6.24,
+                "num_samples": 149760,
+                "num_chunks": 78,
+                "rtf": 3.4501,
+                "rtfx": 0.2898,
+                "rms_linear": 0.07049248367547989,
+                "rms_dbfs": -23.04,
+                "peak_abs": 0.39621737599372864,
+                "peak_dbfs": -8.04,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 4786668,
+                  "VmPeak_mb": 4674.48,
+                  "VmHWM": 2353160,
+                  "VmHWM_mb": 2298.01,
+                  "VmRSS": 951572,
+                  "VmRSS_mb": 929.27
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_int8_S_CAST.wav",
+                "wav_size_bytes": 299564,
+                "wav_sha256": "2cbae58e49c08c81eac1d0547a39c881e33aa9437c7b0f796255051ad9fc7442"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 4.4457,
+                "gen_time_s": 35.6061,
+                "audio_duration_s": 10.0,
+                "num_samples": 240000,
+                "num_chunks": 125,
+                "rtf": 3.5606,
+                "rtfx": 0.2809,
+                "rms_linear": 0.05718379467725754,
+                "rms_dbfs": -24.85,
+                "peak_abs": 0.43100297451019287,
+                "peak_dbfs": -7.31,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 4786668,
+                  "VmPeak_mb": 4674.48,
+                  "VmHWM": 2353160,
+                  "VmHWM_mb": 2298.01,
+                  "VmRSS": 951740,
+                  "VmRSS_mb": 929.43
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_int8_S_TECH.wav",
+                "wav_size_bytes": 480044,
+                "wav_sha256": "7869f14160234d95beb9667413e4a5aee56da6d2c69a0f6514222db7815c33f4"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+              "elapsed_s": 0.0
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts/languages/spanish_24l/model.safetensors@2dd944b099d06bb9edbd221fef138685711d9bf0",
+              "ok": false,
+              "error_type": "GatedRepoError",
+              "error": "401 Client Error. (Request ID: Root=1-6b252175-4ea2671317f85dee62add0ce;b46b058b-9090-467f-b45a-f9c139712554)\n\nCannot access gated repo for url https://huggingface.co/kyutai/pocket-tts/resolve/2dd944b099d06bb9edbd221fef138685711d9bf0/languages/spanish_24l/model.safetensors.\nAccess to model kyutai/pocket-tts is restricted. You must have access to it and be authenticated to access it. Please log in.",
+              "elapsed_s": 0.2933
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish_24l/model.safetensors@4e1e0a3e611c51c0b4ed8174fc10f32a54644303",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/4e1e0a3e611c51c0b4ed8174fc10f32a54644303/languages/spanish_24l/model.safetensors",
+              "elapsed_s": 0.0003
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish_24l/embeddings/lola.safetensors@a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish_24l/embeddings/lola.safetensors",
+              "elapsed_s": 0.0002
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es24l_base_int8__tdefault__cold.json"
+        },
+        "threads_4_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 3.7733,
+          "voice_state_time_s": 0.0019,
+          "num_threads": 4,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": false,
+          "origin": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+          "num_flow_layers": 24,
+          "quant_backend": "torchao",
+          "sample_quant_types": {
+            "self_attn_q": "StreamingMultiheadAttention",
+            "linear1": "Linear",
+            "linear2": "Linear",
+            "mimi_conv_type": "StreamingConv1d"
+          },
+          "sample_rate": 24000,
+          "voice_source": "lola",
+          "peak_rss_mb": 2298.68,
+          "rss_final": {
+            "VmPeak": 5007996,
+            "VmPeak_mb": 4890.62,
+            "VmHWM": 2353848,
+            "VmHWM_mb": 2298.68,
+            "VmRSS": 956396,
+            "VmRSS_mb": 933.98
+          },
+          "castilian_extra": null,
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 2.0589,
+                "gen_time_s": 10.087,
+                "audio_duration_s": 6.24,
+                "num_samples": 149760,
+                "num_chunks": 78,
+                "rtf": 1.6165,
+                "rtfx": 0.6186,
+                "rms_linear": 0.07049248367547989,
+                "rms_dbfs": -23.04,
+                "peak_abs": 0.396217405796051,
+                "peak_dbfs": -8.04,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 5007996,
+                  "VmPeak_mb": 4890.62,
+                  "VmHWM": 2353848,
+                  "VmHWM_mb": 2298.68,
+                  "VmRSS": 955260,
+                  "VmRSS_mb": 932.87
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_int8_t4_S_CAST.wav",
+                "wav_size_bytes": 299564,
+                "wav_sha256": "e2a23041c9253dccc1ef0d66ecace884a489820862eae85a787ddf4b9b68b955"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 1.5597,
+                "gen_time_s": 16.1255,
+                "audio_duration_s": 10.0,
+                "num_samples": 240000,
+                "num_chunks": 125,
+                "rtf": 1.6125,
+                "rtfx": 0.6201,
+                "rms_linear": 0.05718379095196724,
+                "rms_dbfs": -24.85,
+                "peak_abs": 0.4310029447078705,
+                "peak_dbfs": -7.31,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 5007996,
+                  "VmPeak_mb": 4890.62,
+                  "VmHWM": 2353848,
+                  "VmHWM_mb": 2298.68,
+                  "VmRSS": 956396,
+                  "VmRSS_mb": 933.98
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_int8_t4_S_TECH.wav",
+                "wav_size_bytes": 480044,
+                "wav_sha256": "215be191f5fcc98fc40d9771173cc217e427fb00e4790cd4072c136a82630639"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/tmp/voxforge-m0-probe/venv-py/lib/python3.12/site-packages/pocket_tts/config/spanish_24l.yaml",
+              "elapsed_s": 0.0
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts/languages/spanish_24l/model.safetensors@2dd944b099d06bb9edbd221fef138685711d9bf0",
+              "ok": false,
+              "error_type": "GatedRepoError",
+              "error": "401 Client Error. (Request ID: Root=1-6b2522b3-1ad18acd137dfe370b6a218e;ae66e163-eb0f-4a8c-8ef3-9750e33bbde2)\n\nCannot access gated repo for url https://huggingface.co/kyutai/pocket-tts/resolve/2dd944b099d06bb9edbd221fef138685711d9bf0/languages/spanish_24l/model.safetensors.\nAccess to model kyutai/pocket-tts is restricted. You must have access to it and be authenticated to access it. Please log in.",
+              "elapsed_s": 0.1596
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish_24l/model.safetensors@4e1e0a3e611c51c0b4ed8174fc10f32a54644303",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/4e1e0a3e611c51c0b4ed8174fc10f32a54644303/languages/spanish_24l/model.safetensors",
+              "elapsed_s": 0.0003
+            },
+            {
+              "file_path": "hf://kyutai/pocket-tts-without-voice-cloning/languages/spanish_24l/embeddings/lola.safetensors@a7056f505a4a8ca72d8b5fb1440071d6f1a35739",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a7056f505a4a8ca72d8b5fb1440071d6f1a35739/languages/spanish_24l/embeddings/lola.safetensors",
+              "elapsed_s": 0.0003
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es24l_base_int8__t4__cold.json"
+        }
+      },
+      "py_es24l_castilian_fp32": {
+        "default_threads_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 3.033,
+          "voice_state_time_s": 3.0188,
+          "num_threads": 1,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": true,
+          "origin": "hf:/inferencekey/pocket-tts-spanish-24l-castilian/config.yaml",
+          "num_flow_layers": 24,
+          "quant_backend": null,
+          "sample_quant_types": null,
+          "sample_rate": 24000,
+          "voice_source": "hf://kyutai/tts-voices/alba-mackenna/casual.wav",
+          "peak_rss_mb": 2909.54,
+          "rss_final": {
+            "VmPeak": 6099700,
+            "VmPeak_mb": 5956.74,
+            "VmHWM": 2979364,
+            "VmHWM_mb": 2909.54,
+            "VmRSS": 1906512,
+            "VmRSS_mb": 1861.83
+          },
+          "castilian_extra": {
+            "voice_export_s": 0.0186,
+            "voice_export_path": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian.safetensors",
+            "voice_export_size_bytes": 24976728,
+            "voice_reload_safetensors_s": 0.0013,
+            "voice_reload_keys_shapes_match": true,
+            "voice_reload_max_abs_diff": 0.0
+          },
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 0.6052,
+                "gen_time_s": 7.4486,
+                "audio_duration_s": 6.48,
+                "num_samples": 155520,
+                "num_chunks": 81,
+                "rtf": 1.1495,
+                "rtfx": 0.87,
+                "rms_linear": 0.05142594873905182,
+                "rms_dbfs": -25.78,
+                "peak_abs": 0.4130498468875885,
+                "peak_dbfs": -7.68,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6099700,
+                  "VmPeak_mb": 5956.74,
+                  "VmHWM": 2979364,
+                  "VmHWM_mb": 2909.54,
+                  "VmRSS": 1905988,
+                  "VmRSS_mb": 1861.32
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_fp32_S_CAST.wav",
+                "wav_size_bytes": 311084,
+                "wav_sha256": "ede5cbfafc63a180e2e1d3fe7cae655b42891c3a8dbbfb084afc4f241f3bd372"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 0.4976,
+                "gen_time_s": 13.9777,
+                "audio_duration_s": 12.24,
+                "num_samples": 293760,
+                "num_chunks": 153,
+                "rtf": 1.142,
+                "rtfx": 0.8757,
+                "rms_linear": 0.04566069319844246,
+                "rms_dbfs": -26.81,
+                "peak_abs": 0.4705495834350586,
+                "peak_dbfs": -6.55,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6099700,
+                  "VmPeak_mb": 5956.74,
+                  "VmHWM": 2979364,
+                  "VmHWM_mb": 2909.54,
+                  "VmRSS": 1906512,
+                  "VmRSS_mb": 1861.83
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_fp32_S_TECH.wav",
+                "wav_size_bytes": 587564,
+                "wav_sha256": "20a7eb17847964d6a409d8e0293c5163db86673325253b6718013cbdcc4d2d2e"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "hf://inferencekey/pocket-tts-spanish-24l-castilian/config.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/config.yaml",
+              "elapsed_s": 0.1815
+            },
+            {
+              "file_path": "hf://inferencekey/pocket-tts-spanish-24l-castilian/model.safetensors@main",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/model.safetensors",
+              "elapsed_s": 0.1216
+            },
+            {
+              "file_path": "hf://kyutai/tts-voices/alba-mackenna/casual.wav",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--tts-voices/snapshots/323332d33f997de8394f24a193e1a76df720e01a/alba-mackenna/casual.wav",
+              "elapsed_s": 0.1231
+            },
+            {
+              "file_path": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian.safetensors",
+              "ok": true,
+              "resolved_to": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian.safetensors",
+              "elapsed_s": 0.0
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es24l_castilian_fp32__tdefault__cold.json"
+        },
+        "threads_4_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 2.563,
+          "voice_state_time_s": 1.6036,
+          "num_threads": 4,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": true,
+          "origin": "hf:/inferencekey/pocket-tts-spanish-24l-castilian/config.yaml",
+          "num_flow_layers": 24,
+          "quant_backend": null,
+          "sample_quant_types": null,
+          "sample_rate": 24000,
+          "voice_source": "hf://kyutai/tts-voices/alba-mackenna/casual.wav",
+          "peak_rss_mb": 2934.63,
+          "rss_final": {
+            "VmPeak": 6320904,
+            "VmPeak_mb": 6172.76,
+            "VmHWM": 3005060,
+            "VmHWM_mb": 2934.63,
+            "VmRSS": 1908700,
+            "VmRSS_mb": 1863.96
+          },
+          "castilian_extra": {
+            "voice_export_s": 0.0143,
+            "voice_export_path": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian_t4.safetensors",
+            "voice_export_size_bytes": 24976728,
+            "voice_reload_safetensors_s": 0.0014,
+            "voice_reload_keys_shapes_match": true,
+            "voice_reload_max_abs_diff": 0.0
+          },
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 0.3793,
+                "gen_time_s": 7.2051,
+                "audio_duration_s": 6.48,
+                "num_samples": 155520,
+                "num_chunks": 81,
+                "rtf": 1.1119,
+                "rtfx": 0.8994,
+                "rms_linear": 0.05142803490161896,
+                "rms_dbfs": -25.78,
+                "peak_abs": 0.41305017471313477,
+                "peak_dbfs": -7.68,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6320904,
+                  "VmPeak_mb": 6172.76,
+                  "VmHWM": 3005060,
+                  "VmHWM_mb": 2934.63,
+                  "VmRSS": 1905448,
+                  "VmRSS_mb": 1860.79
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_fp32_t4_S_CAST.wav",
+                "wav_size_bytes": 311084,
+                "wav_sha256": "2157c8e9a32a66cc562d9d7c1820fffd34b917c8468bb45a1c62d28af14f6b8d"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 0.3237,
+                "gen_time_s": 13.7796,
+                "audio_duration_s": 12.24,
+                "num_samples": 293760,
+                "num_chunks": 153,
+                "rtf": 1.1258,
+                "rtfx": 0.8883,
+                "rms_linear": 0.045655686408281326,
+                "rms_dbfs": -26.81,
+                "peak_abs": 0.47055014967918396,
+                "peak_dbfs": -6.55,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6320904,
+                  "VmPeak_mb": 6172.76,
+                  "VmHWM": 3005060,
+                  "VmHWM_mb": 2934.63,
+                  "VmRSS": 1908700,
+                  "VmRSS_mb": 1863.96
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_fp32_t4_S_TECH.wav",
+                "wav_size_bytes": 587564,
+                "wav_sha256": "25514ae0cd65d6a9eb220faaacef17a170bde87e0246a40de5d29da78b5f7592"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "hf://inferencekey/pocket-tts-spanish-24l-castilian/config.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/config.yaml",
+              "elapsed_s": 0.19
+            },
+            {
+              "file_path": "hf://inferencekey/pocket-tts-spanish-24l-castilian/model.safetensors@main",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/model.safetensors",
+              "elapsed_s": 0.1254
+            },
+            {
+              "file_path": "hf://kyutai/tts-voices/alba-mackenna/casual.wav",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--tts-voices/snapshots/323332d33f997de8394f24a193e1a76df720e01a/alba-mackenna/casual.wav",
+              "elapsed_s": 0.1312
+            },
+            {
+              "file_path": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian_t4.safetensors",
+              "ok": true,
+              "resolved_to": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian_t4.safetensors",
+              "elapsed_s": 0.0
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es24l_castilian_fp32__t4__cold.json"
+        }
+      },
+      "py_es24l_castilian_int8": {
+        "default_threads_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 4.6565,
+          "voice_state_time_s": 22.2157,
+          "num_threads": 1,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": true,
+          "origin": "hf:/inferencekey/pocket-tts-spanish-24l-castilian/config.yaml",
+          "num_flow_layers": 24,
+          "quant_backend": "torchao",
+          "sample_quant_types": {
+            "self_attn_q": "StreamingMultiheadAttention",
+            "linear1": "Linear",
+            "linear2": "Linear",
+            "mimi_conv_type": "StreamingConv1d"
+          },
+          "sample_rate": 24000,
+          "voice_source": "hf://kyutai/tts-voices/alba-mackenna/casual.wav",
+          "peak_rss_mb": 2939.87,
+          "rss_final": {
+            "VmPeak": 6099716,
+            "VmPeak_mb": 5956.75,
+            "VmHWM": 3010428,
+            "VmHWM_mb": 2939.87,
+            "VmRSS": 1042328,
+            "VmRSS_mb": 1017.9
+          },
+          "castilian_extra": {
+            "voice_export_s": 0.019,
+            "voice_export_path": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian.safetensors",
+            "voice_export_size_bytes": 24976728,
+            "voice_reload_safetensors_s": 0.0013,
+            "voice_reload_keys_shapes_match": true,
+            "voice_reload_max_abs_diff": 0.0
+          },
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 5.8933,
+                "gen_time_s": 21.959,
+                "audio_duration_s": 6.4,
+                "num_samples": 153600,
+                "num_chunks": 80,
+                "rtf": 3.4311,
+                "rtfx": 0.2915,
+                "rms_linear": 0.051861438900232315,
+                "rms_dbfs": -25.7,
+                "peak_abs": 0.4099557399749756,
+                "peak_dbfs": -7.75,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6099716,
+                  "VmPeak_mb": 5956.75,
+                  "VmHWM": 3010428,
+                  "VmHWM_mb": 2939.87,
+                  "VmRSS": 1042112,
+                  "VmRSS_mb": 1017.69
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_S_CAST.wav",
+                "wav_size_bytes": 307244,
+                "wav_sha256": "5d9bf98083c34cb984b3a60c7910f528ca891b0ea763932ebb09f056ade3f92f"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 4.4327,
+                "gen_time_s": 44.9237,
+                "audio_duration_s": 13.92,
+                "num_samples": 334080,
+                "num_chunks": 174,
+                "rtf": 3.2273,
+                "rtfx": 0.3099,
+                "rms_linear": 0.050967879593372345,
+                "rms_dbfs": -25.85,
+                "peak_abs": 0.4497617781162262,
+                "peak_dbfs": -6.94,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6099716,
+                  "VmPeak_mb": 5956.75,
+                  "VmHWM": 3010428,
+                  "VmHWM_mb": 2939.87,
+                  "VmRSS": 1042316,
+                  "VmRSS_mb": 1017.89
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_S_TECH.wav",
+                "wav_size_bytes": 668204,
+                "wav_sha256": "9912183f73ad24ce42aa0c1c9889bd74aa6187c883b22c00c7c3a35e54f1d210"
+              }
+            },
+            "warm": {
+              "S_CAST": {
+                "pass": "warm",
+                "ttfa_s": 5.874,
+                "gen_time_s": 21.7658,
+                "audio_duration_s": 6.4,
+                "num_samples": 153600,
+                "num_chunks": 80,
+                "rtf": 3.4009,
+                "rtfx": 0.294,
+                "rms_linear": 0.051861438900232315,
+                "rms_dbfs": -25.7,
+                "peak_abs": 0.4099557399749756,
+                "peak_dbfs": -7.75,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6099716,
+                  "VmPeak_mb": 5956.75,
+                  "VmHWM": 3010428,
+                  "VmHWM_mb": 2939.87,
+                  "VmRSS": 1042320,
+                  "VmRSS_mb": 1017.89
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_S_CAST_warm.wav",
+                "wav_size_bytes": 307244,
+                "wav_sha256": "5d9bf98083c34cb984b3a60c7910f528ca891b0ea763932ebb09f056ade3f92f"
+              },
+              "S_TECH": {
+                "pass": "warm",
+                "ttfa_s": 4.4381,
+                "gen_time_s": 44.6834,
+                "audio_duration_s": 13.92,
+                "num_samples": 334080,
+                "num_chunks": 174,
+                "rtf": 3.21,
+                "rtfx": 0.3115,
+                "rms_linear": 0.050967879593372345,
+                "rms_dbfs": -25.85,
+                "peak_abs": 0.4497617781162262,
+                "peak_dbfs": -6.94,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6099716,
+                  "VmPeak_mb": 5956.75,
+                  "VmHWM": 3010428,
+                  "VmHWM_mb": 2939.87,
+                  "VmRSS": 1042328,
+                  "VmRSS_mb": 1017.9
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_S_TECH_warm.wav",
+                "wav_size_bytes": 668204,
+                "wav_sha256": "9912183f73ad24ce42aa0c1c9889bd74aa6187c883b22c00c7c3a35e54f1d210"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "hf://inferencekey/pocket-tts-spanish-24l-castilian/config.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/config.yaml",
+              "elapsed_s": 0.1737
+            },
+            {
+              "file_path": "hf://inferencekey/pocket-tts-spanish-24l-castilian/model.safetensors@main",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/model.safetensors",
+              "elapsed_s": 0.1354
+            },
+            {
+              "file_path": "hf://kyutai/tts-voices/alba-mackenna/casual.wav",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--tts-voices/snapshots/323332d33f997de8394f24a193e1a76df720e01a/alba-mackenna/casual.wav",
+              "elapsed_s": 0.1216
+            },
+            {
+              "file_path": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian.safetensors",
+              "ok": true,
+              "resolved_to": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian.safetensors",
+              "elapsed_s": 0.0
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es24l_castilian_int8__tdefault__cold.json"
+        },
+        "threads_4_cold": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 4.0888,
+          "voice_state_time_s": 7.8195,
+          "num_threads": 4,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": true,
+          "origin": "hf:/inferencekey/pocket-tts-spanish-24l-castilian/config.yaml",
+          "num_flow_layers": 24,
+          "quant_backend": "torchao",
+          "sample_quant_types": {
+            "self_attn_q": "StreamingMultiheadAttention",
+            "linear1": "Linear",
+            "linear2": "Linear",
+            "mimi_conv_type": "StreamingConv1d"
+          },
+          "sample_rate": 24000,
+          "voice_source": "hf://kyutai/tts-voices/alba-mackenna/casual.wav",
+          "peak_rss_mb": 2939.69,
+          "rss_final": {
+            "VmPeak": 6320900,
+            "VmPeak_mb": 6172.75,
+            "VmHWM": 3010244,
+            "VmHWM_mb": 2939.69,
+            "VmRSS": 1038212,
+            "VmRSS_mb": 1013.88
+          },
+          "castilian_extra": {
+            "voice_export_s": 0.0231,
+            "voice_export_path": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian_t4.safetensors",
+            "voice_export_size_bytes": 24976728,
+            "voice_reload_safetensors_s": 0.0012,
+            "voice_reload_keys_shapes_match": true,
+            "voice_reload_max_abs_diff": 0.0
+          },
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 2.0454,
+                "gen_time_s": 10.1211,
+                "audio_duration_s": 6.4,
+                "num_samples": 153600,
+                "num_chunks": 80,
+                "rtf": 1.5814,
+                "rtfx": 0.6323,
+                "rms_linear": 0.05093025416135788,
+                "rms_dbfs": -25.86,
+                "peak_abs": 0.4249533712863922,
+                "peak_dbfs": -7.43,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6320900,
+                  "VmPeak_mb": 6172.75,
+                  "VmHWM": 3010244,
+                  "VmHWM_mb": 2939.69,
+                  "VmRSS": 1034660,
+                  "VmRSS_mb": 1010.41
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_t4_S_CAST.wav",
+                "wav_size_bytes": 307244,
+                "wav_sha256": "08975b151b7988e954d0fe3b404db72e3b1f74dd8bf00e005e5508ec9c8532c5"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 1.5774,
+                "gen_time_s": 16.2821,
+                "audio_duration_s": 10.08,
+                "num_samples": 241920,
+                "num_chunks": 126,
+                "rtf": 1.6153,
+                "rtfx": 0.6191,
+                "rms_linear": 0.04998888820409775,
+                "rms_dbfs": -26.02,
+                "peak_abs": 0.44892144203186035,
+                "peak_dbfs": -6.96,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6320900,
+                  "VmPeak_mb": 6172.75,
+                  "VmHWM": 3010244,
+                  "VmHWM_mb": 2939.69,
+                  "VmRSS": 1038212,
+                  "VmRSS_mb": 1013.88
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_t4_S_TECH.wav",
+                "wav_size_bytes": 483884,
+                "wav_sha256": "206dfb1c9b84f5cc8dca081120e6d06f233d7badef0239cd2376734ece8721dd"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "hf://inferencekey/pocket-tts-spanish-24l-castilian/config.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/config.yaml",
+              "elapsed_s": 0.1547
+            },
+            {
+              "file_path": "hf://inferencekey/pocket-tts-spanish-24l-castilian/model.safetensors@main",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/model.safetensors",
+              "elapsed_s": 0.1459
+            },
+            {
+              "file_path": "hf://kyutai/tts-voices/alba-mackenna/casual.wav",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--tts-voices/snapshots/323332d33f997de8394f24a193e1a76df720e01a/alba-mackenna/casual.wav",
+              "elapsed_s": 0.1242
+            },
+            {
+              "file_path": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian_t4.safetensors",
+              "ok": true,
+              "resolved_to": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian_t4.safetensors",
+              "elapsed_s": 0.0
+            }
+          ],
+          "env": {},
+          "block_net_requested": null,
+          "network_blocked_by_probe": null,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es24l_castilian_int8__t4__cold.json"
+        },
+        "offline_stream_blocked_net": {
+          "ok": true,
+          "error": null,
+          "error_type": null,
+          "traceback": null,
+          "load_time_s": 4.3852,
+          "voice_state_time_s": 22.079,
+          "num_threads": 1,
+          "threads_after_pocket_tts_import": 1,
+          "torch_num_interop_threads": 16,
+          "has_voice_cloning": true,
+          "origin": "hf:/inferencekey/pocket-tts-spanish-24l-castilian/config.yaml",
+          "num_flow_layers": 24,
+          "quant_backend": "torchao",
+          "sample_quant_types": {
+            "self_attn_q": "StreamingMultiheadAttention",
+            "linear1": "Linear",
+            "linear2": "Linear",
+            "mimi_conv_type": "StreamingConv1d"
+          },
+          "sample_rate": 24000,
+          "voice_source": "hf://kyutai/tts-voices/alba-mackenna/casual.wav",
+          "peak_rss_mb": 2938.39,
+          "rss_final": {
+            "VmPeak": 6099624,
+            "VmPeak_mb": 5956.66,
+            "VmHWM": 3008916,
+            "VmHWM_mb": 2938.39,
+            "VmRSS": 1044012,
+            "VmRSS_mb": 1019.54
+          },
+          "castilian_extra": {
+            "voice_export_s": 0.0161,
+            "voice_export_path": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian_offline.safetensors",
+            "voice_export_size_bytes": 24976728,
+            "voice_reload_safetensors_s": 0.0014,
+            "voice_reload_keys_shapes_match": true,
+            "voice_reload_max_abs_diff": 0.0
+          },
+          "generations": {
+            "cold": {
+              "S_CAST": {
+                "pass": "cold",
+                "ttfa_s": 5.9006,
+                "gen_time_s": 21.9402,
+                "audio_duration_s": 6.4,
+                "num_samples": 153600,
+                "num_chunks": 80,
+                "rtf": 3.4282,
+                "rtfx": 0.2917,
+                "rms_linear": 0.051861438900232315,
+                "rms_dbfs": -25.7,
+                "peak_abs": 0.4099557399749756,
+                "peak_dbfs": -7.75,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6099624,
+                  "VmPeak_mb": 5956.66,
+                  "VmHWM": 3008916,
+                  "VmHWM_mb": 2938.39,
+                  "VmRSS": 1035544,
+                  "VmRSS_mb": 1011.27
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_offline_S_CAST.wav",
+                "wav_size_bytes": 307244,
+                "wav_sha256": "5d9bf98083c34cb984b3a60c7910f528ca891b0ea763932ebb09f056ade3f92f"
+              },
+              "S_TECH": {
+                "pass": "cold",
+                "ttfa_s": 4.4268,
+                "gen_time_s": 44.8364,
+                "audio_duration_s": 13.92,
+                "num_samples": 334080,
+                "num_chunks": 174,
+                "rtf": 3.221,
+                "rtfx": 0.3105,
+                "rms_linear": 0.050967879593372345,
+                "rms_dbfs": -25.85,
+                "peak_abs": 0.4497617781162262,
+                "peak_dbfs": -6.94,
+                "non_silent": true,
+                "rss_after": {
+                  "VmPeak": 6099624,
+                  "VmPeak_mb": 5956.66,
+                  "VmHWM": 3008916,
+                  "VmHWM_mb": 2938.39,
+                  "VmRSS": 1044012,
+                  "VmRSS_mb": 1019.54
+                },
+                "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_offline_S_TECH.wav",
+                "wav_size_bytes": 668204,
+                "wav_sha256": "9912183f73ad24ce42aa0c1c9889bd74aa6187c883b22c00c7c3a35e54f1d210"
+              }
+            }
+          },
+          "download_attempts": [
+            {
+              "file_path": "hf://inferencekey/pocket-tts-spanish-24l-castilian/config.yaml",
+              "ok": true,
+              "source": "utils",
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/config.yaml",
+              "elapsed_s": 0.0168
+            },
+            {
+              "file_path": "hf://inferencekey/pocket-tts-spanish-24l-castilian/model.safetensors@main",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--inferencekey--pocket-tts-spanish-24l-castilian/snapshots/283ca276b39f7aec8f58a88a3e07ef386d69e241/model.safetensors",
+              "elapsed_s": 0.0006
+            },
+            {
+              "file_path": "hf://kyutai/tts-voices/alba-mackenna/casual.wav",
+              "ok": true,
+              "resolved_to": "/home/ai/.cache/huggingface/hub/models--kyutai--tts-voices/snapshots/323332d33f997de8394f24a193e1a76df720e01a/alba-mackenna/casual.wav",
+              "elapsed_s": 0.0006
+            },
+            {
+              "file_path": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian_offline.safetensors",
+              "ok": true,
+              "resolved_to": "/tmp/voxforge-m0-probe/outputs/voice_state_castilian_offline.safetensors",
+              "elapsed_s": 0.0
+            }
+          ],
+          "env": {
+            "HF_HUB_OFFLINE": "1",
+            "TRANSFORMERS_OFFLINE": "1",
+            "HF_DATASETS_OFFLINE": "1",
+            "http_proxy": "http://127.0.0.1:9",
+            "https_proxy": "http://127.0.0.1:9",
+            "HTTP_PROXY": "http://127.0.0.1:9",
+            "HTTPS_PROXY": "http://127.0.0.1:9"
+          },
+          "block_net_requested": true,
+          "network_blocked_by_probe": true,
+          "result_file": "/tmp/voxforge-m0-probe/evidence/runs/py_es24l_castilian_int8__tdefault__offline.json"
+        }
+      }
+    },
+    "generation_table": {
+      "py_es6l_fp32": {
+        "default_threads_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 0.2787,
+              "gen_time_s": 2.4382,
+              "audio_duration_s": 6.32,
+              "rtf": 0.3858,
+              "rtfx": 2.5921,
+              "rms_dbfs": -23.58,
+              "peak_dbfs": -7.93,
+              "non_silent": true,
+              "num_chunks": 79,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_fp32_S_CAST.wav",
+              "wav_sha256": "7fdbb2d8e220a05867240d551c2015c176e6dc322ed458572059fd4ed425a371",
+              "wav_size_bytes": 303404
+            },
+            "S_TECH": {
+              "ttfa_s": 0.162,
+              "gen_time_s": 4.4349,
+              "audio_duration_s": 12.24,
+              "rtf": 0.3623,
+              "rtfx": 2.7599,
+              "rms_dbfs": -25.62,
+              "peak_dbfs": -7.43,
+              "non_silent": true,
+              "num_chunks": 153,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_fp32_S_TECH.wav",
+              "wav_sha256": "f744c77c6e7796bcfae73b40697578a8051a70207954e780c9533ea3d8bd0415",
+              "wav_size_bytes": 587564
+            }
+          }
+        },
+        "threads_4_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 0.1432,
+              "gen_time_s": 2.3614,
+              "audio_duration_s": 6.32,
+              "rtf": 0.3736,
+              "rtfx": 2.6764,
+              "rms_dbfs": -23.58,
+              "peak_dbfs": -7.93,
+              "non_silent": true,
+              "num_chunks": 79,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_fp32_t4_S_CAST.wav",
+              "wav_sha256": "9157375e51928d99d726b26f6eeb3e2b888ea7bb94fee1d699b6807f25a0d2cc",
+              "wav_size_bytes": 303404
+            },
+            "S_TECH": {
+              "ttfa_s": 0.1061,
+              "gen_time_s": 4.6442,
+              "audio_duration_s": 12.24,
+              "rtf": 0.3794,
+              "rtfx": 2.6355,
+              "rms_dbfs": -25.62,
+              "peak_dbfs": -7.43,
+              "non_silent": true,
+              "num_chunks": 153,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_fp32_t4_S_TECH.wav",
+              "wav_sha256": "1d39492f451af460fd71ac71a3e5878f9e162b7535ae8eaf56fe98c03a6021ce",
+              "wav_size_bytes": 587564
+            }
+          }
+        }
+      },
+      "py_es6l_int8": {
+        "default_threads_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 1.5008,
+              "gen_time_s": 5.8931,
+              "audio_duration_s": 6.32,
+              "rtf": 0.9324,
+              "rtfx": 1.0724,
+              "rms_dbfs": -23.67,
+              "peak_dbfs": -8.07,
+              "non_silent": true,
+              "num_chunks": 79,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_S_CAST.wav",
+              "wav_sha256": "fa65186a25d35a419328c67d22e1794407f64c2882cb683469e72aa4f5391092",
+              "wav_size_bytes": 303404
+            },
+            "S_TECH": {
+              "ttfa_s": 1.124,
+              "gen_time_s": 10.8254,
+              "audio_duration_s": 11.84,
+              "rtf": 0.9143,
+              "rtfx": 1.0937,
+              "rms_dbfs": -25.57,
+              "peak_dbfs": -7.44,
+              "non_silent": true,
+              "num_chunks": 148,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_S_TECH.wav",
+              "wav_sha256": "aa7a5c0e04ce5c55ee8713f2554c4abd63b4e1122ae2db9d937acd62ffb547be",
+              "wav_size_bytes": 568364
+            }
+          },
+          "warm": {
+            "S_CAST": {
+              "ttfa_s": 1.4828,
+              "gen_time_s": 5.8811,
+              "audio_duration_s": 6.32,
+              "rtf": 0.9306,
+              "rtfx": 1.0746,
+              "rms_dbfs": -23.67,
+              "peak_dbfs": -8.07,
+              "non_silent": true,
+              "num_chunks": 79,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_S_CAST_warm.wav",
+              "wav_sha256": "fa65186a25d35a419328c67d22e1794407f64c2882cb683469e72aa4f5391092",
+              "wav_size_bytes": 303404
+            },
+            "S_TECH": {
+              "ttfa_s": 1.1286,
+              "gen_time_s": 10.7896,
+              "audio_duration_s": 11.84,
+              "rtf": 0.9113,
+              "rtfx": 1.0974,
+              "rms_dbfs": -25.57,
+              "peak_dbfs": -7.44,
+              "non_silent": true,
+              "num_chunks": 148,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_S_TECH_warm.wav",
+              "wav_sha256": "aa7a5c0e04ce5c55ee8713f2554c4abd63b4e1122ae2db9d937acd62ffb547be",
+              "wav_size_bytes": 568364
+            }
+          }
+        },
+        "threads_4_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 0.5576,
+              "gen_time_s": 3.2111,
+              "audio_duration_s": 6.32,
+              "rtf": 0.5081,
+              "rtfx": 1.9682,
+              "rms_dbfs": -23.67,
+              "peak_dbfs": -8.07,
+              "non_silent": true,
+              "num_chunks": 79,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_t4_S_CAST.wav",
+              "wav_sha256": "1fc1f5bbce22f357c8ecc5a8aeec66c998572e7330a88cbcd76d51e1c6b2605f",
+              "wav_size_bytes": 303404
+            },
+            "S_TECH": {
+              "ttfa_s": 0.4181,
+              "gen_time_s": 5.929,
+              "audio_duration_s": 11.84,
+              "rtf": 0.5008,
+              "rtfx": 1.9969,
+              "rms_dbfs": -25.57,
+              "peak_dbfs": -7.44,
+              "non_silent": true,
+              "num_chunks": 148,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_t4_S_TECH.wav",
+              "wav_sha256": "d05c80261f64df706fa74a345044935e6f0d904fa2841452e9fe2d486a7cb6ab",
+              "wav_size_bytes": 568364
+            }
+          }
+        },
+        "offline_stream_blocked_net": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 1.505,
+              "gen_time_s": 5.9183,
+              "audio_duration_s": 6.32,
+              "rtf": 0.9364,
+              "rtfx": 1.0679,
+              "rms_dbfs": -23.67,
+              "peak_dbfs": -8.07,
+              "non_silent": true,
+              "num_chunks": 79,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_offline_S_CAST.wav",
+              "wav_sha256": "fa65186a25d35a419328c67d22e1794407f64c2882cb683469e72aa4f5391092",
+              "wav_size_bytes": 303404
+            },
+            "S_TECH": {
+              "ttfa_s": 1.1246,
+              "gen_time_s": 10.8398,
+              "audio_duration_s": 11.84,
+              "rtf": 0.9155,
+              "rtfx": 1.0923,
+              "rms_dbfs": -25.57,
+              "peak_dbfs": -7.44,
+              "non_silent": true,
+              "num_chunks": 148,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_offline_S_TECH.wav",
+              "wav_sha256": "aa7a5c0e04ce5c55ee8713f2554c4abd63b4e1122ae2db9d937acd62ffb547be",
+              "wav_size_bytes": 568364
+            }
+          }
+        }
+      },
+      "py_es24l_base_fp32": {
+        "default_threads_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 0.6815,
+              "gen_time_s": 7.1896,
+              "audio_duration_s": 6.24,
+              "rtf": 1.1522,
+              "rtfx": 0.8679,
+              "rms_dbfs": -23.27,
+              "peak_dbfs": -8.13,
+              "non_silent": true,
+              "num_chunks": 78,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_fp32_S_CAST.wav",
+              "wav_sha256": "1c860f64e40dd6ce7063d4ffce0c069e97ab095cf1e83a8ad5765f88a3dcf236",
+              "wav_size_bytes": 299564
+            },
+            "S_TECH": {
+              "ttfa_s": 0.5271,
+              "gen_time_s": 12.3868,
+              "audio_duration_s": 10.88,
+              "rtf": 1.1385,
+              "rtfx": 0.8784,
+              "rms_dbfs": -25.15,
+              "peak_dbfs": -9.33,
+              "non_silent": true,
+              "num_chunks": 136,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_fp32_S_TECH.wav",
+              "wav_sha256": "72540a44d8fbfb407b1edbacc042899e121d08d9d0c6eb1c3762fe8885bca0cc",
+              "wav_size_bytes": 522284
+            }
+          }
+        },
+        "threads_4_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 0.437,
+              "gen_time_s": 7.0103,
+              "audio_duration_s": 6.24,
+              "rtf": 1.1234,
+              "rtfx": 0.8901,
+              "rms_dbfs": -23.27,
+              "peak_dbfs": -8.13,
+              "non_silent": true,
+              "num_chunks": 78,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_fp32_t4_S_CAST.wav",
+              "wav_sha256": "496ab63e97a905eae17bc78edbdd7ee2c554afde7830f05bbb2a20ce837b7faf",
+              "wav_size_bytes": 299564
+            },
+            "S_TECH": {
+              "ttfa_s": 0.3257,
+              "gen_time_s": 12.0271,
+              "audio_duration_s": 10.88,
+              "rtf": 1.1054,
+              "rtfx": 0.9046,
+              "rms_dbfs": -25.15,
+              "peak_dbfs": -9.33,
+              "non_silent": true,
+              "num_chunks": 136,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_fp32_t4_S_TECH.wav",
+              "wav_sha256": "53a7aafcab36ffb635112a74b19268e71ab2cf5c9ce61ad4568998025183f80f",
+              "wav_size_bytes": 522284
+            }
+          }
+        }
+      },
+      "py_es24l_base_int8": {
+        "default_threads_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 5.9307,
+              "gen_time_s": 21.5289,
+              "audio_duration_s": 6.24,
+              "rtf": 3.4501,
+              "rtfx": 0.2898,
+              "rms_dbfs": -23.04,
+              "peak_dbfs": -8.04,
+              "non_silent": true,
+              "num_chunks": 78,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_int8_S_CAST.wav",
+              "wav_sha256": "2cbae58e49c08c81eac1d0547a39c881e33aa9437c7b0f796255051ad9fc7442",
+              "wav_size_bytes": 299564
+            },
+            "S_TECH": {
+              "ttfa_s": 4.4457,
+              "gen_time_s": 35.6061,
+              "audio_duration_s": 10.0,
+              "rtf": 3.5606,
+              "rtfx": 0.2809,
+              "rms_dbfs": -24.85,
+              "peak_dbfs": -7.31,
+              "non_silent": true,
+              "num_chunks": 125,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_int8_S_TECH.wav",
+              "wav_sha256": "7869f14160234d95beb9667413e4a5aee56da6d2c69a0f6514222db7815c33f4",
+              "wav_size_bytes": 480044
+            }
+          }
+        },
+        "threads_4_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 2.0589,
+              "gen_time_s": 10.087,
+              "audio_duration_s": 6.24,
+              "rtf": 1.6165,
+              "rtfx": 0.6186,
+              "rms_dbfs": -23.04,
+              "peak_dbfs": -8.04,
+              "non_silent": true,
+              "num_chunks": 78,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_int8_t4_S_CAST.wav",
+              "wav_sha256": "e2a23041c9253dccc1ef0d66ecace884a489820862eae85a787ddf4b9b68b955",
+              "wav_size_bytes": 299564
+            },
+            "S_TECH": {
+              "ttfa_s": 1.5597,
+              "gen_time_s": 16.1255,
+              "audio_duration_s": 10.0,
+              "rtf": 1.6125,
+              "rtfx": 0.6201,
+              "rms_dbfs": -24.85,
+              "peak_dbfs": -7.31,
+              "non_silent": true,
+              "num_chunks": 125,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_int8_t4_S_TECH.wav",
+              "wav_sha256": "215be191f5fcc98fc40d9771173cc217e427fb00e4790cd4072c136a82630639",
+              "wav_size_bytes": 480044
+            }
+          }
+        }
+      },
+      "py_es24l_castilian_fp32": {
+        "default_threads_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 0.6052,
+              "gen_time_s": 7.4486,
+              "audio_duration_s": 6.48,
+              "rtf": 1.1495,
+              "rtfx": 0.87,
+              "rms_dbfs": -25.78,
+              "peak_dbfs": -7.68,
+              "non_silent": true,
+              "num_chunks": 81,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_fp32_S_CAST.wav",
+              "wav_sha256": "ede5cbfafc63a180e2e1d3fe7cae655b42891c3a8dbbfb084afc4f241f3bd372",
+              "wav_size_bytes": 311084
+            },
+            "S_TECH": {
+              "ttfa_s": 0.4976,
+              "gen_time_s": 13.9777,
+              "audio_duration_s": 12.24,
+              "rtf": 1.142,
+              "rtfx": 0.8757,
+              "rms_dbfs": -26.81,
+              "peak_dbfs": -6.55,
+              "non_silent": true,
+              "num_chunks": 153,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_fp32_S_TECH.wav",
+              "wav_sha256": "20a7eb17847964d6a409d8e0293c5163db86673325253b6718013cbdcc4d2d2e",
+              "wav_size_bytes": 587564
+            }
+          }
+        },
+        "threads_4_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 0.3793,
+              "gen_time_s": 7.2051,
+              "audio_duration_s": 6.48,
+              "rtf": 1.1119,
+              "rtfx": 0.8994,
+              "rms_dbfs": -25.78,
+              "peak_dbfs": -7.68,
+              "non_silent": true,
+              "num_chunks": 81,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_fp32_t4_S_CAST.wav",
+              "wav_sha256": "2157c8e9a32a66cc562d9d7c1820fffd34b917c8468bb45a1c62d28af14f6b8d",
+              "wav_size_bytes": 311084
+            },
+            "S_TECH": {
+              "ttfa_s": 0.3237,
+              "gen_time_s": 13.7796,
+              "audio_duration_s": 12.24,
+              "rtf": 1.1258,
+              "rtfx": 0.8883,
+              "rms_dbfs": -26.81,
+              "peak_dbfs": -6.55,
+              "non_silent": true,
+              "num_chunks": 153,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_fp32_t4_S_TECH.wav",
+              "wav_sha256": "25514ae0cd65d6a9eb220faaacef17a170bde87e0246a40de5d29da78b5f7592",
+              "wav_size_bytes": 587564
+            }
+          }
+        }
+      },
+      "py_es24l_castilian_int8": {
+        "default_threads_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 5.8933,
+              "gen_time_s": 21.959,
+              "audio_duration_s": 6.4,
+              "rtf": 3.4311,
+              "rtfx": 0.2915,
+              "rms_dbfs": -25.7,
+              "peak_dbfs": -7.75,
+              "non_silent": true,
+              "num_chunks": 80,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_S_CAST.wav",
+              "wav_sha256": "5d9bf98083c34cb984b3a60c7910f528ca891b0ea763932ebb09f056ade3f92f",
+              "wav_size_bytes": 307244
+            },
+            "S_TECH": {
+              "ttfa_s": 4.4327,
+              "gen_time_s": 44.9237,
+              "audio_duration_s": 13.92,
+              "rtf": 3.2273,
+              "rtfx": 0.3099,
+              "rms_dbfs": -25.85,
+              "peak_dbfs": -6.94,
+              "non_silent": true,
+              "num_chunks": 174,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_S_TECH.wav",
+              "wav_sha256": "9912183f73ad24ce42aa0c1c9889bd74aa6187c883b22c00c7c3a35e54f1d210",
+              "wav_size_bytes": 668204
+            }
+          },
+          "warm": {
+            "S_CAST": {
+              "ttfa_s": 5.874,
+              "gen_time_s": 21.7658,
+              "audio_duration_s": 6.4,
+              "rtf": 3.4009,
+              "rtfx": 0.294,
+              "rms_dbfs": -25.7,
+              "peak_dbfs": -7.75,
+              "non_silent": true,
+              "num_chunks": 80,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_S_CAST_warm.wav",
+              "wav_sha256": "5d9bf98083c34cb984b3a60c7910f528ca891b0ea763932ebb09f056ade3f92f",
+              "wav_size_bytes": 307244
+            },
+            "S_TECH": {
+              "ttfa_s": 4.4381,
+              "gen_time_s": 44.6834,
+              "audio_duration_s": 13.92,
+              "rtf": 3.21,
+              "rtfx": 0.3115,
+              "rms_dbfs": -25.85,
+              "peak_dbfs": -6.94,
+              "non_silent": true,
+              "num_chunks": 174,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_S_TECH_warm.wav",
+              "wav_sha256": "9912183f73ad24ce42aa0c1c9889bd74aa6187c883b22c00c7c3a35e54f1d210",
+              "wav_size_bytes": 668204
+            }
+          }
+        },
+        "threads_4_cold": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 2.0454,
+              "gen_time_s": 10.1211,
+              "audio_duration_s": 6.4,
+              "rtf": 1.5814,
+              "rtfx": 0.6323,
+              "rms_dbfs": -25.86,
+              "peak_dbfs": -7.43,
+              "non_silent": true,
+              "num_chunks": 80,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_t4_S_CAST.wav",
+              "wav_sha256": "08975b151b7988e954d0fe3b404db72e3b1f74dd8bf00e005e5508ec9c8532c5",
+              "wav_size_bytes": 307244
+            },
+            "S_TECH": {
+              "ttfa_s": 1.5774,
+              "gen_time_s": 16.2821,
+              "audio_duration_s": 10.08,
+              "rtf": 1.6153,
+              "rtfx": 0.6191,
+              "rms_dbfs": -26.02,
+              "peak_dbfs": -6.96,
+              "non_silent": true,
+              "num_chunks": 126,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_t4_S_TECH.wav",
+              "wav_sha256": "206dfb1c9b84f5cc8dca081120e6d06f233d7badef0239cd2376734ece8721dd",
+              "wav_size_bytes": 483884
+            }
+          }
+        },
+        "offline_stream_blocked_net": {
+          "cold": {
+            "S_CAST": {
+              "ttfa_s": 5.9006,
+              "gen_time_s": 21.9402,
+              "audio_duration_s": 6.4,
+              "rtf": 3.4282,
+              "rtfx": 0.2917,
+              "rms_dbfs": -25.7,
+              "peak_dbfs": -7.75,
+              "non_silent": true,
+              "num_chunks": 80,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_offline_S_CAST.wav",
+              "wav_sha256": "5d9bf98083c34cb984b3a60c7910f528ca891b0ea763932ebb09f056ade3f92f",
+              "wav_size_bytes": 307244
+            },
+            "S_TECH": {
+              "ttfa_s": 4.4268,
+              "gen_time_s": 44.8364,
+              "audio_duration_s": 13.92,
+              "rtf": 3.221,
+              "rtfx": 0.3105,
+              "rms_dbfs": -25.85,
+              "peak_dbfs": -6.94,
+              "non_silent": true,
+              "num_chunks": 174,
+              "wav_path": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_offline_S_TECH.wav",
+              "wav_sha256": "9912183f73ad24ce42aa0c1c9889bd74aa6187c883b22c00c7c3a35e54f1d210",
+              "wav_size_bytes": 668204
+            }
+          }
+        }
+      }
+    },
+    "warm_vs_cold": {
+      "py_es6l_int8": {
+        "S_CAST": {
+          "cold_ttfa_s": 1.5008,
+          "warm_ttfa_s": 1.4828,
+          "ttfa_change_pct": -1.2,
+          "cold_rtf": 0.9324,
+          "warm_rtf": 0.9306,
+          "rtf_change_pct": -0.19,
+          "cold_rtfx": 1.0724,
+          "warm_rtfx": 1.0746,
+          "cold_wav_sha256": "fa65186a25d35a419328c67d22e1794407f64c2882cb683469e72aa4f5391092",
+          "warm_wav_sha256": "fa65186a25d35a419328c67d22e1794407f64c2882cb683469e72aa4f5391092",
+          "wav_identical": true
+        },
+        "S_TECH": {
+          "cold_ttfa_s": 1.124,
+          "warm_ttfa_s": 1.1286,
+          "ttfa_change_pct": 0.41,
+          "cold_rtf": 0.9143,
+          "warm_rtf": 0.9113,
+          "rtf_change_pct": -0.33,
+          "cold_rtfx": 1.0937,
+          "warm_rtfx": 1.0974,
+          "cold_wav_sha256": "aa7a5c0e04ce5c55ee8713f2554c4abd63b4e1122ae2db9d937acd62ffb547be",
+          "warm_wav_sha256": "aa7a5c0e04ce5c55ee8713f2554c4abd63b4e1122ae2db9d937acd62ffb547be",
+          "wav_identical": true
+        }
+      },
+      "py_es24l_castilian_int8": {
+        "S_CAST": {
+          "cold_ttfa_s": 5.8933,
+          "warm_ttfa_s": 5.874,
+          "ttfa_change_pct": -0.33,
+          "cold_rtf": 3.4311,
+          "warm_rtf": 3.4009,
+          "rtf_change_pct": -0.88,
+          "cold_rtfx": 0.2915,
+          "warm_rtfx": 0.294,
+          "cold_wav_sha256": "5d9bf98083c34cb984b3a60c7910f528ca891b0ea763932ebb09f056ade3f92f",
+          "warm_wav_sha256": "5d9bf98083c34cb984b3a60c7910f528ca891b0ea763932ebb09f056ade3f92f",
+          "wav_identical": true
+        },
+        "S_TECH": {
+          "cold_ttfa_s": 4.4327,
+          "warm_ttfa_s": 4.4381,
+          "ttfa_change_pct": 0.12,
+          "cold_rtf": 3.2273,
+          "warm_rtf": 3.21,
+          "rtf_change_pct": -0.54,
+          "cold_rtfx": 0.3099,
+          "warm_rtfx": 0.3115,
+          "cold_wav_sha256": "9912183f73ad24ce42aa0c1c9889bd74aa6187c883b22c00c7c3a35e54f1d210",
+          "warm_wav_sha256": "9912183f73ad24ce42aa0c1c9889bd74aa6187c883b22c00c7c3a35e54f1d210",
+          "wav_identical": true
+        }
+      }
+    },
+    "threads_default_vs_4": {
+      "py_es6l_fp32": {
+        "num_threads_default_observed": 1,
+        "num_threads_4_observed": 4,
+        "load_time_s_default": 1.0686,
+        "load_time_s_4": 1.0333,
+        "voice_state_time_s_default": 0.0025,
+        "voice_state_time_s_4": 0.0032,
+        "peak_rss_mb_default": 1000.17,
+        "peak_rss_mb_4": 1000.25,
+        "phrases": {
+          "S_CAST": {
+            "default_ttfa_s": 0.2787,
+            "4threads_ttfa_s": 0.1432,
+            "default_rtf": 0.3858,
+            "4threads_rtf": 0.3736,
+            "default_rtfx": 2.5921,
+            "4threads_rtfx": 2.6764,
+            "default_gen_time_s": 2.4382,
+            "4threads_gen_time_s": 2.3614,
+            "default_audio_duration_s": 6.32,
+            "4threads_audio_duration_s": 6.32
+          },
+          "S_TECH": {
+            "default_ttfa_s": 0.162,
+            "4threads_ttfa_s": 0.1061,
+            "default_rtf": 0.3623,
+            "4threads_rtf": 0.3794,
+            "default_rtfx": 2.7599,
+            "4threads_rtfx": 2.6355,
+            "default_gen_time_s": 4.4349,
+            "4threads_gen_time_s": 4.6442,
+            "default_audio_duration_s": 12.24,
+            "4threads_audio_duration_s": 12.24
+          }
+        }
+      },
+      "py_es6l_int8": {
+        "num_threads_default_observed": 1,
+        "num_threads_4_observed": 4,
+        "load_time_s_default": 1.599,
+        "load_time_s_4": 1.4669,
+        "voice_state_time_s_default": 0.001,
+        "voice_state_time_s_4": 0.0009,
+        "peak_rss_mb_default": 1000.06,
+        "peak_rss_mb_4": 1001.16,
+        "phrases": {
+          "S_CAST": {
+            "default_ttfa_s": 1.5008,
+            "4threads_ttfa_s": 0.5576,
+            "default_rtf": 0.9324,
+            "4threads_rtf": 0.5081,
+            "default_rtfx": 1.0724,
+            "4threads_rtfx": 1.9682,
+            "default_gen_time_s": 5.8931,
+            "4threads_gen_time_s": 3.2111,
+            "default_audio_duration_s": 6.32,
+            "4threads_audio_duration_s": 6.32
+          },
+          "S_TECH": {
+            "default_ttfa_s": 1.124,
+            "4threads_ttfa_s": 0.4181,
+            "default_rtf": 0.9143,
+            "4threads_rtf": 0.5008,
+            "default_rtfx": 1.0937,
+            "4threads_rtfx": 1.9969,
+            "default_gen_time_s": 10.8254,
+            "4threads_gen_time_s": 5.929,
+            "default_audio_duration_s": 11.84,
+            "4threads_audio_duration_s": 11.84
+          }
+        }
+      },
+      "py_es24l_base_fp32": {
+        "num_threads_default_observed": 1,
+        "num_threads_4_observed": 4,
+        "load_time_s_default": 2.6088,
+        "load_time_s_4": 2.5555,
+        "voice_state_time_s_default": 0.0097,
+        "voice_state_time_s_4": 0.0122,
+        "peak_rss_mb_default": 2292.04,
+        "peak_rss_mb_4": 2297.54,
+        "phrases": {
+          "S_CAST": {
+            "default_ttfa_s": 0.6815,
+            "4threads_ttfa_s": 0.437,
+            "default_rtf": 1.1522,
+            "4threads_rtf": 1.1234,
+            "default_rtfx": 0.8679,
+            "4threads_rtfx": 0.8901,
+            "default_gen_time_s": 7.1896,
+            "4threads_gen_time_s": 7.0103,
+            "default_audio_duration_s": 6.24,
+            "4threads_audio_duration_s": 6.24
+          },
+          "S_TECH": {
+            "default_ttfa_s": 0.5271,
+            "4threads_ttfa_s": 0.3257,
+            "default_rtf": 1.1385,
+            "4threads_rtf": 1.1054,
+            "default_rtfx": 0.8784,
+            "4threads_rtfx": 0.9046,
+            "default_gen_time_s": 12.3868,
+            "4threads_gen_time_s": 12.0271,
+            "default_audio_duration_s": 10.88,
+            "4threads_audio_duration_s": 10.88
+          }
+        }
+      },
+      "py_es24l_base_int8": {
+        "num_threads_default_observed": 1,
+        "num_threads_4_observed": 4,
+        "load_time_s_default": 4.4594,
+        "load_time_s_4": 3.7733,
+        "voice_state_time_s_default": 0.0017,
+        "voice_state_time_s_4": 0.0019,
+        "peak_rss_mb_default": 2298.01,
+        "peak_rss_mb_4": 2298.68,
+        "phrases": {
+          "S_CAST": {
+            "default_ttfa_s": 5.9307,
+            "4threads_ttfa_s": 2.0589,
+            "default_rtf": 3.4501,
+            "4threads_rtf": 1.6165,
+            "default_rtfx": 0.2898,
+            "4threads_rtfx": 0.6186,
+            "default_gen_time_s": 21.5289,
+            "4threads_gen_time_s": 10.087,
+            "default_audio_duration_s": 6.24,
+            "4threads_audio_duration_s": 6.24
+          },
+          "S_TECH": {
+            "default_ttfa_s": 4.4457,
+            "4threads_ttfa_s": 1.5597,
+            "default_rtf": 3.5606,
+            "4threads_rtf": 1.6125,
+            "default_rtfx": 0.2809,
+            "4threads_rtfx": 0.6201,
+            "default_gen_time_s": 35.6061,
+            "4threads_gen_time_s": 16.1255,
+            "default_audio_duration_s": 10.0,
+            "4threads_audio_duration_s": 10.0
+          }
+        }
+      },
+      "py_es24l_castilian_fp32": {
+        "num_threads_default_observed": 1,
+        "num_threads_4_observed": 4,
+        "load_time_s_default": 3.033,
+        "load_time_s_4": 2.563,
+        "voice_state_time_s_default": 3.0188,
+        "voice_state_time_s_4": 1.6036,
+        "peak_rss_mb_default": 2909.54,
+        "peak_rss_mb_4": 2934.63,
+        "phrases": {
+          "S_CAST": {
+            "default_ttfa_s": 0.6052,
+            "4threads_ttfa_s": 0.3793,
+            "default_rtf": 1.1495,
+            "4threads_rtf": 1.1119,
+            "default_rtfx": 0.87,
+            "4threads_rtfx": 0.8994,
+            "default_gen_time_s": 7.4486,
+            "4threads_gen_time_s": 7.2051,
+            "default_audio_duration_s": 6.48,
+            "4threads_audio_duration_s": 6.48
+          },
+          "S_TECH": {
+            "default_ttfa_s": 0.4976,
+            "4threads_ttfa_s": 0.3237,
+            "default_rtf": 1.142,
+            "4threads_rtf": 1.1258,
+            "default_rtfx": 0.8757,
+            "4threads_rtfx": 0.8883,
+            "default_gen_time_s": 13.9777,
+            "4threads_gen_time_s": 13.7796,
+            "default_audio_duration_s": 12.24,
+            "4threads_audio_duration_s": 12.24
+          }
+        }
+      },
+      "py_es24l_castilian_int8": {
+        "num_threads_default_observed": 1,
+        "num_threads_4_observed": 4,
+        "load_time_s_default": 4.6565,
+        "load_time_s_4": 4.0888,
+        "voice_state_time_s_default": 22.2157,
+        "voice_state_time_s_4": 7.8195,
+        "peak_rss_mb_default": 2939.87,
+        "peak_rss_mb_4": 2939.69,
+        "phrases": {
+          "S_CAST": {
+            "default_ttfa_s": 5.8933,
+            "4threads_ttfa_s": 2.0454,
+            "default_rtf": 3.4311,
+            "4threads_rtf": 1.5814,
+            "default_rtfx": 0.2915,
+            "4threads_rtfx": 0.6323,
+            "default_gen_time_s": 21.959,
+            "4threads_gen_time_s": 10.1211,
+            "default_audio_duration_s": 6.4,
+            "4threads_audio_duration_s": 6.4
+          },
+          "S_TECH": {
+            "default_ttfa_s": 4.4327,
+            "4threads_ttfa_s": 1.5774,
+            "default_rtf": 3.2273,
+            "4threads_rtf": 1.6153,
+            "default_rtfx": 0.3099,
+            "4threads_rtfx": 0.6191,
+            "default_gen_time_s": 44.9237,
+            "4threads_gen_time_s": 16.2821,
+            "default_audio_duration_s": 13.92,
+            "4threads_audio_duration_s": 10.08
+          }
+        }
+      }
+    },
+    "offline_verification": {
+      "method": "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 BLOCK_NET=1 (python socket.socket.connect/connect_ex/create_connection patched to raise) HTTP(S)_PROXY=http://127.0.0.1:9; kernel unshare -rn not permitted on host (/proc/self/uid_map EPERM).",
+      "configs_tested": [
+        "py_es6l_int8",
+        "py_es24l_castilian_int8"
+      ],
+      "all_ok": true,
+      "gated_fallback_offline_error": "LocalEntryNotFoundError for kyutai/pocket-tts gated weight, then fallback to cached without-voice-cloning file succeeded",
+      "online_vs_offline_wav_identical": {
+        "py_es6l_int8_S_CAST": true,
+        "py_es6l_int8_S_TECH": true,
+        "py_es24l_castilian_int8_S_CAST": true,
+        "py_es24l_castilian_int8_S_TECH": true
+      }
+    },
+    "wav_verification": {
+      "evidence_file": "/tmp/voxforge-m0-probe/evidence/wav_verification.json",
+      "total_wavs_under_outputs": 45,
+      "all_ffprobe_valid_and_rms_nonzero": true,
+      "sample_rate_all_24000": true
+    }
+  },
+  "rust_probe": {
+    "evidence_file": "/tmp/voxforge-m0-probe/evidence/rust_probes.json",
+    "release": "v4.0.1 (published 2026-10-21T13:14:05Z)",
+    "asset_downloaded": "pocket-tts-3.3.0-x86_64-unknown-linux-gnu.tar.gz",
+    "asset_sha256_expected_from_SHA256SUMS": "9abff0aa138a804e44052952d8c3bdaae247fb267ca8f4b83fe178897d1a0559",
+    "asset_sha256_observed": "9abff0aa138a804e44052952d8c3bdaae247fb267ca8f4b83fe178897d1a0559",
+    "sha256_match": true,
+    "archive_extracted_to": "/tmp/voxforge-m0-probe/rust-bin/extracted/pocket-tts-3.3.0-x86_64-unknown-linux-gnu/pocket-tts",
+    "binary_version_output": "pocket-tts 3.3.0",
+    "binary_size_bytes": 24634728,
+    "version_discrepancy": "Release tag is v4.0.1 but asset name, extracted dir, --version output and bundled help say 3.3.0; --help still lists spanish_24l, --config and --quantize, and all 12 empirical cases succeeded.",
+    "help_captured_in": "/tmp/voxforge-m0-probe/evidence/rust_test1.stderr.txt (first run) and evidence/rust_raw/*.stderr.txt",
+    "strace_evidence": {
+      "trace_file": "/tmp/voxforge-m0-probe/evidence/rust_openat.trace",
+      "loaded_from_cache": [
+        "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/4e1e0a3e611c51c0b4ed8174fc10f32a54644303/languages/spanish/tokenizer.json",
+        "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/1e08e6a23401048648a9fdcfde2f89348215c2a7/languages/spanish/model.safetensors",
+        "/home/ai/.cache/huggingface/hub/models--kyutai--pocket-tts-without-voice-cloning/snapshots/a3055dcb533cf2ec90458008a01e7cef550bae2a/languages/spanish/embeddings/lola.safetensors"
+      ],
+      "note": "Binary logs show it attempts kyutai/pocket-tts gated weights then falls back to without-voice-cloning cached weights; rust hf-hub also created lola snapshot a3055... for its embedded revision. It still makes outbound HTTPS connections for hub metadata when network is available (not tested offline for Rust)."
+    },
+    "source_main_analysis": {
+      "main_commit": "046e5cbb9fe36424d36922533b6f93a05ea68aaf",
+      "main_commit_date": "2026-12-15T16:53:22Z",
+      "rust_Cargo_toml_version": "4.0.1",
+      "source_files_saved_in": "/tmp/voxforge-m0-probe/evidence/rust_src_main/",
+      "evidence": {
+        "spanish_24l_and_languages": "rust/src/main.rs LANGUAGE_HELP lists spanish_24l; rust/src/config.rs embeds Python configs via include!(concat!(env!(\"OUT_DIR\"), \"/embedded.rs\")) and loads them via Origin::Language; Config::parse/validate translate to xn-ptts.",
+        "custom_hf_config": "rust/src/config.rs Config::load accepts local path, https:// URL or hf:// path, downloads with crate::download::download_if_necessary; custom config origin cannot use predefined voice states so defaults.rs/README route to alba audio cloning (DEFAULT_VOICE_FOR_CUSTOM_MODEL).",
+        "tokenizers": "rust/src/tokenizer.rs supports Tokenizer::SentencePiece and Tokenizer::Json(tokenizers::Tokenizer) picking Json when config.tokenizer == \"tokenizers\"/\"json\" or path ends .json; Cargo.toml tokenizers = \"0.23.1\".",
+        "quantize": "rust/src/main.rs uses with_backend! macro: quantize=true -> type Q = xn::quantized::Q80F32; false -> xn::Unquantized<f32, xn::CpuDevice> (lines ~180-185, 234, 285).",
+        "streaming_http": "rust/src/server.rs axum Router routes GET / (web UI), GET /health, POST /tts; /tts returns Body::from_stream(ReceiverStream) streaming WAV chunks (line 267); supports voice_url/http/https/hf/predefined and voice_wav multipart.",
+        "weights_fallback": "rust/src/model.rs lines ~148-159 logs gated weights attempt and falls back to config.weights_path_without_voice_cloning."
+      }
+    },
+    "cases": [
+      {
+        "name": "rust_es6l_fp32_S_CAST",
+        "model": "spanish",
+        "quantize": false,
+        "phrase_id": "S_CAST",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 2.3,
+        "audio_duration_s": 6.52,
+        "total_wall_rtf": 0.3528,
+        "total_wall_rtfx": 2.8348,
+        "peak_rss_mb": 652.43,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es6l_fp32_S_CAST.wav",
+        "wav_size_bytes": 313004,
+        "wav_sha256": "67b633799a862fe980ccacc7b04b5cbb0a0728e34f05fcbf17423ef34fbaf61f",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es6l_fp32_S_CAST.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es6l_fp32_S_CAST.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 6320,
+            "gen_ms": 1725,
+            "rtfx": 3.6638,
+            "reported_rtfx": 3.66
+          }
+        ],
+        "internal_audio_ms_total": 6320,
+        "internal_gen_ms_total": 1725,
+        "internal_rtf": 0.2729,
+        "internal_rtfx": 3.6638,
+        "peak_rss_kb": 668092,
+        "cpu_percent": 370,
+        "user_time_s": 8.13,
+        "system_time_s": 0.4,
+        "stderr_sha256": "5dc8a41a4aad21e372775d1df930f76a9009ac0ed1c440b3d07fd7f0ffb15de3"
+      },
+      {
+        "name": "rust_es6l_fp32_S_TECH",
+        "model": "spanish",
+        "quantize": false,
+        "phrase_id": "S_TECH",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 3.79,
+        "audio_duration_s": 12.36,
+        "total_wall_rtf": 0.3066,
+        "total_wall_rtfx": 3.2612,
+        "peak_rss_mb": 714.15,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es6l_fp32_S_TECH.wav",
+        "wav_size_bytes": 593324,
+        "wav_sha256": "29d3a5fcfd09d17580bfab8f3e30ae7b934da16ed3a7e9f38c5a0f976823acf0",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es6l_fp32_S_TECH.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es6l_fp32_S_TECH.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 4640,
+            "gen_ms": 1256,
+            "rtfx": 3.6943,
+            "reported_rtfx": 3.69
+          },
+          {
+            "audio_ms": 7520,
+            "gen_ms": 2027,
+            "rtfx": 3.7099,
+            "reported_rtfx": 3.71
+          }
+        ],
+        "internal_audio_ms_total": 12160,
+        "internal_gen_ms_total": 3283,
+        "internal_rtf": 0.27,
+        "internal_rtfx": 3.7039,
+        "peak_rss_kb": 731288,
+        "cpu_percent": 418,
+        "user_time_s": 15.34,
+        "system_time_s": 0.53,
+        "stderr_sha256": "f4334495d5615b9ac6fd33cd1662642cb7b7ff2fbf4424eb8819c04838f777e8"
+      },
+      {
+        "name": "rust_es6l_int8_S_CAST",
+        "model": "spanish",
+        "quantize": true,
+        "phrase_id": "S_CAST",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 1.55,
+        "audio_duration_s": 6.6,
+        "total_wall_rtf": 0.2348,
+        "total_wall_rtfx": 4.2581,
+        "peak_rss_mb": 441.33,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es6l_int8_S_CAST.wav",
+        "wav_size_bytes": 316844,
+        "wav_sha256": "12739327dee73b6d9c4e9fbb7b327bbe26aa731add69c6435667e896326a7056",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es6l_int8_S_CAST.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es6l_int8_S_CAST.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 6400,
+            "gen_ms": 983,
+            "rtfx": 6.5107,
+            "reported_rtfx": 6.51
+          }
+        ],
+        "internal_audio_ms_total": 6400,
+        "internal_gen_ms_total": 983,
+        "internal_rtf": 0.1536,
+        "internal_rtfx": 6.5107,
+        "peak_rss_kb": 451924,
+        "cpu_percent": 309,
+        "user_time_s": 4.44,
+        "system_time_s": 0.37,
+        "stderr_sha256": "b1db1d61923d691ae1d56dfd06b5fb78bbe8cad2f0086398f0f63da75dc9110e"
+      },
+      {
+        "name": "rust_es6l_int8_S_TECH",
+        "model": "spanish",
+        "quantize": true,
+        "phrase_id": "S_TECH",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 2.05,
+        "audio_duration_s": 10.84,
+        "total_wall_rtf": 0.1891,
+        "total_wall_rtfx": 5.2878,
+        "peak_rss_mb": 441.21,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es6l_int8_S_TECH.wav",
+        "wav_size_bytes": 520364,
+        "wav_sha256": "65c67a547b0bee9cee6dc5eec95f4a02f5c16397c29b11a8593473c984012f8f",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es6l_int8_S_TECH.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es6l_int8_S_TECH.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 4640,
+            "gen_ms": 645,
+            "rtfx": 7.1938,
+            "reported_rtfx": 7.19
+          },
+          {
+            "audio_ms": 6000,
+            "gen_ms": 849,
+            "rtfx": 7.0671,
+            "reported_rtfx": 7.07
+          }
+        ],
+        "internal_audio_ms_total": 10640,
+        "internal_gen_ms_total": 1494,
+        "internal_rtf": 0.1404,
+        "internal_rtfx": 7.1218,
+        "peak_rss_kb": 451800,
+        "cpu_percent": 360,
+        "user_time_s": 6.98,
+        "system_time_s": 0.41,
+        "stderr_sha256": "3747924e49b4d3b4e5fb75a4d9a22e59c85c37684a97baad7c8455cb8d9390e7"
+      },
+      {
+        "name": "rust_es24l_base_fp32_S_CAST",
+        "model": "spanish_24l",
+        "quantize": false,
+        "phrase_id": "S_CAST",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 6.65,
+        "audio_duration_s": 6.52,
+        "total_wall_rtf": 1.0199,
+        "total_wall_rtfx": 0.9805,
+        "peak_rss_mb": 1949.3,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es24l_base_fp32_S_CAST.wav",
+        "wav_size_bytes": 313004,
+        "wav_sha256": "c53112b64f0b496586f6134bf690eb694abc7b0a4249049efffdb81f4208ee85",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_base_fp32_S_CAST.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_base_fp32_S_CAST.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 6320,
+            "gen_ms": 5306,
+            "rtfx": 1.1911,
+            "reported_rtfx": 1.19
+          }
+        ],
+        "internal_audio_ms_total": 6320,
+        "internal_gen_ms_total": 5306,
+        "internal_rtf": 0.8396,
+        "internal_rtfx": 1.1911,
+        "peak_rss_kb": 1996080,
+        "cpu_percent": 354,
+        "user_time_s": 22.68,
+        "system_time_s": 0.89,
+        "stderr_sha256": "d287d499d1fe393da802de53ac38a3821cccbf78a1b7c58eb9d31b6df72f111b"
+      },
+      {
+        "name": "rust_es24l_base_fp32_S_TECH",
+        "model": "spanish_24l",
+        "quantize": false,
+        "phrase_id": "S_TECH",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 9.3,
+        "audio_duration_s": 9.16,
+        "total_wall_rtf": 1.0153,
+        "total_wall_rtfx": 0.9849,
+        "peak_rss_mb": 1949.04,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es24l_base_fp32_S_TECH.wav",
+        "wav_size_bytes": 439724,
+        "wav_sha256": "8e35d5cab16cf63caa9e39fc1a7ef023f8829336203cb7b92da599adbff7b657",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_base_fp32_S_TECH.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_base_fp32_S_TECH.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 4480,
+            "gen_ms": 3880,
+            "rtfx": 1.1546,
+            "reported_rtfx": 1.15
+          },
+          {
+            "audio_ms": 4480,
+            "gen_ms": 3934,
+            "rtfx": 1.1388,
+            "reported_rtfx": 1.14
+          }
+        ],
+        "internal_audio_ms_total": 8960,
+        "internal_gen_ms_total": 7814,
+        "internal_rtf": 0.8721,
+        "internal_rtfx": 1.1467,
+        "peak_rss_kb": 1995816,
+        "cpu_percent": 370,
+        "user_time_s": 33.3,
+        "system_time_s": 1.18,
+        "stderr_sha256": "ddc9dc7a93418d3b0fc1c4e0a11ec77fcdc0d43e7307cd0e0068bf05417246d6"
+      },
+      {
+        "name": "rust_es24l_base_int8_S_CAST",
+        "model": "spanish_24l",
+        "quantize": true,
+        "phrase_id": "S_CAST",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 3.41,
+        "audio_duration_s": 6.52,
+        "total_wall_rtf": 0.523,
+        "total_wall_rtfx": 1.912,
+        "peak_rss_mb": 1102.96,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es24l_base_int8_S_CAST.wav",
+        "wav_size_bytes": 313004,
+        "wav_sha256": "bbeddb089fb3c0850184ab634d4f80d22dfe9efa20664200aa2b05eb7af4aab0",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_base_int8_S_CAST.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_base_int8_S_CAST.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 6320,
+            "gen_ms": 2134,
+            "rtfx": 2.9616,
+            "reported_rtfx": 2.96
+          }
+        ],
+        "internal_audio_ms_total": 6320,
+        "internal_gen_ms_total": 2134,
+        "internal_rtf": 0.3377,
+        "internal_rtfx": 2.9616,
+        "peak_rss_kb": 1129428,
+        "cpu_percent": 310,
+        "user_time_s": 10.09,
+        "system_time_s": 0.51,
+        "stderr_sha256": "5945be8568a4577c5fc4718cdf602c0ef0cd7f6d7b51c50cbd4cac143834d7bc"
+      },
+      {
+        "name": "rust_es24l_base_int8_S_TECH",
+        "model": "spanish_24l",
+        "quantize": true,
+        "phrase_id": "S_TECH",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 4.43,
+        "audio_duration_s": 9.64,
+        "total_wall_rtf": 0.4595,
+        "total_wall_rtfx": 2.1761,
+        "peak_rss_mb": 1103.07,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es24l_base_int8_S_TECH.wav",
+        "wav_size_bytes": 462764,
+        "wav_sha256": "6aa382d7ce48d7286d6ab12cb95dca0fcbb0d5145b812da709d25cb30ddd58b4",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_base_int8_S_TECH.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_base_int8_S_TECH.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 4480,
+            "gen_ms": 1515,
+            "rtfx": 2.9571,
+            "reported_rtfx": 2.96
+          },
+          {
+            "audio_ms": 4960,
+            "gen_ms": 1672,
+            "rtfx": 2.9665,
+            "reported_rtfx": 2.97
+          }
+        ],
+        "internal_audio_ms_total": 9440,
+        "internal_gen_ms_total": 3187,
+        "internal_rtf": 0.3376,
+        "internal_rtfx": 2.962,
+        "peak_rss_kb": 1129544,
+        "cpu_percent": 344,
+        "user_time_s": 14.76,
+        "system_time_s": 0.53,
+        "stderr_sha256": "632a6791fd72f93429a7ce0ae5f04bdaf6f20e21743ad57d9a2c7a5ce3852f0e"
+      },
+      {
+        "name": "rust_es24l_castilian_fp32_S_CAST",
+        "model": "castilian",
+        "quantize": false,
+        "phrase_id": "S_CAST",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 9.98,
+        "audio_duration_s": 7.16,
+        "total_wall_rtf": 1.3939,
+        "total_wall_rtfx": 0.7174,
+        "peak_rss_mb": 2583.06,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es24l_castilian_fp32_S_CAST.wav",
+        "wav_size_bytes": 343724,
+        "wav_sha256": "a99e09d8a41cc513f43d4db1df312207d5ab867f9b6e65f8b82b4d5a3f495325",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_castilian_fp32_S_CAST.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_castilian_fp32_S_CAST.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 6960,
+            "gen_ms": 5930,
+            "rtfx": 1.1737,
+            "reported_rtfx": 1.17
+          }
+        ],
+        "internal_audio_ms_total": 6960,
+        "internal_gen_ms_total": 5930,
+        "internal_rtf": 0.852,
+        "internal_rtfx": 1.1737,
+        "peak_rss_kb": 2645056,
+        "cpu_percent": 331,
+        "user_time_s": 30.16,
+        "system_time_s": 2.99,
+        "stderr_sha256": "8e7ac911e398b759d3b3615c71712a894cc425a1ffab4a2bacd3c1e86dedd750"
+      },
+      {
+        "name": "rust_es24l_castilian_fp32_S_TECH",
+        "model": "castilian",
+        "quantize": false,
+        "phrase_id": "S_TECH",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 13.01,
+        "audio_duration_s": 10.76,
+        "total_wall_rtf": 1.2091,
+        "total_wall_rtfx": 0.8271,
+        "peak_rss_mb": 2583.43,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es24l_castilian_fp32_S_TECH.wav",
+        "wav_size_bytes": 516524,
+        "wav_sha256": "558bd6b1267aa4126c371834012b23ab4bde8cfba3071d65ef805490c3bbfae7",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_castilian_fp32_S_TECH.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_castilian_fp32_S_TECH.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 4400,
+            "gen_ms": 3821,
+            "rtfx": 1.1515,
+            "reported_rtfx": 1.15
+          },
+          {
+            "audio_ms": 6160,
+            "gen_ms": 5174,
+            "rtfx": 1.1906,
+            "reported_rtfx": 1.19
+          }
+        ],
+        "internal_audio_ms_total": 10560,
+        "internal_gen_ms_total": 8995,
+        "internal_rtf": 0.8518,
+        "internal_rtfx": 1.174,
+        "peak_rss_kb": 2645432,
+        "cpu_percent": 355,
+        "user_time_s": 43.16,
+        "system_time_s": 3.07,
+        "stderr_sha256": "b7079a5705a994407b3d9c342870c35ad349867ba11f937aae9c07561e5f296d"
+      },
+      {
+        "name": "rust_es24l_castilian_int8_S_CAST",
+        "model": "castilian",
+        "quantize": true,
+        "phrase_id": "S_CAST",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 5.97,
+        "audio_duration_s": 6.84,
+        "total_wall_rtf": 0.8728,
+        "total_wall_rtfx": 1.1457,
+        "peak_rss_mb": 1752.71,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es24l_castilian_int8_S_CAST.wav",
+        "wav_size_bytes": 328364,
+        "wav_sha256": "2fbdd939117e95a7d0bd7bc64f1bd088e27eb3649f04e84189a4af995ed7927b",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_castilian_int8_S_CAST.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_castilian_int8_S_CAST.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 6640,
+            "gen_ms": 2273,
+            "rtfx": 2.9212,
+            "reported_rtfx": 2.92
+          }
+        ],
+        "internal_audio_ms_total": 6640,
+        "internal_gen_ms_total": 2273,
+        "internal_rtf": 0.3423,
+        "internal_rtfx": 2.9212,
+        "peak_rss_kb": 1794776,
+        "cpu_percent": 294,
+        "user_time_s": 15.47,
+        "system_time_s": 2.08,
+        "stderr_sha256": "c0dec641e37efe921db88781df493e240ef5f8d6d3dc1a8ae9d686a8859fc6b1"
+      },
+      {
+        "name": "rust_es24l_castilian_int8_S_TECH",
+        "model": "castilian",
+        "quantize": true,
+        "phrase_id": "S_TECH",
+        "exit_code": 0,
+        "timed_out": false,
+        "wall_time_s": 7.96,
+        "audio_duration_s": 11.0,
+        "total_wall_rtf": 0.7236,
+        "total_wall_rtfx": 1.3819,
+        "peak_rss_mb": 1752.57,
+        "wav_path": "/tmp/voxforge-m0-probe/outputs/rust_es24l_castilian_int8_S_TECH.wav",
+        "wav_size_bytes": 528044,
+        "wav_sha256": "431a111fa4dbe7831541d9ce7c97da8a57ef6a6bc1817b6b7b9074cec22e1517",
+        "stderr_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_castilian_int8_S_TECH.stderr.txt",
+        "stdout_path": "/tmp/voxforge-m0-probe/evidence/rust_raw/rust_es24l_castilian_int8_S_TECH.stdout.txt",
+        "chunks": [
+          {
+            "audio_ms": 5200,
+            "gen_ms": 1956,
+            "rtfx": 2.6585,
+            "reported_rtfx": 2.66
+          },
+          {
+            "audio_ms": 5600,
+            "gen_ms": 2064,
+            "rtfx": 2.7132,
+            "reported_rtfx": 2.71
+          }
+        ],
+        "internal_audio_ms_total": 10800,
+        "internal_gen_ms_total": 4020,
+        "internal_rtf": 0.3722,
+        "internal_rtfx": 2.6866,
+        "peak_rss_kb": 1794628,
+        "cpu_percent": 326,
+        "user_time_s": 23.55,
+        "system_time_s": 2.43,
+        "stderr_sha256": "6c59f48852fe36b20b1dd2e24722188f1aa2bad3c0469d5791093b4d635fd5b4"
+      }
+    ],
+    "all_12_exit_zero": true
+  },
+  "runtime_compat_json_summary": {
+    "evidence_file": "/tmp/voxforge-m0-probe/evidence/runtime_compat.json",
+    "matrix": {
+      "spanish_6l_base": {
+        "python_pocket_tts": "supported (tested)",
+        "rust_official_binary": "supported (tested)",
+        "sherpa_onnx": "supported via haex-space es/ INT8 ONNX (base 6L, reference-audio cloning; not tested here)",
+        "volga_pockettts_cpp": "supported if exported from 6L (hardcoded 6 layers; no prebuilt es ONNX in repo)",
+        "gguf_serveurperso": "prebuilt spanish 6L GGUF + voices",
+        "gguf_audio_cpp_crispasr": "prebuilt spanish 6L GGUF (audio.cpp / crispasr)",
+        "candle_stepupgaming": "not supported (only b6369a24 config)"
+      },
+      "spanish_24l_base": {
+        "python_pocket_tts": "supported (tested)",
+        "rust_official_binary": "supported (tested with --language spanish_24l and --quantize)",
+        "sherpa_onnx": "engine layer-agnostic, but no prebuilt sherpa 24L package; KevinAHM ONNX onnx/spanish_24l exists; needs tokenizer.model->vocab/token_scores conversion and BOS fix",
+        "volga_pockettts_cpp": "requires exporter changes (NUM_LAYERS=6 hardcoded)",
+        "gguf_serveurperso": "prebuilt F32/BF16/Q8_0/Q4_K_M/voices for spanish_24l",
+        "gguf_audio_cpp": "no 24L Spanish artifact in audio-cpp/audio.cpp-gguf (only base 6L); code has 24L-aware naming",
+        "crispasr_gguf": "no spanish_24l (only base 6L Spanish; French 24L exists)",
+        "candle_stepupgaming": "not supported"
+      },
+      "inferencekey_castilian_24l_finetune": {
+        "python_pocket_tts": "supported (tested; config via hf://, public no token, alba wav cloning, export/reload voice state works)",
+        "rust_official_binary": "supported (tested with --config hf://inferencekey/.../config.yaml, fp32 and --quantize)",
+        "sherpa_onnx": "no prebuilt package; would require custom ONNX export + BOS patch + tokenizer conversion; no evidence it has been done",
+        "volga_pockettts_cpp": "not usable without code changes (6-layer export hardcode); no artifact",
+        "gguf_serveurperso_audio_cpp_crispasr": "no prebuilt GGUF/ONNX artifact found on HF/GitHub as of 2026-12-18; conversion possible in principle only with custom work",
+        "candle_stepupgaming": "not supported"
+      }
+    },
+    "conclusions": [
+      "For the castilian 24L fine-tune, only two ready-to-run paths were verified empirically: Python pocket-tts 4.0.1 and the official Rust binary (asset pocket-tts-3.3.0... under release v4.0.1).",
+      "Real GGML/GGUF support for Pocket TTS exists (ServeurpersoCom/pockettts.cpp with prebuilt spanish_24l GGUFs; 0xShug0/audio.cpp with base 6L Spanish GGUFs; CrispASR 0.8.57 GGUF), but no prebuilt castilian fine-tune artifact was found and conversion/tooling for custom fine-tunes is not turnkey.",
+      "sherpa-onnx C++ engine is not hardcoded to 6 layers, but requires exported 5-component ONNX bundles + SentencePiece vocab/token_scores JSON + BOS insertion workaround; haex-space es/ is base 6L, not castilian 24L.",
+      "VolgaGerm/PocketTTS.cpp is 6-layer and SentencePiece-only by construction (exporter NUM_LAYERS=6), so it does not support spanish_24l/castilian without modification."
+    ]
+  },
+  "voxmancer_probe": {
+    "evidence_file": "/tmp/voxforge-m0-probe/evidence/voxmancer_probe.json",
+    "available": true,
+    "availability_reason": "CrispASR 0.8.57 binary present at /home/ai/voxmancer-validation/engines/crispasr-linux-x86_64/crispasr (sha256 matches Voxmancer manifest 4d29d4c2...); Cohere Transcribe 2.0 Nano Q4_K GGUF present at /home/ai/models/voxmancer/cohere-nano/cohere-transcribe-2-nano-q4_k.gguf (sha256 matches manifest 8371a9b6...). Both read-only; no files written inside Voxmancer or /home/ai/models.",
+    "binary": {
+      "path": "/home/ai/voxmancer-validation/engines/crispasr-linux-x86_64/crispasr",
+      "version_output": "=== build info ===\n  version       : 0.8.57\n  git sha       : 328e046a\n  git date      : 2026-12-07T14:48:34+01:00\n  git subject   : release-_bump_VERSION_to_0.8.57\n  build date    : 2026-12-07T15:10:23Z\n  build type    : Release\n  compiler      : gcc 11.4.0\n  os            : linux\n  arch          : x86_64\n  ggml backends : cpu",
+      "sha256": "4d29d4c23777ac9de64f2e122a1b575cb0ffb9eff224029f23d7cc3cb5d05f3b",
+      "size_bytes": 33818904
+    },
+    "model": {
+      "path": "/home/ai/models/voxmancer/cohere-nano/cohere-transcribe-2-nano-q4_k.gguf",
+      "sha256": "8371a9b6f043166d2775094de78bf070f949959abb5739be247c5300b8deb3b6",
+      "size_bytes": 283641920
+    },
+    "command_pattern": "crispasr -m <cohere-nano-q4_k.gguf> -f <wav> -l es -ojf -of <prefix> --threads 4",
+    "cases": [
+      {
+        "name": "py_es24l_castilian_int8_S_CAST",
+        "phrase_id": "S_CAST",
+        "wav": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_S_CAST.wav",
+        "audio_duration_s": 6.4,
+        "exit_code": 0,
+        "wall_time_s": 0.9788,
+        "rtf_wall": 0.1529,
+        "rtfx_wall": 6.5387,
+        "peak_rss_mb": 585.38,
+        "transcript": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la Plaza del Centro a las siete y cuarto?",
+        "reference": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la plaza del centro a las siete y cuarto?",
+        "wer": 0.0,
+        "cer": 0.0,
+        "exact_normalized_match": true,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/py_es24l_castilian_int8_S_CAST.json"
+      },
+      {
+        "name": "py_es24l_castilian_int8_S_TECH",
+        "phrase_id": "S_TECH",
+        "wav": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_int8_S_TECH.wav",
+        "audio_duration_s": 13.92,
+        "exit_code": 0,
+        "wall_time_s": 1.4084,
+        "rtf_wall": 0.1012,
+        "rtfx_wall": 9.8837,
+        "peak_rss_mb": 584.98,
+        "transcript": "El servidor Tep devuelve código vano visa visa con ref de decinto. Bien de qué. En pusen pissen. Vote fe venciendo. Usando doke, hijón.",
+        "reference": "El servidor HTTP devuelve código 422 con RTF de 0,35 en CPU Ryzen 7 7730U usando Docker y JSON.",
+        "wer": 0.85,
+        "cer": 0.76,
+        "exact_normalized_match": false,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/py_es24l_castilian_int8_S_TECH.json"
+      },
+      {
+        "name": "py_es24l_castilian_fp32_S_CAST",
+        "phrase_id": "S_CAST",
+        "wav": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_fp32_S_CAST.wav",
+        "audio_duration_s": 6.48,
+        "exit_code": 0,
+        "wall_time_s": 0.9811,
+        "rtf_wall": 0.1514,
+        "rtfx_wall": 6.605,
+        "peak_rss_mb": 585.52,
+        "transcript": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la Plaza del Centro a las siete y cuarto?",
+        "reference": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la plaza del centro a las siete y cuarto?",
+        "wer": 0.0,
+        "cer": 0.0,
+        "exact_normalized_match": true,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/py_es24l_castilian_fp32_S_CAST.json"
+      },
+      {
+        "name": "py_es24l_castilian_fp32_S_TECH",
+        "phrase_id": "S_TECH",
+        "wav": "/tmp/voxforge-m0-probe/outputs/py_es24l_castilian_fp32_S_TECH.wav",
+        "audio_duration_s": 12.24,
+        "exit_code": 0,
+        "wall_time_s": 1.3761,
+        "rtf_wall": 0.1124,
+        "rtfx_wall": 8.8948,
+        "peak_rss_mb": 585.58,
+        "transcript": "El servidor. Tep devuelve código vano visa visa Ponsfreth de centro. Veinte. Encurrís en Podofaibe. Ventido. Usando Docker. Hijón.",
+        "reference": "El servidor HTTP devuelve código 422 con RTF de 0,35 en CPU Ryzen 7 7730U usando Docker y JSON.",
+        "wer": 0.7,
+        "cer": 0.72,
+        "exact_normalized_match": false,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/py_es24l_castilian_fp32_S_TECH.json"
+      },
+      {
+        "name": "py_es6l_int8_S_CAST",
+        "phrase_id": "S_CAST",
+        "wav": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_S_CAST.wav",
+        "audio_duration_s": 6.32,
+        "exit_code": 0,
+        "wall_time_s": 0.9896,
+        "rtf_wall": 0.1566,
+        "rtfx_wall": 6.3864,
+        "peak_rss_mb": 585.34,
+        "transcript": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la Plaza del Centro a las siete y cuarto?",
+        "reference": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la plaza del centro a las siete y cuarto?",
+        "wer": 0.0,
+        "cer": 0.0,
+        "exact_normalized_match": true,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/py_es6l_int8_S_CAST.json"
+      },
+      {
+        "name": "py_es6l_int8_S_TECH",
+        "phrase_id": "S_TECH",
+        "wav": "/tmp/voxforge-m0-probe/outputs/py_es6l_int8_S_TECH.wav",
+        "audio_duration_s": 11.84,
+        "exit_code": 0,
+        "wall_time_s": 1.3314,
+        "rtf_wall": 0.1124,
+        "rtfx_wall": 8.8931,
+        "peak_rss_mb": 585.42,
+        "transcript": "El servidor ETT devuelve código VEMO basia basia con RAF de SIO, debla de encurisen, burisen, bobo, bobo, enfiando Docker y HON.",
+        "reference": "El servidor HTTP devuelve código 422 con RTF de 0,35 en CPU Ryzen 7 7730U usando Docker y JSON.",
+        "wer": 0.7,
+        "cer": 0.6667,
+        "exact_normalized_match": false,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/py_es6l_int8_S_TECH.json"
+      },
+      {
+        "name": "py_es24l_base_int8_S_CAST",
+        "phrase_id": "S_CAST",
+        "wav": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_int8_S_CAST.wav",
+        "audio_duration_s": 6.24,
+        "exit_code": 0,
+        "wall_time_s": 0.9774,
+        "rtf_wall": 0.1566,
+        "rtfx_wall": 6.384,
+        "peak_rss_mb": 585.36,
+        "transcript": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la Plaza del Centro a las siete y cuarto?",
+        "reference": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la plaza del centro a las siete y cuarto?",
+        "wer": 0.0,
+        "cer": 0.0,
+        "exact_normalized_match": true,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/py_es24l_base_int8_S_CAST.json"
+      },
+      {
+        "name": "py_es24l_base_int8_S_TECH",
+        "phrase_id": "S_TECH",
+        "wav": "/tmp/voxforge-m0-probe/outputs/py_es24l_base_int8_S_TECH.wav",
+        "audio_duration_s": 10.0,
+        "exit_code": 0,
+        "wall_time_s": 1.2022,
+        "rtf_wall": 0.1202,
+        "rtfx_wall": 8.3184,
+        "peak_rss_mb": 585.49,
+        "transcript": "El servidor TEP devuelve código Venobesa base a contrase de esto. Vendre pen en curricen bordo-boveniantis usando Docker y JSON.",
+        "reference": "El servidor HTTP devuelve código 422 con RTF de 0,35 en CPU Ryzen 7 7730U usando Docker y JSON.",
+        "wer": 0.6,
+        "cer": 0.68,
+        "exact_normalized_match": false,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/py_es24l_base_int8_S_TECH.json"
+      },
+      {
+        "name": "rust_es24l_castilian_fp32_S_CAST",
+        "phrase_id": "S_CAST",
+        "wav": "/tmp/voxforge-m0-probe/outputs/rust_es24l_castilian_fp32_S_CAST.wav",
+        "audio_duration_s": 7.16,
+        "exit_code": 0,
+        "wall_time_s": 1.0633,
+        "rtf_wall": 0.1485,
+        "rtfx_wall": 6.7336,
+        "peak_rss_mb": 585.43,
+        "transcript": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la Plaza del Centro a las siete y cuarto?",
+        "reference": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la plaza del centro a las siete y cuarto?",
+        "wer": 0.0,
+        "cer": 0.0,
+        "exact_normalized_match": true,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/rust_es24l_castilian_fp32_S_CAST.json"
+      },
+      {
+        "name": "rust_es24l_castilian_fp32_S_TECH",
+        "phrase_id": "S_TECH",
+        "wav": "/tmp/voxforge-m0-probe/outputs/rust_es24l_castilian_fp32_S_TECH.wav",
+        "audio_duration_s": 10.76,
+        "exit_code": 0,
+        "wall_time_s": 1.2772,
+        "rtf_wall": 0.1187,
+        "rtfx_wall": 8.4249,
+        "peak_rss_mb": 585.45,
+        "transcript": "El servidor devuelve código Venom visa visa pase con Rafa decendo. Venten pusen veto faith verifen usando Docker y Hon.",
+        "reference": "El servidor HTTP devuelve código 422 con RTF de 0,35 en CPU Ryzen 7 7730U usando Docker y JSON.",
+        "wer": 0.7,
+        "cer": 0.6933,
+        "exact_normalized_match": false,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/rust_es24l_castilian_fp32_S_TECH.json"
+      },
+      {
+        "name": "rust_es24l_castilian_int8_S_CAST",
+        "phrase_id": "S_CAST",
+        "wav": "/tmp/voxforge-m0-probe/outputs/rust_es24l_castilian_int8_S_CAST.wav",
+        "audio_duration_s": 6.84,
+        "exit_code": 0,
+        "wall_time_s": 1.0101,
+        "rtf_wall": 0.1477,
+        "rtfx_wall": 6.7718,
+        "peak_rss_mb": 585.3,
+        "transcript": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la Plaza del Centro a las siete y cuarto?",
+        "reference": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la plaza del centro a las siete y cuarto?",
+        "wer": 0.0,
+        "cer": 0.0,
+        "exact_normalized_match": true,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/rust_es24l_castilian_int8_S_CAST.json"
+      },
+      {
+        "name": "rust_es24l_castilian_int8_S_TECH",
+        "phrase_id": "S_TECH",
+        "wav": "/tmp/voxforge-m0-probe/outputs/rust_es24l_castilian_int8_S_TECH.wav",
+        "audio_duration_s": 11.0,
+        "exit_code": 0,
+        "wall_time_s": 1.245,
+        "rtf_wall": 0.1132,
+        "rtfx_wall": 8.8356,
+        "peak_rss_mb": 585.37,
+        "transcript": "El servidor devuelve código beso visa bacia con raza de cinto vindiga en cus en puis en posa ve bediente usando doquer hijón",
+        "reference": "El servidor HTTP devuelve código 422 con RTF de 0,35 en CPU Ryzen 7 7730U usando Docker y JSON.",
+        "wer": 0.85,
+        "cer": 0.7733,
+        "exact_normalized_match": false,
+        "json_output_path": "/tmp/voxforge-m0-probe/evidence/voxmancer_out/rust_es24l_castilian_int8_S_TECH.json"
+      }
+    ],
+    "interpretation": "CrispASR loop is fast (~0.98-1.41 s wall per clip, ~585 MB peak RSS, no model downloads, read-only) and confirms S_CAST with WER 0/CER 0 for all 6 configs/variants and perfect text (only capitalization of Plaza del Centro differs). S_TECH (HTTP, 422, RTF, 0,35, Ryzen 7 7730U, Docker, JSON) is consistently mangled across Python/Rust, fp32/int8 and 6L/24L (WER 0.60-0.85, CER 0.67-0.77), while fragments like \"El servidor ... devuelve código ... usando Docker y JSON\" occasionally appear (notably base24l int8). Cause is not isolated between TTS pronunciation of mixed English/digit/acronym tokens and ASR limitations without human listening; recorded faithfully."
+  },
+  "commands_executed": [
+    "uv venv --python 3.12 /tmp/voxforge-m0-probe/venv-py",
+    "uv pip install --python /tmp/voxforge-m0-probe/venv-py/bin/python --extra-index-url https://download.pytorch.org/whl/cpu pocket-tts soundfile torchao",
+    "uv pip install --python /tmp/voxforge-m0-probe/venv-py/bin/python --extra-index-url https://download.pytorch.org/whl/cpu \"tokenizers<1\"  # after tokenizers 1.0.0 AttributeError",
+    "/tmp/voxforge-m0-probe/venv-py/bin/python /tmp/voxforge-m0-probe/scripts/predownload.py",
+    "/tmp/voxforge-m0-probe/venv-py/bin/python /tmp/voxforge-m0-probe/scripts/run_config.py --config-id <id> --threads default [--warm] --result evidence/runs/<id>__tdefault__cold.json  (6 configs; warm requested for py_es6l_int8 and py_es24l_castilian_int8)",
+    "/tmp/voxforge-m0-probe/venv-py/bin/python /tmp/voxforge-m0-probe/scripts/run_config.py --config-id <id> --threads 4 --result evidence/runs/<id>__t4__cold.json  (6 configs)",
+    "HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_DATASETS_OFFLINE=1 BLOCK_NET=1 HTTP_PROXY=http://127.0.0.1:9 HTTPS_PROXY=http://127.0.0.1:9 /tmp/voxforge-m0-probe/venv-py/bin/python scripts/run_config.py --config-id <py_es6l_int8|py_es24l_castilian_int8> --threads default --tag offline ...",
+    "gh release download v4.0.1 -R kyutai-labs/pocket-tts --pattern '*x86_64-unknown-linux-gnu*' --pattern 'SHA256SUMS*' --dir /tmp/voxforge-m0-probe/rust-bin && sha256sum /tmp/voxforge-m0-probe/rust-bin/pocket-tts-3.3.0-x86_64-unknown-linux-gnu.tar.gz && tar -xzf ...",
+    "<rust-bin> --version; --help; generate --help",
+    "/usr/bin/time -v <rust-bin> generate (--language spanish|spanish_24l | --config hf://inferencekey/pocket-tts-spanish-24l-castilian/config.yaml) [--quantize] --text \"<S_CAST|S_TECH>\" --output-path outputs/rust_<case>.wav  (12 cases via scripts/run_rust_probes.py)",
+    "strace -f -e trace=openat,connect -o evidence/rust_openat.trace <rust-bin> generate --language spanish --text \"Hola\" --output-path outputs/rust_strace.wav --quiet",
+    "gh api / curl raw.githubusercontent.com / huggingface.co API for kyutai-labs/pocket-tts main rust/src/*, k2-fsa/sherpa-onnx csrc + scripts/pocket-tts, haex-space/pocket-tts-sherpa-onnx HF repo, VolgaGerm/PocketTTS.cpp, ServeurpersoCom/pockettts.cpp + HF GGUF, 0xShug0/audio.cpp + HF audio-cpp, CrispASR/cstr, stepupgaming/pocket-tts, searches for GGUF/ONNX/castilian",
+    "/usr/bin/time -v /home/ai/voxmancer-validation/engines/crispasr-linux-x86_64/crispasr -m /home/ai/models/voxmancer/cohere-nano/cohere-transcribe-2-nano-q4_k.gguf -f <wav> -l es -ojf -of evidence/voxmancer_out/<name> --threads 4  (12 WAVs via scripts/run_voxmancer_probe.py)",
+    "ffprobe and ffmpeg volumedetect on all 45 WAVs under outputs (scripts/verify_wavs.py)",
+    "read-only checks: git --no-optional-locks status/rev-parse in /datos/Voxforge and /home/ai/Documentos/Voxmancer; stat mtimes; find -newermt"
+  ],
+  "incidents_and_limitations": [
+    "tokenizers 1.0.0 (resolved by uv from pocket-tts>=0.21) is incompatible with pocket-tts 4.0.1: AttributeError: 'tokenizers.Tokenizer' object has no attribute 'get_vocab_size' at pocket_tts/modules/text_conditioner.py:61. Pinned tokenizers==0.23.3 in the isolated venv; recorded in python_env.json.",
+    "No HF token is configured (HF_TOKEN absent, ~/.cache/huggingface/token absent). kyutai/pocket-tts is gated and returns GatedRepoError 401; both Python and Rust fall back to kyutai/pocket-tts-without-voice-cloning. All other needed public files (including inferencekey castilian repo, config says extra_gated_prompt but API gated=false) downloaded without token.",
+    "torchao 0.18.0+cpu emitted warning \"Detected no triton, on systems without Triton certain kernels will not work\" and _get_backend()==\"torchao\"; empirically torchao INT8 was SLOWER than FP32 in all Python cases on this CPU (e.g. 24L castilian 1-thread gen RTF 3.43 vs fp32 1.15; 4-thread 1.58 vs 1.12). RSS was nearly identical (~2940 vs ~2910 MB Python), unlike Rust. No torch.ao fallback was benchmarked because torchao loaded successfully.",
+    "RAPL energy_uj is mode -r-------- root:root and unreadable without sudo (Permission denied) for intel-rapl:0 and intel-rapl:0:0; turbostat without sudo fails accessing /dev/cpu/0/msr and perf instruction counter (even with --no-msr --no-perf it runs partially but package counters are not usable). No energy/power metrics could be captured without sudo (sudo prohibited).",
+    "Rust release v4.0.1 asset is actually version 3.3.0; however it DOES support spanish_24l, tokenizer.json, custom hf:// config and --quantize in all tested cases, contrary to the hypothesis that it would lack them. Its runtime generated internal RTF differs slightly from Python (Rust Q8_0 quantize is faster and lower RSS than Python fp32/torchao).",
+    "Rust binary was not tested in a network-blocked/offline configuration (unlike Python); strace showed it still contacts huggingface hosts for hub metadata even when loading cache files. Python offline test used socket monkeypatch + HF_HUB_OFFLINE because unshare -rn is not permitted (uid_map EPERM).",
+    "Voice prompt timing for py_es24l_castilian_int8 default threads was 22.2157 s (encoder + prompt pass with torchao 24L first use) vs 7.8195 s with 4 threads and 3.0188 s fp32 1 thread; this single measurement includes first-call/quantization overhead and was not repeated; recorded as measured.",
+    "S_TECH technical phrase retro-transcription by CrispASR had high WER/CER for every TTS variant (8 Python/Rust variants); S_CAST was WER 0/CER 0. Whether the cause is TTS pronunciation of English acronyms/digits or ASR weakness is not isolated without listening/another ASR; recorded faithfully.",
+    "Runtime compat sources: several presumed names were inaccurate: haex-space/pocket-tts-sherpa-onnx is a Hugging Face model repo (GitHub 404), gtubolcev/audio.cpp is 404 (real audio.cpp is 0xShug0/audio.cpp), stepupgaming/pocket-tts is indeed a Rust/Candle port (fork metadata) but stale since 2026-02-13 and only single English b6369a24 config.",
+    "Rust SHA256SUMS verification: downloaded asset matches its SHA256SUMS line exactly (sha256sum -c warns only for the 4 other platform assets not downloaded).",
+    "Voxmancer working tree had pre-existing modifications (.opencode/opencode.jsonc, AGENTS.md, docs/project_status.md, untracked .opencode/d1-guard.json) dated Dec 10-14, before this probe; no files in Voxmancer or /datos/Voxforge were created/modified by this probe.",
+    "No subagents, git add/commit/checkout/push, sudo, apt, npm -g or global installs were used."
+  ],
+  "pending_work": [
+    "Human/native-speaker listening or a second ASR pass to attribute S_TECH technical-phrase degradation between TTS pronunciation and Cohere-Nano ASR.",
+    "If a C++/ONNX/GGUF deployment is desired for castilian 24L, prototype conversion: ONNX export from kyutai/pocket-tts 4.0.1 config hf://inferencekey... with dynamic 24 layers + BOS handling, or adapt Serveurperso convert.py/audio.cpp GGUF pipeline to the fine-tune.",
+    "Repeat cold-start measurements multiple times if tighter confidence intervals are needed; current probe is single-run per configuration plus one warm pass for int8 configs.",
+    "Test Rust server endpoints (/health, /tts streaming) at runtime and Rust offline mode with blocked network if Rust binary is selected.",
+    "Decide dependency pin tokenizers<1 (e.g. 0.23.3) for any pocket-tts deployment.",
+    "Evaluate quality/intelligibility more broadly with a Spanish test corpus and WER/CER benchmarks beyond two phrases."
+  ],
+  "artifacts_index": {
+    "root": "/tmp/voxforge-m0-probe",
+    "evidence_dir": "/tmp/voxforge-m0-probe/evidence",
+    "outputs_dir": "/tmp/voxforge-m0-probe/outputs",
+    "scripts_dir": "/tmp/voxforge-m0-probe/scripts",
+    "venv": "/tmp/voxforge-m0-probe/venv-py",
+    "rust_binary_dir": "/tmp/voxforge-m0-probe/rust-bin",
+    "required_json_files": [
+      "/tmp/voxforge-m0-probe/evidence/host_fingerprint.json",
+      "/tmp/voxforge-m0-probe/evidence/python_env.json",
+      "/tmp/voxforge-m0-probe/evidence/probe_results.json",
+      "/tmp/voxforge-m0-probe/evidence/runtime_compat.json",
+      "/tmp/voxforge-m0-probe/evidence/voxmancer_probe.json"
+    ],
+    "additional_json_files": [
+      "/tmp/voxforge-m0-probe/evidence/python_env.json",
+      "/tmp/voxforge-m0-probe/evidence/hf_cache_manifest.json",
+      "/tmp/voxforge-m0-probe/evidence/rust_probes.json",
+      "/tmp/voxforge-m0-probe/evidence/wav_verification.json",
+      "/tmp/voxforge-m0-probe/evidence/runs/*.json"
+    ],
+    "wav_count": 45,
+    "wav_verification_file": "/tmp/voxforge-m0-probe/evidence/wav_verification.json"
+  },
+  "m0_t3_parser_correction": {
+    "date_utc": "2026-12-18",
+    "reason": "M0-T1 parser swapped internal_gen_ms/internal_audio_ms and kept only the first Generated: line for multi-chunk runs. M0-T3 re-parsed every line of every rust_raw/*.stderr.txt and recomputed totals and wall/RSS fields from /usr/bin/time -v.",
+    "fields_changed": [
+      "rust_probe.cases[].chunks",
+      "rust_probe.cases[].internal_audio_ms_total",
+      "rust_probe.cases[].internal_gen_ms_total",
+      "rust_probe.cases[].internal_rtf",
+      "rust_probe.cases[].internal_rtfx",
+      "rust_probe.cases[].wall_time_s",
+      "rust_probe.cases[].total_wall_rtf",
+      "rust_probe.cases[].total_wall_rtfx",
+      "rust_probe.cases[].peak_rss_mb",
+      "rust_probe.cases[].stderr_sha256"
+    ],
+    "removed_ambiguous_fields": [
+      "internal_gen_ms",
+      "internal_audio_ms",
+      "internal_gen_rtf",
+      "internal_gen_rtfx",
+      "driver_wall_s"
+    ]
+  }
+}
