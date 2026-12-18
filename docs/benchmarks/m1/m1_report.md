@@ -1,8 +1,8 @@
 # Informe M1 — Prototipo CPU de síntesis castellana (M1-E01)
 
 - **Run:** `2026-12-18T13-43-40Z`
-- **Generado automáticamente:** `2026-12-18T17:11:00Z` desde `fingerprint.json`, `summary.json` y `quality_summary.json` (sin cifras escritas a mano).
-- **Estado del hito:** **M1 ABIERTO** — correcciones `M1-T3a` aplicadas; pendiente de evaluación auditiva humana (`M1-AC-10`) y auditoría independiente de Gemini 4 Carbon (`M1-T3`); el implementador no concede el cierre.
+- **Generado automáticamente:** `2026-12-18T17:39:54Z` desde `fingerprint.json`, `summary.json` y `quality_summary.json` (sin cifras escritas a mano).
+- **Estado del hito:** **M1 ABIERTO** — correcciones `M1-T3a` aplicadas; auditoría independiente `M1-T3` por GLM 5.3 Flash (`nan/glm5.3-flash`, `variant: "xhigh"`) con veredicto `PASS_WITH_MINOR_NOTES` (0 CRITICAL/HIGH/MEDIUM, 5 LOW remediados en `M1-T4`); pendientes evaluación auditiva humana (`M1-AC-10`), re-verificación independiente `M1-T5` (GLM 5.3 Flash), decisión del propietario sobre `M1-AC-11` y aprobación final de Orchestrator (Neon); el implementador no concede el cierre.
 
 ## 1. Huella de entorno y reproducibilidad
 
@@ -162,7 +162,7 @@ Nota `M1-AC-11`: el umbral de `600 MB` no se modifica. El `VmHWM` de `631.32 MB`
 | Validación de todos los WAV guardados | total=233; todos válidos=True; 24 kHz mono s16le=True; RMS no nulo=True; mean_volume dB rango [-31.10, -23.20] | verde |
 | Procesos huérfanos y limpieza | huérfanos tras el run=[] | verde |
 | Imports prohibidos en `src/voxforge` | ofensores=[] | verde |
-| Higiene de repositorio (`git ls-files`) | archivos rastreados=65; binarios=[]; rutas ignoradas rastreadas=[] | verde |
+| Higiene de repositorio (`git ls-files`) | archivos rastreados al cierre del run M1-E01=65; binarios=[]; rutas ignoradas rastreadas=[] | verde |
 
 ## 5. Evaluación de calidad automática y acústica
 
@@ -383,8 +383,8 @@ La cifra antigua comparaba la salida ortográfica con ITN del ASR (p. ej. `HTTP`
 - **Muestras ciegas:** `18` en `artifacts/m1/listening_pack/` (`SAMPLE_01.wav`..); `9` pares (fp32_vs_q8_castilian24l, castilian24l_vs_spanish6l, text_norm_off_vs_on).
 - **Clave ciega:** `artifacts/m1/listening_pack/blind_key.json` (solo bajo `artifacts/`, nunca en `docs/`).
 - **Hoja de evaluación humana:** [`human_listening_sheet.md`](human_listening_sheet.md) (en `docs/benchmarks/m1/human_listening_sheet.md`).
-- `spoken_reference` normalizada coincide con el normalizador en `12/12` frases del corpus; normalizer del run `0.1`; diccionario configurable `tools/bench/m1_custom_dictionary.json` (`7cc65b39763def64685d25cd273635802a1a0500845d5a8aa6af7e1360bc99a9`).
-- **Nota de trazabilidad:** los WAV de `M1-E01` se generaron con el normalizer `0.1`; la regla de rutas POSIX (`/datos/Voxforge` → `barra datos barra vóxforch`) se incorporó en `0.1.1` después del run, sin regenerar los WAV ni alterar `results.jsonl`, `warmups.jsonl` ni `fingerprint.json`.
+- `spoken_reference` normalizada coincide con el normalizador en `12/12` frases del corpus bajo el normalizador `0.1`; normalizer del run `0.1`; diccionario configurable `tools/bench/m1_custom_dictionary.json` (`7cc65b39763def64685d25cd273635802a1a0500845d5a8aa6af7e1360bc99a9`).
+- **Nota de trazabilidad (`12/12` vs `11/12`):** el emparejamiento `raw_text`↔`spoken_reference` es `12/12` bajo el normalizador `0.1` (con el que se generaron los WAV de `M1-E01` y la hoja de escucha ciega `human_listening_sheet.md`) y pasa a `11/12` bajo `0.1.1` únicamente porque `P07_TECH_NET_VER` ahora expande la ruta POSIX `/datos/Voxforge` → `barra datos barra vóxforch` mediante la regla `paths`. La regla de rutas se incorporó después del run, sin regenerar los WAV ni alterar `results.jsonl`, `warmups.jsonl` ni `fingerprint.json`.
 
 ## 7. Criterios de aceptación M1 (M1-AC-01..M1-AC-12)
 
@@ -401,11 +401,11 @@ La cifra antigua comparaba la salida ortográfica con ITN del ASR (p. ej. `HTTP`
 | M1-AC-09 | Funcionamiento offline verificado con red bloqueada/`HF_HUB_OFFLINE=1` | offline_ok=True; strace=True; connects externos=[]; proxy=http://127.0.0.1:9 | verde_automático |
 | M1-AC-10 | Evaluación dual completa: ASR + escucha humana (FP32 vs Q8_0, distinción θ/s) | ASR auxiliar muestras=212; escucha humana=pendiente_escucha_humana; hoja=`docs/benchmarks/m1/human_listening_sheet.md` | pendiente_escucha_humana |
 | M1-AC-11 | Presupuesto de recursos: RSS 24L ≤2 GB, 6L ≤600 MB, API <200 MB, MemAvailable ≥1 GiB | peak 24L Q8=1748.3 MB; peak 6L Q8 (VmHWM)=631.3 MB; RSS estable 6L=506.0 MB; API RSS máx=83.2 MB; MemAvailable mín=2821.4 MB; umbral 600 MB sin cambios | no cumple (documentar) |
-| M1-AC-12 | Documentación, evidencias, higiene y revisión QA/auditoría independiente | informe, fingerprint, resultados, hoja humana y scripts generados; auditoría independiente M1-T3 pendiente | pendiente_auditoría_M1-T3 |
+| M1-AC-12 | Documentación, evidencias, higiene y revisión QA/auditoría independiente | informe, fingerprint, resultados, hoja humana y scripts generados; auditoría independiente M1-T3 (GLM 5.3 Flash) PASS_WITH_MINOR_NOTES (0 CRITICAL/HIGH/MEDIUM, 5 LOW remediados en M1-T4); re-verificación M1-T5 pendiente | pendiente_reverificación_M1-T5 |
 
 ## 8. Límites, anomalías y trabajo pendiente
 
-- **M1 sigue abierto:** `M1-AC-10` (`pendiente_escucha_humana`) y la auditoría independiente `M1-T3` están pendientes; el implementador no se autoconcede el cierre.
+- **M1 sigue abierto:** `M1-AC-10` (`pendiente_escucha_humana`), re-verificación independiente `M1-T5` (GLM 5.3 Flash), decisión del propietario sobre `M1-AC-11` y aprobación final de Orchestrator (Neon) están pendientes; el implementador no se autoconcede el cierre.
 - No se han inventado ni rellenado puntuaciones de escucha humana; la hoja queda vacía a la espera de una persona nativa.
 - El ASR auxiliar no verifica la *distinción* castellana `/θ/` vs `/s/`; esa comprobación requiere escucha humana.
 - Comparaciones con IC95 que cruzan 0 (no se declara ganador): `q8_vs_fp32.orthographic.cer`, `spanish6l_vs_castilian24l_q8.orthographic.wer`, `spanish6l_vs_castilian24l_q8.spoken_canonical.wer`

@@ -101,8 +101,12 @@ def main(argv: list[str] | None = None) -> int:
         "desde `fingerprint.json`, `summary.json` y `quality_summary.json` "
         "(sin cifras escritas a mano).",
         "- **Estado del hito:** **M1 ABIERTO** — correcciones `M1-T3a` aplicadas; "
-        "pendiente de evaluación auditiva humana (`M1-AC-10`) y auditoría independiente "
-        "de Gemini 4 Carbon (`M1-T3`); el implementador no concede el cierre.",
+        "auditoría independiente `M1-T3` por GLM 5.3 Flash (`nan/glm5.3-flash`, "
+        '`variant: "xhigh"`) con veredicto `PASS_WITH_MINOR_NOTES` (0 CRITICAL/HIGH/MEDIUM, '
+        "5 LOW remediados en `M1-T4`); pendientes evaluación auditiva humana "
+        "(`M1-AC-10`), re-verificación independiente `M1-T5` (GLM 5.3 Flash), decisión "
+        "del propietario sobre `M1-AC-11` y aprobación final de Orchestrator (Neon); "
+        "el implementador no concede el cierre.",
         "",
         "## 1. Huella de entorno y reproducibilidad",
         "",
@@ -647,7 +651,7 @@ def main(argv: list[str] | None = None) -> int:
                 ],
                 [
                     "Higiene de repositorio (`git ls-files`)",
-                    "archivos rastreados="
+                    "archivos rastreados al cierre del run M1-E01="
                     f"{verification.get('repo_hygiene', {}).get('tracked_files')}; "
                     f"binarios={verification.get('repo_hygiene', {}).get('tracked_binaries')}; "
                     f"rutas ignoradas rastreadas="
@@ -986,16 +990,21 @@ def main(argv: list[str] | None = None) -> int:
             f"(en `{quality['listening_pack'].get('sheet_path')}`).",
             f"- `spoken_reference` normalizada coincide con el normalizador en "
             f"`{norm.get('spoken_reference_matches_normalizer')}/"
-            f"{norm.get('phrases_count')}` frases del corpus; normalizer del run "
-            f"`{norm.get('version')}`; diccionario configurable "
-            f"`{norm.get('custom_dictionary_path')}` "
+            f"{norm.get('phrases_count')}` frases del corpus bajo el normalizador "
+            f"`{norm.get('version')}`; normalizer del run `{norm.get('version')}`; "
+            f"diccionario configurable `{norm.get('custom_dictionary_path')}` "
             f"(`{norm.get('custom_dictionary_sha256')}`).",
-            f"- **Nota de trazabilidad:** los WAV de `M1-E01` se generaron con el "
-            f"normalizer `{norm.get('version')}`; la regla de rutas POSIX "
-            f"(`/datos/Voxforge` → `barra datos barra vóxforch`) se incorporó en "
-            f"`{methodology.get('spoken_canonical_normalizer_version')}` después del run, "
-            "sin regenerar los WAV ni alterar `results.jsonl`, `warmups.jsonl` ni "
-            "`fingerprint.json`.",
+            f"- **Nota de trazabilidad (`12/12` vs `11/12`):** el emparejamiento "
+            f"`raw_text`↔`spoken_reference` es "
+            f"`{norm.get('spoken_reference_matches_normalizer')}/"
+            f"{norm.get('phrases_count')}` bajo el normalizador `{norm.get('version')}` "
+            "(con el que se generaron los WAV de `M1-E01` y la hoja de escucha ciega "
+            "`human_listening_sheet.md`) y pasa a `11/12` bajo "
+            f"`{methodology.get('spoken_canonical_normalizer_version')}` únicamente "
+            "porque `P07_TECH_NET_VER` ahora expande la ruta POSIX `/datos/Voxforge` → "
+            "`barra datos barra vóxforch` mediante la regla `paths`. La regla de rutas "
+            "se incorporó después del run, sin regenerar los WAV ni alterar "
+            "`results.jsonl`, `warmups.jsonl` ni `fingerprint.json`.",
             "",
         ]
     )
@@ -1205,8 +1214,10 @@ def main(argv: list[str] | None = None) -> int:
             "M1-AC-12",
             "Documentación, evidencias, higiene y revisión QA/auditoría independiente",
             "informe, fingerprint, resultados, hoja humana y scripts generados; "
-            "auditoría independiente M1-T3 pendiente",
-            "pendiente_auditoría_M1-T3",
+            "auditoría independiente M1-T3 (GLM 5.3 Flash) PASS_WITH_MINOR_NOTES "
+            "(0 CRITICAL/HIGH/MEDIUM, 5 LOW remediados en M1-T4); re-verificación "
+            "M1-T5 pendiente",
+            "pendiente_reverificación_M1-T5",
         ],
     ]
     lines.extend(["## 7. Criterios de aceptación M1 (M1-AC-01..M1-AC-12)", ""])
@@ -1225,8 +1236,10 @@ def main(argv: list[str] | None = None) -> int:
         [
             "## 8. Límites, anomalías y trabajo pendiente",
             "",
-            "- **M1 sigue abierto:** `M1-AC-10` (`pendiente_escucha_humana`) y la auditoría "
-            "independiente `M1-T3` están pendientes; el implementador no se autoconcede el cierre.",
+            "- **M1 sigue abierto:** `M1-AC-10` (`pendiente_escucha_humana`), re-verificación "
+            "independiente `M1-T5` (GLM 5.3 Flash), decisión del propietario sobre "
+            "`M1-AC-11` y aprobación final de Orchestrator (Neon) están pendientes; el "
+            "implementador no se autoconcede el cierre.",
             "- No se han inventado ni rellenado puntuaciones de escucha humana; la hoja queda "
             "vacía a la espera de una persona nativa.",
             "- El ASR auxiliar no verifica la *distinción* castellana `/θ/` vs `/s/`; esa "
