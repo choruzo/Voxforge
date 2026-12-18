@@ -1,0 +1,31 @@
+# Local environments
+.venv*
+.env
+.env.*
+
+# Python tooling
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Audio and model binaries (never committed)
+*.wav
+*.mp3
+*.flac
+*.pcm
+*.safetensors
+*.onnx
+*.gguf
+*.pt
+
+# Runtime data and build output
+data/
+tmp/
+dist/
+build/
+
+# Node / web (future)
+node_modules/

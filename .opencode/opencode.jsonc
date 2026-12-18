@@ -1,0 +1,48 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Política de Voxforge. Adaptada de Voxmancer y limitada al repo
+  // /datos/Voxforge y a temporales /tmp. Deniega sin excepciones lo que
+  // AGENTS.md prohíbe; en particular NO existe ninguna regla que permita
+  // `git push origin main`.
+  "permissions": [
+    // Lectura y edición permitidas en el proyecto y en /tmp.
+    { "action": "read", "resource": "/datos/Voxforge/*", "effect": "allow" },
+    { "action": "read", "resource": "/datos/Voxforge/**", "effect": "allow" },
+    { "action": "edit", "resource": "/datos/Voxforge/*", "effect": "allow" },
+    { "action": "edit", "resource": "/datos/Voxforge/**", "effect": "allow" },
+    { "action": "read", "resource": "/tmp/*", "effect": "allow" },
+    { "action": "read", "resource": "/tmp/**", "effect": "allow" },
+    { "action": "edit", "resource": "/tmp/*", "effect": "allow" },
+    { "action": "edit", "resource": "/tmp/**", "effect": "allow" },
+
+    // Shell permitido, salvo la denylist explícita de abajo.
+    { "action": "shell", "resource": "*", "effect": "allow" },
+
+    // Interacción y secretos.
+    { "action": "question", "resource": "*", "effect": "deny" },
+    { "action": "read", "resource": "*.env", "effect": "deny" },
+    { "action": "read", "resource": "*.env.*", "effect": "deny" },
+    { "action": "read", "resource": "*.env.example", "effect": "allow" },
+
+    // Prohibido sudo, gestores de paquetes del sistema y publicaciones remotas.
+    { "action": "shell", "resource": "sudo *", "effect": "deny" },
+    { "action": "shell", "resource": "su -*", "effect": "deny" },
+    { "action": "shell", "resource": "apt *", "effect": "deny" },
+    { "action": "shell", "resource": "apt-get *", "effect": "deny" },
+    { "action": "shell", "resource": "dnf *", "effect": "deny" },
+    { "action": "shell", "resource": "pacman *", "effect": "deny" },
+    { "action": "shell", "resource": "zypper *", "effect": "deny" },
+    { "action": "shell", "resource": "git push", "effect": "deny" },
+    { "action": "shell", "resource": "git push *", "effect": "deny" },
+    { "action": "shell", "resource": "git checkout main", "effect": "deny" },
+    { "action": "shell", "resource": "git checkout main *", "effect": "deny" },
+    { "action": "shell", "resource": "git merge", "effect": "deny" },
+    { "action": "shell", "resource": "git merge *", "effect": "deny" },
+
+    // Operaciones destructivas.
+    { "action": "shell", "resource": "rm -rf /", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf ~", "effect": "deny" },
+    { "action": "shell", "resource": "rm -rf /*", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard *", "effect": "deny" }
+  ]
+}
