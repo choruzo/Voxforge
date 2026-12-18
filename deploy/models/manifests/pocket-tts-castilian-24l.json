@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "pocket-tts-castilian-24l",
+  "kind": "model",
+  "name": "Pocket TTS Castilian 24L fine-tune",
+  "license": "CC-BY-4.0 + Prohibited use",
+  "gated": false,
+  "config_output": "castilian-24l.local.yaml",
+  "files": [
+    {
+      "role": "weights",
+      "repo_id": "inferencekey/pocket-tts-spanish-24l-castilian",
+      "filename": "model.safetensors",
+      "revision": "283ca276b39f7aec8f58a88a3e07ef386d69e241",
+      "url": "https://huggingface.co/inferencekey/pocket-tts-spanish-24l-castilian/resolve/283ca276b39f7aec8f58a88a3e07ef386d69e241/model.safetensors",
+      "size_bytes": 1344315200,
+      "sha256": "c40496bfc6357a56dccfd836d698b7f420f5d9eaa1072efde40bde049d7d690d",
+      "local_path": "castilian-24l/model.safetensors"
+    },
+    {
+      "role": "config",
+      "repo_id": "inferencekey/pocket-tts-spanish-24l-castilian",
+      "filename": "config.yaml",
+      "revision": "283ca276b39f7aec8f58a88a3e07ef386d69e241",
+      "url": "https://huggingface.co/inferencekey/pocket-tts-spanish-24l-castilian/resolve/283ca276b39f7aec8f58a88a3e07ef386d69e241/config.yaml",
+      "size_bytes": 1276,
+      "sha256": "4a750e2156aac45825a1c2015f24376dfbe4ed7471ebe64cf729abca86fb4402",
+      "local_path": "castilian-24l/config.yaml"
+    },
+    {
+      "role": "tokenizer",
+      "repo_id": "kyutai/pocket-tts-without-voice-cloning",
+      "filename": "languages/spanish_24l/tokenizer.json",
+      "revision": "4e1e0a3e611c51c0b4ed8174fc10f32a54644303",
+      "url": "https://huggingface.co/kyutai/pocket-tts-without-voice-cloning/resolve/4e1e0a3e611c51c0b4ed8174fc10f32a54644303/languages/spanish_24l/tokenizer.json",
+      "size_bytes": 246610,
+      "sha256": "9ade09bbdc64ab2b59952b90773fa0890b780ece4fd5aef0d36a00c6ad5f0531",
+      "local_path": "castilian-24l/tokenizer.json"
+    }
+  ]
+}
