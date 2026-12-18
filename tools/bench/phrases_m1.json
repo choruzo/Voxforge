@@ -1,0 +1,86 @@
+[
+  {
+    "id": "P01_S_CAST",
+    "category": "castilian_standard",
+    "raw_text": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la plaza del centro a las siete y cuarto?",
+    "spoken_reference": "Perdona, ¿me puedes decir dónde está la parada del autobús que va a la plaza del centro a las siete y cuarto?",
+    "subset": "core"
+  },
+  {
+    "id": "P02_S_TECH",
+    "category": "technical_m0",
+    "raw_text": "El servidor HTTP devuelve código 422 con RTF de 0,35 en CPU Ryzen 7 7730U usando Docker y JSON.",
+    "spoken_reference": "El servidor hache te te pe devuelve código cuatrocientos veintidós con erre te efe de cero coma treinta y cinco en ce pe ú raizen siete siete mil setecientos treinta u usando dóker y jota ese o ene.",
+    "subset": "core"
+  },
+  {
+    "id": "P03_DISTINCION",
+    "category": "castilian_distincion",
+    "raw_text": "La caza no es la casa, cierra no es sierra, cocer no es coser y el zumo no es sumo.",
+    "spoken_reference": "La caza no es la casa, cierra no es sierra, cocer no es coser y el zumo no es sumo.",
+    "subset": "core"
+  },
+  {
+    "id": "P04_PROSODIA",
+    "category": "prosody_questions_exclamations",
+    "raw_text": "¿De verdad crees, después de todo lo que ha pasado, que vamos a llegar a tiempo? ¡Claro que sí, hombre, si salimos ahora mismo!",
+    "spoken_reference": "¿De verdad crees, después de todo lo que ha pasado, que vamos a llegar a tiempo? ¡Claro que sí, hombre, si salimos ahora mismo!",
+    "subset": "ablation"
+  },
+  {
+    "id": "P05_NUM_APOCOPE",
+    "category": "numbers_apocope_ordinals",
+    "raw_text": "Hace 21 días pagamos 100 euros; el contrato es de 101 años, el primer servidor es el 1.º y la tercera prueba es la 3.ª.",
+    "spoken_reference": "Hace veintiún días pagamos cien euros; el contrato es de ciento un años, el primer servidor es el primero y la tercera prueba es la tercera.",
+    "subset": "ablation"
+  },
+  {
+    "id": "P06_FECHAS_HORAS_DIVISA",
+    "category": "dates_times_currency",
+    "raw_text": "La reunión es el 18/12/2026 a las 14:30 h, sube un 99,5 % y cuesta 1.250,75 €.",
+    "spoken_reference": "La reunión es el dieciocho de diciembre de dos mil veintiséis a las dos y media, sube un noventa y nueve coma cinco por ciento y cuesta mil doscientos cincuenta euros con setenta y cinco céntimos.",
+    "subset": "ablation"
+  },
+  {
+    "id": "P07_TECH_NET_VER",
+    "category": "network_versions_ranges",
+    "raw_text": "El servicio escucha en 127.0.0.1:8080 con v2.14.3, guarda los datos en /datos/Voxforge y opera en el rango -5 a 12 °C.",
+    "spoken_reference": "El servicio escucha en ciento veintisiete punto cero punto cero punto uno dos puntos ocho mil ochenta con versión dos punto catorce punto tres, guarda los datos en /datos/vóxforch y opera en el rango menos cinco a doce grados Celsius.",
+    "subset": "core"
+  },
+  {
+    "id": "P08_UNIDADES_SIGLAS",
+    "category": "units_acronyms",
+    "raw_text": "Medimos 24 kHz y 16 ms con 4,5 GiB de memoria a 37 °C usando la API, la CPU, TTS, HTTP y JSON.",
+    "spoken_reference": "Medimos veinticuatro kilohercios y dieciséis milisegundos con cuatro coma cinco gibibytes de memoria a treinta y siete grados Celsius usando la a pe i, la ce pe ú, te te ese, hache te te pe y jota ese o ene.",
+    "subset": "ablation"
+  },
+  {
+    "id": "P09_CODE_SWITCH",
+    "category": "code_switching_es_en",
+    "raw_text": "El pipeline de streaming llama al endpoint del runtime y procesa cada chunk con el benchmark en local.",
+    "spoken_reference": "El pipeline de estriming llama al endpoint del runtime y procesa cada chunk con el bénchmark en local.",
+    "subset": "core"
+  },
+  {
+    "id": "P10_ROMAN_ABREV",
+    "category": "roman_numerals_abbreviations",
+    "raw_text": "En el siglo XXI leímos el capítulo IV sobre Carlos III, p. ej. el Dr. Pérez y la Dra. Ruiz, etc. El n.º 42 es el siguiente.",
+    "spoken_reference": "En el siglo veintiuno leímos el capítulo cuatro sobre Carlos tercero, por ejemplo el doctor Pérez y la doctora Ruiz, etcétera. El número cuarenta y dos es el siguiente.",
+    "subset": "ablation"
+  },
+  {
+    "id": "P11_CUSTOM_DICT",
+    "category": "custom_dictionary_terms",
+    "raw_text": "Voxforge usa Voxmancer, SQLite, GGUF y Q8_0 para el prototipo.",
+    "spoken_reference": "vóxforch usa voxmáncer, ese cu ele lite, ge ge u efe y cu ocho cero para el prototipo.",
+    "subset": "ablation"
+  },
+  {
+    "id": "P12_LONG_FORM",
+    "category": "long_form_chunking",
+    "raw_text": "El equipo de Voxforge prepara una demo del prototipo de síntesis de voz para español peninsular que corre en la CPU, revisa la versión v2.14.3, comprueba que el servidor HTTP responde en 14 ms, mide un 99,5 % de disponibilidad con 4,5 GiB de memoria, prueba el streaming, la API y un benchmark con 5 repeticiones, y verifica la cancelación al desconectar un cliente y el cierre limpio del runtime.",
+    "spoken_reference": "El equipo de vóxforch prepara una demo del prototipo de síntesis de voz para español peninsular que corre en la ce pe ú, revisa la versión dos punto catorce punto tres, comprueba que el servidor hache te te pe responde en catorce milisegundos, mide un noventa y nueve coma cinco por ciento de disponibilidad con cuatro coma cinco gibibytes de memoria, prueba el estriming, la a pe i y un bénchmark con cinco repeticiones, y verifica la cancelación al desconectar un cliente y el cierre limpio del runtime.",
+    "subset": "core"
+  }
+]
