@@ -15,14 +15,24 @@ corpus de 12 frases, benchmark reproducible `M1-E01` (`run_id`
 `2026-12-18T13-43-40Z`), evaluación auxiliar Voxmancer/acústica y pack de escucha
 ciega **ejecutados**. **M1-T3a:** correcciones de seguridad (SSRF por `Host`,
 fail-closed fuera de loopback, `trust_env=False`), integridad de artefactos
-(coplas sin hardlink, descarga solo HTTPS con límite), `text_norm` 0.1.1 (enteros
+(copias sin hardlink, descarga solo HTTPS con límite), `text_norm` 0.1.1 (enteros
 `≥ 10^9` sin excepción y rutas POSIX) y metodología de scoring no circular/simétrica
 **aplicadas**; `quality_summary.json` y `m1_report.md` regenerados desde la caché ASR
 de 212 transcripciones sin alterar WAV, `results.jsonl`, `warmups.jsonl` ni
-`fingerprint.json`. `M1-AC-10` queda `pendiente_escucha_humana`, la auditoría
-independiente de Gemini 4 Carbon (`M1-T3`) está pendiente y **M1 sigue abierto y no
-aprobado** (ver [3.3](#33-m1-t2--integración-real-benchmark-y-evaluación-2026-12-18)
-y [3.4](#34-m1-t3a--correcciones-de-seguridad-robustez-text_norm-y-scoring-2026-12-18)).
+`fingerprint.json`. **M1-T3:** auditoría independiente ejecutada por **GLM 5.3 Flash
+(`nan/glm5.3-flash`, `variant: "xhigh"`)** sobre `fbf0f7b` con veredicto
+**`PASS_WITH_MINOR_NOTES`** (`0 CRITICAL/HIGH/MEDIUM`, `5 LOW` `M1-F01`..`M1-F05` e
+informativo `M1-F06`); **M1-T4:** remediación de los 5 LOW aplicada sin re-ejecutar el
+benchmark ni alterar `results.jsonl`, `warmups.jsonl`, `fingerprint.json`,
+`quality_summary.json` ni los WAV/clave ciega de `artifacts/m1/`.
+`M1-AC-10` sigue `pendiente_escucha_humana`, `M1-AC-11` mantiene el umbral `600 MB`
+sin cambios y **M1 sigue abierto y no aprobado** (pendiente de re-verificación
+independiente `M1-T5` por GLM 5.3 Flash, escucha humana, decisión del propietario
+sobre `M1-AC-11` y aprobación formal de Orchestrator Neon; ver
+[3.3](#33-m1-t2--integración-real-benchmark-y-evaluación-2026-12-18),
+[3.4](#34-m1-t3a--correcciones-de-seguridad-robustez-text_norm-y-scoring-2026-12-18),
+[3.5](#35-m1-t3-auditoría-independiente-y-m1-t4-remediación-2026-12-18) y
+[reviews/m1-audit.md](reviews/m1-audit.md)).
 
 **Rama de trabajo activa:** `m1/cpu-prototype` (creada desde el estado final aceptado
 de `m0/research-architecture`). `main` intacto en
@@ -39,13 +49,20 @@ credenciales.
 | Orquestación y aprobación | Orchestrator (Neon) | Antigravity | `gemini-4-neon` (alias `antigravity-default`) | `/home/ai/.t3/caches/antigravity.json` (`slug: gemini-4-neon`, «Gemini 4 Neon», default); también existe `slug: gemini-pro-orchestrator-neon`, «Orchestrator (Neon)» |
 | Auditoría independiente M0-T4 | Gemini 4 Carbon | Antigravity | `gemini-4-carbon` | `/home/ai/.t3/caches/antigravity.json` (`slug: gemini-4-carbon`) |
 | Investigación y matriz M0-T2 | Gemini 4 Hydrogen | Antigravity | `gemini-4-hydrogen` | `/home/ai/.t3/caches/antigravity.json` (`slug: gemini-4-hydrogen`) |
-| Implementación M0-T3 | DeepSeek V4 Flash | OpenCode / NaN | `nan/deepseek-v4-flash` | `docs/benchmarks/m0/probe_results.json` → `channel_verification.agent_model_reported_by_runtime` |
+| Implementación M0-T3 / M0-T5 | DeepSeek V4 Flash | OpenCode / NaN | `nan/deepseek-v4-flash` | `docs/benchmarks/m0/probe_results.json` → `channel_verification.agent_model_reported_by_runtime` |
+| Validación y auditoría independiente habitual (M1) | GLM 5.3 Flash | OpenCode / NaN | `nan/glm5.3-flash` | `AGENTS.md` §2 (directiva del propietario 2026-12-18); `M1-T3` con `variant: "xhigh"` y `M1-T5` |
 
 Regla operativa: el implementador no se autoconcede el cierre; la auditoría M0-T4
-y la re-verificación M0-T6 las hace Carbon y la aprobación corresponde a Neon.
-Directiva del propietario (2026-12-18): en auditorías documentales y
-re-verificaciones rutinarias usar `thought_level: "medium"` (o Gemini 4 Hydrogen
-cuando proceda), reservando `high` para alto riesgo o seguridad crítica.
+y la re-verificación M0-T6 las hace Carbon y la aprobación corresponde a Neon. En M1
+las auditorías independientes habituales (`M1-T3`, `M1-T5`) las ejecuta GLM 5.3 Flash
+y la aprobación técnica final corresponde a Orchestrator (Neon).
+Directivas del propietario (2026-12-18): (histórica M0) en auditorías documentales y
+re-verificaciones rutinarias de Gemini 4 Carbon usar `thought_level: "medium"` (o
+Gemini 4 Hydrogen cuando proceda), reservando `high` para alto riesgo o seguridad
+crítica; (vigente M1) para validar el trabajo y realizar auditorías independientes
+habituales usar `GLM 5.3 Flash` (`nan/glm5.3-flash`) en OpenCode/NaN con el `variant`
+adecuado, reservando los modelos de Google/Antigravity para arquitectura,
+orquestación y tareas complejas.
 
 ## 2. Host de referencia verificado
 
@@ -179,8 +196,10 @@ Entregables añadidos en la rama `m1/cpu-prototype`:
 
 ### 3.3. M1-T2 — integración real, benchmark y evaluación (2026-12-18)
 
-Estado: **entregables ejecutados y medidos; M1 ABIERTO / pendiente de auditoría
-independiente `M1-T3` y de escucha humana `M1-AC-10`.** Todas las cifras siguientes
+Estado: **entregables ejecutados y medidos; M1 ABIERTO / pendiente de re-verificación
+independiente `M1-T5` (la auditoría `M1-T3` fue ejecutada después por GLM 5.3 Flash,
+`PASS_WITH_MINOR_NOTES`; ver §3.5), escucha humana `M1-AC-10`, decisión sobre
+`M1-AC-11` y aprobación.** Todas las cifras siguientes
 proceden de `docs/benchmarks/m1/M1-E01/2026-12-18T13-43-40Z/{fingerprint,summary,quality_summary}.json`
 y del informe generado automáticamente
 [`docs/benchmarks/m1/m1_report.md`](benchmarks/m1/m1_report.md); no se copian a mano
@@ -244,8 +263,10 @@ Anomalías y límites observados (no ocultados):
 - **`M1-AC-10` pendiente de escucha humana:** ASR auxiliar, diagnóstico acústico y
   pack ciego listo; hoja vacía en `pendiente_escucha_humana`; no se ha inventado
   ninguna puntuación.
-- **Auditoría independiente `M1-T3` pendiente:** `M1-AC-12` queda pendiente de
-  auditoría; el implementador no concede el cierre de M1.
+- **Auditoría independiente `M1-T3`:** ejecutada por GLM 5.3 Flash sobre `fbf0f7b`
+  con veredicto `PASS_WITH_MINOR_NOTES` (`5 LOW` remediados en `M1-T4`; ver §3.5);
+  `M1-AC-12` queda pendiente de re-verificación `M1-T5` y aprobación; el implementador
+  no concede el cierre de M1.
 - **Trazabilidad del run:** tras la primera ejecución se corrigieron dos detalles
   de procedimiento con el código final (`slow-reader` con warmup previo para no
   disparar el watchdog antes del primer chunk, y referencia Python auxiliar con
@@ -258,8 +279,11 @@ Anomalías y límites observados (no ocultados):
 ### 3.4. M1-T3a — correcciones de seguridad, robustez, `text_norm` y scoring (2026-12-18)
 
 Estado: **correcciones aplicadas y puertas locales en verde; M1 sigue ABIERTO,
-pendiente de auditoría independiente de Gemini 4 Carbon (`M1-T3`) y de escucha
-humana (`M1-AC-10`).** No se re-ejecutó el benchmark de 23 minutos ni se alteraron
+pendiente de re-verificación independiente `M1-T5` (GLM 5.3 Flash), escucha humana
+`M1-AC-10`, decisión del propietario sobre `M1-AC-11` y aprobación final de
+Orchestrator Neon.** La auditoría M1-T3 posterior fue ejecutada por GLM 5.3 Flash
+(`PASS_WITH_MINOR_NOTES`) y M1-T4 remedió sus 5 hallazgos LOW (ver §3.5). No se
+re-ejecutó el benchmark de 23 minutos ni se alteraron
 `results.jsonl`, `warmups.jsonl`, `fingerprint.json`, los WAV de `M1-E01` ni la hoja
 ciega `human_listening_sheet.md` (`pendiente_escucha_humana`, 18 muestras ciegas
 intactas). No se inventaron puntuaciones humanas ni se modificó el umbral de
@@ -322,7 +346,7 @@ Resultados regenerados de calidad (mismas 212 muestras/transcripciones de
 | Q8_0 vs FP32 (6 frases) ΔCER ortográfica / canónica | `0.003410` IC95 `[-0.003226, 0.010023]` / `0.005964` IC95 `[0.001871, 0.010181]` |
 | `M1-AC-11` eco Spanish 6L Q8_0 | `VmHWM` `631.32 MB` (pico de cuantización al arranque) frente a RSS estable máximo `506.00 MB`; umbral `600 MB` sin cambios, criterio reportado honestamente como no cumplido con `VmHWM` |
 | `M1-AC-10` | `pendiente_escucha_humana` (18 muestras ciegas y hoja intactas; sin puntuaciones inventadas) |
-| Estado M1 | **ABIERTO**; pendiente auditoría independiente Gemini 4 Carbon (`M1-T3`) y aprobación |
+| Estado M1 | **ABIERTO**; M1-T3 por GLM 5.3 Flash `PASS_WITH_MINOR_NOTES` y M1-T4 aplicado; pendientes M1-T5 (GLM 5.3 Flash), `M1-AC-10`, decisión `M1-AC-11` y aprobación final de Neon |
 
 Verificación local M1-T3a (2026-12-18):
 - `uv run pytest -m "not integration" -q`: **205 passed**.
@@ -335,6 +359,55 @@ Verificación local M1-T3a (2026-12-18):
   `deploy/models/manifests/*.json`).
 - Anti-fugas: **0** UUID raíz, **0** binarios/WAVs en `git ls-files` (81 ficheros
   rastreados), `main` intacto en `a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`.
+
+### 3.5. M1-T3 (auditoría independiente) y M1-T4 (remediación) (2026-12-18)
+
+Estado: **M1 ABIERTO / no cerrado.** La auditoría independiente **M1-T3** fue
+ejecutada por **GLM 5.3 Flash (`nan/glm5.3-flash`, `variant: "xhigh"`)** sobre
+`fbf0f7b` con veredicto **`PASS_WITH_MINOR_NOTES`**: `0 CRITICAL`, `0 HIGH`,
+`0 MEDIUM`, `5 LOW` (`M1-F01`..`M1-F05`) e informativo `M1-F06`. La auditoría verificó
+`205` tests unitarios/contrato en verde, `8` tests de integración en verde,
+reconciliación numérica del `100 %` en ~40 métricas, `P02_S_TECH` ortográfica
+`0,74` → `0,16` (`−78,4 %`) y canónica `0,80` → `0,147` (`−81,6 %`), Q8_0 vs FP32
+ΔWER `0,0053`, y `VmHWM` `631,32 MB` del perfil eco 6L frente a RSS estable máximo
+`506,00 MB` (umbral `600 MB` sin cambios). Registro completo, tabla de hallazgos y
+tabla independiente `M1-AC-01..M1-AC-12` en
+[reviews/m1-audit.md](reviews/m1-audit.md).
+
+La remediación **M1-T4** (DeepSeek V4 Flash) aplicó los 5 hallazgos LOW sin
+re-ejecutar el benchmark ni alterar `results.jsonl`, `warmups.jsonl`,
+`fingerprint.json`, `quality_summary.json`, los 18 WAVs ni `blind_key.json` de
+`artifacts/m1/`:
+
+- **`M1-F01`:** nota exacta del emparejamiento `12/12` bajo normalizador `0.1`
+  (WAVs de `M1-E01` y hoja ciega) frente a `11/12` bajo `0.1.1` únicamente por la
+  expansión de `/datos/Voxforge` en `P07_TECH_NET_VER` (`tools/bench/report_m1.py`,
+  `docs/benchmarks/m1/m1_report.md`).
+- **`M1-F02`:** preservación explícita de URLs `https?://[^\s]+` en
+  `src/voxforge/text_norm/rules.py` antes de diccionario/rutas/versiones/espaciado,
+  con golden tests en `tests/unit/test_text_norm.py` junto a rutas POSIX, fechas y
+  siglas.
+- **`M1-F03`:** conteo de `git ls-files` etiquetado como instantánea del cierre del
+  run `M1-E01` (`archivos rastreados al cierre del run M1-E01=65; binarios=[];
+  rutas ignoradas rastreadas=[]`) en `report_m1.py` y `m1_report.md`.
+- **`M1-F04`:** directiva del propietario registrada en `AGENTS.md` §2 (GLM 5.3 Flash,
+  `nan/glm5.3-flash`, para validación y auditoría independiente habitual; modelos
+  Google/Antigravity reservados a arquitectura/orquestación/tareas complejas) y
+  referencias de auditor actualizadas en `report_m1.py`, `m1_report.md`,
+  `docs/milestones/m1-cpu-prototype-plan.md`, este documento y
+  `docs/reviews/m1-audit.md`.
+- **`M1-F05`:** `voice_url_base` soporta IPv6 loopback
+  (`http://[::1]:<puerto>`) sin derivar nunca el host de `Host`/`base_url`;
+  `validate_internal_voice_url` acepta `http://[::1]:<puerto>/internal/voices/<name>.safetensors`
+  y mantiene el rechazo de hosts externos, traversal, query, fragment y credenciales
+  (`tests/contract/test_speech_api.py`, `tests/contract/test_rust_pocket_contract.py`).
+
+`M1-AC-10` permanece `pendiente_escucha_humana` (18 muestras ciegas y hoja intactas,
+sin puntuaciones inventadas), `M1-AC-11` mantiene el umbral `600 MB` sin cambios
+(permanece pendiente la decisión del propietario) y `M1-AC-12` queda
+`pendiente_reverificación_M1-T5`. La re-verificación `M1-T5` corresponde a GLM 5.3
+Flash; la aprobación técnica final y el cierre de M1 corresponden a Orchestrator
+(Neon) y al propietario (Javier).
 
 ## 4. Resumen cuantitativo de las sondas M0
 
@@ -462,10 +535,13 @@ propietario el 2026-12-18. Ver detalle completo en
    [`docs/benchmarks/m1/human_listening_sheet.md`](benchmarks/m1/human_listening_sheet.md)
    escuchando `artifacts/m1/listening_pack/SAMPLE_01.wav`..`SAMPLE_18.wav` sin leer
    `artifacts/m1/listening_pack/blind_key.json` hasta terminar.
-5. **M1-T3 / M1-T4:** auditoría independiente de M1 por Gemini 4 Carbon
-   (`thought_level: "medium"` para revisión documental o según riesgo), remediación si
-   aplica y revisión final de Neon. M1 no se cierra hasta completar `M1-AC-01..12`
-   verificados, escucha humana y auditoría/aprobación.
+5. **M1-T5 (re-verificación independiente) y cierre:** `M1-T3` (GLM 5.3 Flash,
+   `PASS_WITH_MINOR_NOTES`) y `M1-T4` (remediación de los 5 LOW) **completados**; la
+   re-verificación `M1-T5` corresponde a **GLM 5.3 Flash (`nan/glm5.3-flash`)**, la
+   decisión sobre `M1-AC-11` (`600 MB` sin cambios; `VmHWM` 6L `631,32 MB`) al
+   propietario y la aprobación técnica final a Orchestrator (Neon). M1 no se cierra
+   hasta completar `M1-AC-01..12` verificados, escucha humana y auditoría/aprobación;
+   el implementador no se autoconcede el cierre.
 
 ## 8. Mapa de documentación viva
 
@@ -493,3 +569,6 @@ propietario el 2026-12-18. Ver detalle completo en
   sondas M0.
 - [reviews/m0-audit.md](reviews/m0-audit.md) — auditoría M0-T4, remediación M0-T5,
   re-verificación M0-T6 (`PASS`) y aprobación técnica de Neon.
+- [reviews/m1-audit.md](reviews/m1-audit.md) — revisión M1-T3a, auditoría
+  independiente M1-T3 (`PASS_WITH_MINOR_NOTES` por GLM 5.3 Flash), trazabilidad de
+  remediación M1-T4 y bloque reservado para M1-T5/aprobación.

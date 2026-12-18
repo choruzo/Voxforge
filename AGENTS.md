@@ -49,15 +49,25 @@ registran credenciales ni tokens.
 | Investigación y auditoría técnica | Gemini 4 Hydrogen | Antigravity | `gemini-4-hydrogen` |
 | Auditoría independiente M0-T4 | Gemini 4 Carbon | Antigravity | `gemini-4-carbon` |
 | Implementación M0-T3 / M0-T5 | DeepSeek V4 Flash | OpenCode / NaN | `nan/deepseek-v4-flash` |
+| Validación y auditoría independiente habitual | GLM 5.3 Flash | OpenCode / NaN | `nan/glm5.3-flash` |
 
 Regla: el implementador no se autoconcede el cierre de M0. La auditoría M0-T4 la
 realiza Gemini 4 Carbon y la aprobación corresponde a Neon. Los subagentes solo se
-lanzan si la tarea lo autoriza; en M0-T3 y M0-T5 se trabajó sin subagentes.
+lanzan si la tarea lo autoriza; en M0-T3 y M0-T5 se trabajó sin subagentes. En M1 las
+auditorías independientes habituales (`M1-T3`, `M1-T5`) corresponden a GLM 5.3 Flash
+y la aprobación técnica final a Orchestrator (Neon).
 
-**Directiva de gestión de recursos del propietario (2026-12-18):** *"Para auditorías
-documentales y re-verificaciones rutinarias en Gemini 4 Carbon usar
+**Directiva de gestión de recursos del propietario (2026-12-18, histórica M0):**
+*"Para auditorías documentales y re-verificaciones rutinarias en Gemini 4 Carbon usar
 `thought_level: "medium"` (o delegar en Gemini 4 Hydrogen cuando proceda), reservando
 `high` para revisiones de alto riesgo o seguridad crítica."*
+
+**Directiva de validación y auditoría del propietario (2026-12-18):** *"Para validar
+el trabajo y realizar auditorías independientes habituales usar `GLM 5.3 Flash`
+(`nan/glm5.3-flash`) en OpenCode/NaN con el nivel de razonamiento adecuado
+(`variant`), reservando los modelos de Google/Antigravity (`gemini-4-neon`,
+`gemini-4-carbon`, `gemini-4-hydrogen`) para arquitectura, orquestación y tareas
+complejas."*
 
 ## 3. Idiomas y documentación
 
