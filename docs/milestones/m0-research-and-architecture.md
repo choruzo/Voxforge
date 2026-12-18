@@ -1,10 +1,10 @@
 # Hito M0 — Investigación, viabilidad, arquitectura y planificación
 
-Estado: **M0-T1, M0-T2, M0-T3, M0-T4 y M0-T5 completadas; M0-T6 (re-verificación)
-pendiente. M0 NO está cerrado ni aceptado.** M0-T4 (auditoría independiente de
-Gemini 4 Carbon) devolvió `PASS_WITH_MINOR_NOTES` y M0-T5 aplicó la remediación de
-F-01..F-09. La aprobación corresponde al Orchestrator Neon tras la re-verificación
-M0-T6.
+Estado: **M0 auditado (`M0-T6 PASS`) y aceptado técnicamente por Orchestrator (Neon)
+el 2026-12-18; cierre formal y apertura de M1 pendientes únicamente de la decisión
+estratégica del propietario sobre `Q-001`..`Q-008`.** M0-T4 devolvió
+`PASS_WITH_MINOR_NOTES`, M0-T5 aplicó la remediación de F-01..F-09 y M0-T6 verificó
+`PASS` (`9/9` hallazgos resueltos).
 
 ## 1. Objetivo
 
@@ -56,8 +56,9 @@ producción:
 | Red / HF / GitHub | Usada solo en M0-T1 para descargas/inspección | Sin token HF; pesos gated fallan 401 |
 | Auditoría M0-T4 | Completada | Gemini 4 Carbon (`gemini-4-carbon`): `PASS_WITH_MINOR_NOTES` (0 CRITICAL, 0 HIGH, 3 MEDIUM, 6 LOW; F-01..F-09) |
 | Remediación M0-T5 | Completada | DeepSeek V4 Flash (`nan/deepseek-v4-flash`): F-01..F-09 corregidos y trazados en `docs/reviews/m0-audit.md` |
-| Re-verificación M0-T6 | Pendiente | Gemini 4 Carbon (`gemini-4-carbon`) con `thought_level: "medium"` |
-| Aprobación | Pendiente | Orchestrator Neon (`gemini-4-neon`) |
+| Re-verificación M0-T6 | Completada (`PASS`) | Gemini 4 Carbon (`gemini-4-carbon`) con `thought_level: "medium"` |
+| Aprobación técnica | Completada | Orchestrator Neon (`gemini-4-neon`), 2026-12-18 |
+| Decisión estratégica propietario | Pendiente | Javier: resolución de `Q-001`..`Q-008` y autorización para cerrar M0 / abrir M1 |
 
 ## 5. Entregables
 
@@ -77,9 +78,11 @@ producción:
   `PASS_WITH_MINOR_NOTES` y hallazgos F-01..F-09.
 - [x] Remediación M0-T5 de F-01..F-09 y sección de trazabilidad en
   `docs/reviews/m0-audit.md`; `docs/reviews/.gitkeep` eliminado.
-- [ ] Re-verificación independiente M0-T6 (`thought_level: "medium"`) registrada en
-  el bloque reservado de `docs/reviews/m0-audit.md`.
-- [ ] Aprobación y cierre registrados por Neon.
+- [x] Re-verificación independiente M0-T6 (`thought_level: "medium"`) completada con
+  `PASS` y registrada en `docs/reviews/m0-audit.md`.
+- [x] Aprobación técnica registrada por Orchestrator (Neon).
+- [ ] Decisión estratégica del propietario (Javier) sobre `Q-001`..`Q-008` para el
+  cierre formal de M0 y apertura de M1.
 
 ## 6. Criterios de aceptación verificables
 
@@ -91,7 +94,7 @@ producción:
 | M0-AC-04 | Q-001..Q-008 con Contexto, Opciones, Consecuencias, Qué bloquea y Recomendación | `docs/open_questions.md` | Cumplido |
 | M0-AC-05 | Roadmap M0–M10 con las 10 secciones obligatorias en cada hito | `docs/roadmap.md` | Cumplido |
 | M0-AC-06 | Plan M1 con AC ejecutables (M1-AC-01..AC-12) alineados a Rust `--quantize`, `text_norm`, CLI/servicio, benchmark y Voxmancer | `docs/milestones/m1-cpu-prototype-plan.md` | Cumplido |
-| M0-AC-07 | Auditoría independiente M0-T4, remediación M0-T5, re-verificación M0-T6 y aprobación registradas | `docs/reviews/m0-audit.md`, `docs/project_status.md` | **Parcial**: M0-T4/M0-T5 hechos; M0-T6 y aprobación pendientes |
+| M0-AC-07 | Auditoría independiente M0-T4, remediación M0-T5, re-verificación M0-T6 y aprobación registradas | `docs/reviews/m0-audit.md`, `docs/project_status.md` | **Cumplido técnicamente** (`M0-T6 PASS` + aceptación técnica Neon); cierre formal sujeto a `Q-001`..`Q-008` por Javier |
 
 ## 7. Plan de pruebas
 

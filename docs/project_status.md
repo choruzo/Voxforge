@@ -2,12 +2,13 @@
 
 **Última actualización:** 2026-12-18
 **Hito activo:** M0 — Investigación, viabilidad, arquitectura y planificación.
-**Estado de M0:** **abierto / pendiente de re-verificación**. M0-T1, M0-T2 y
-M0-T3 completadas; M0-T4 (auditoría independiente con Gemini 4 Carbon) completada
-con `PASS_WITH_MINOR_NOTES` (0 CRITICAL, 0 HIGH, 3 MEDIUM, 6 LOW); M0-T5 aplicó la
-remediación de F-01..F-09. M0-T6 (re-verificación con Gemini 4 Carbon,
-`thought_level: "medium"`) y la aprobación de Neon siguen pendientes. No hay
-prototipo, código de producción ni release. **M0 no está cerrado ni aceptado.**
+**Estado de M0:** **auditado (`M0-T6 PASS`) y aceptado técnicamente por Orchestrator
+(Neon) el 2026-12-18; cierre formal y apertura de M1 pendientes únicamente de la
+decisión del propietario sobre `Q-001`..`Q-008`**. M0-T1..M0-T3 completadas; M0-T4
+(auditoría independiente con Gemini 4 Carbon) completada con `PASS_WITH_MINOR_NOTES`
+(0 CRITICAL, 0 HIGH, 3 MEDIUM, 6 LOW); M0-T5 aplicó la remediación de F-01..F-09;
+M0-T6 (re-verificación con Gemini 4 Carbon, `thought_level: "medium"`) completada con
+**`PASS`**. No hay prototipo, código de producción ni release.
 
 **Rama de trabajo:** `m0/research-architecture`, partiendo de `main` en
 `a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`. `main` intacto; sin `git push`, sin merge.
@@ -62,7 +63,7 @@ Fuente: [benchmarks/m0/host_fingerprint.json](benchmarks/m0/host_fingerprint.jso
 | M0-T3 | Completada | Fundación documental: `.gitignore`, `.opencode/opencode.jsonc`, `AGENTS.md`, `README.md`, arquitectura, research, seguridad, validación, ADRs 0001–0003, roadmap M0–M10, hitos M0/M1, Q-001..Q-008, informe M0. **Corrección del parser Rust multi-chunk y de campos intercambiados** aplicada a `probe_results.json` y al informe | Todo el árbol `docs/` de esta rama; commit(s) de `m0/research-architecture` |
 | M0-T4 | Completada | Auditoría independiente de Gemini 4 Carbon: `PASS_WITH_MINOR_NOTES` (0 CRITICAL, 0 HIGH, 3 MEDIUM, 6 LOW; hallazgos F-01..F-09) | [reviews/m0-audit.md](reviews/m0-audit.md) |
 | M0-T5 | Completada | Remediación de F-01..F-09, directiva de recursos en `AGENTS.md`, registro de auditoría/trazabilidad y eliminación de `docs/reviews/.gitkeep` | [reviews/m0-audit.md](reviews/m0-audit.md); commits locales en `m0/research-architecture` |
-| M0-T6 | **Pendiente** | Re-verificación de M0-T5 por Gemini 4 Carbon (`thought_level: "medium"`) | Bloque reservado en [reviews/m0-audit.md](reviews/m0-audit.md) |
+| M0-T6 | **Completada (`PASS`)** | Re-verificación de M0-T5 por Gemini 4 Carbon (`thought_level: "medium"`): `PASS`, 9/9 remediaciones verificadas, 0 regresiones | [reviews/m0-audit.md](reviews/m0-audit.md) |
 
 ### 3.1. Corrección de parser Rust (M0-T3)
 
@@ -179,8 +180,8 @@ Detalle completo con opciones, consecuencias, bloqueos y recomendación en
 
 | ID | Bloqueo/riesgo | Impacto | Mitigación / siguiente acción |
 |---|---|---|---|
-| B-01 | M0-T6 (re-verificación) sin realizar | M0 no puede cerrarse | Re-verificación de M0-T5 por Gemini 4 Carbon (`thought_level: "medium"`) → bloque M0-T6 en [reviews/m0-audit.md](reviews/m0-audit.md) |
-| B-02 | Q-001..Q-008 sin resolver | Bloquea cierre M0/M1 | Decisión de Neon/propietario |
+| B-01 | ~~M0-T6 (re-verificación) sin realizar~~ | **Resuelto (`M0-T6 PASS`)** | Verificado por Gemini 4 Carbon (`thought_level: "medium"`) y aceptado técnicamente por Neon → [reviews/m0-audit.md](reviews/m0-audit.md) |
+| B-02 | Q-001..Q-008 sin resolver | Bloquea cierre formal de M0 y apertura de M1 | Decisión estratégica y legal del propietario (Javier) sobre [open_questions.md](open_questions.md) |
 | R-01 | Evidencia M0 con `n=1` y 2 frases | Conclusión preliminar | No usarla como benchmark M1; M1 exige 5 reps, set mínimo, IC |
 | R-02 | Causa de `S_TECH` no aislada | Diagnóstico incierto | Evaluación dual (escucha humana + ASR auxiliar + segundo ASR si posible) |
 | R-03 | `serve`/offline Rust no probados | Riesgo en M1 | AC M1 específicos (streaming, cancelación, offline, RSS) |
@@ -191,17 +192,12 @@ Detalle completo con opciones, consecuencias, bloqueos y recomendación en
 
 ## 7. Próximos pasos exactos
 
-1. **M0-T6 (Gemini 4 Carbon, `thought_level: "medium"`):** re-verificar la
-   remediación M0-T5 de F-01..F-09 en `docs/reviews/m0-audit.md`, las
-   comprobaciones automáticas (JSON/JSONC, enlaces, Git sin binarios/secretos,
-   cifras vs JSON M0, roadmap 10 secciones) y completar el bloque reservado de
-   re-verificación.
-2. **Neon/propietario:** resolver Q-001..Q-008 (mínimo Q-001, Q-002, Q-003, Q-004,
-   Q-005, Q-008) y registrar las decisiones en `docs/open_questions.md`,
-   `docs/project_status.md` y ADRs (pasar de `Propuesto` a `Aceptado` los que
-   correspondan) sin `git push` ni merge a `main` sin autorización.
-3. **Aprobación de cierre de M0 y autorización de M1** por Neon.
-4. **M1:** ejecutar [milestones/m1-cpu-prototype-plan.md](milestones/m1-cpu-prototype-plan.md),
+1. **Propietario (Javier):** resolver `Q-001`..`Q-008` (mínimo `Q-001`..`Q-005` y
+   `Q-008`) en [open_questions.md](open_questions.md), pasar de `Propuesto` a
+   `Aceptado` los ADRs correspondientes y autorizar el cierre formal de M0 y el inicio
+   de M1 (sin `git push` ni merge a `main` sin autorización).
+2. **Cierre formal de M0 y apertura de M1** tras la confirmación del propietario.
+3. **M1:** ejecutar [milestones/m1-cpu-prototype-plan.md](milestones/m1-cpu-prototype-plan.md),
    empezando por: (a) fijar SHA del binario Rust y probar `serve --quantize` real
    (`/health`, `/tts`, streaming, cancelación, offline) con voz exportada
    específicamente para Castilian 24L, (b) prototipo `text_norm`, (c) CLI/servicio
@@ -230,5 +226,5 @@ Detalle completo con opciones, consecuencias, bloqueos y recomendación en
   hitos M0 y M1.
 - [benchmarks/m0/m0_probe_report.md](benchmarks/m0/m0_probe_report.md) — informe de
   sondas M0.
-- [reviews/m0-audit.md](reviews/m0-audit.md) — auditoría M0-T4, remediación M0-T5 y
-  re-verificación M0-T6 pendiente.
+- [reviews/m0-audit.md](reviews/m0-audit.md) — auditoría M0-T4, remediación M0-T5,
+  re-verificación M0-T6 (`PASS`) y aprobación técnica de Neon.

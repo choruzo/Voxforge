@@ -2,12 +2,13 @@
 
 **Hito:** M0 — Investigación, viabilidad, arquitectura y planificación.
 **Tareas cubiertas:** M0-T4 (auditoría independiente), M0-T5 (remediación) y M0-T6
-(re-verificación, pendiente).
+(re-verificación completada con `PASS`).
 **Fecha:** 2026-12-18.
 **Rama de trabajo:** `m0/research-architecture` (`main` intacto; sin `git push` ni
 merge).
-**Estado de M0:** **abierto / no cerrado ni aceptado**. La aprobación corresponde al
-Orchestrator Neon tras la re-verificación M0-T6.
+**Estado de M0:** **auditado (`M0-T6 PASS`) y aceptado técnicamente por Orchestrator
+(Neon) el 2026-12-18; cierre formal y apertura de M1 pendientes únicamente de la
+decisión estratégica del propietario sobre `Q-001`..`Q-008`**.
 
 ---
 
@@ -35,7 +36,7 @@ Orchestrator Neon tras la re-verificación M0-T6.
 | `F-05` | LOW | Rango `internal_rtfx` ADR 0002 | ADR 0002 (`docs/decisions/0002-primary-tts-candidate-and-runtimes.md:20-21`) daba `1.15–1.19` para Castilian 24L Rust FP32, frente a `1.1737–1.1740` en `probe_results.json` y `m0_probe_report.md`. | Corregir a `~1.17` (`1.1737–1.1740`). |
 | `F-06` | LOW | Hilos y presupuesto de RAM | `docs/architecture.md` no documentaba que `rust_src_main/main.rs:156-163` respeta `RAYON_NUM_THREADS` (default `4` vía `xn::set_num_threads(4)`) ni que Tokio levanta un reactor multi-hilo (~16 hilos en 8C/16T); el margen de `workers = 2` no era realista con `MemAvailable ~4,57 GiB` observado en `host_fingerprint.json`. | Documentar `RAYON_NUM_THREADS` y Tokio multi-hilo; precisar que `workers = 1` es el único valor seguro en uso mixto del host, reservando `workers = 2` solo para hosts dedicados con `MemAvailable >= 5 GiB` verificados. |
 | `F-07` | LOW | Matriz de datasets | `docs/security/licenses_and_privacy.md` no tenía una subtabla dedicada de datasets/corpus de origen de voces y evaluación. | Añadir la subsección/tabla «Matriz de datasets y corpus»: Common Voice CC0, VCTK CC-BY-4.0, MLS CC-BY-4.0, Sharvard CC-BY-3.0, LibriVox/Voice-Zero CC0; exclusión de Expresso/EARS CC-BY-NC-4.0 y de los sets de Voxmancer como corpus TTS. |
-| `F-08` | LOW | Erratas de ruta y sanitización UUID | `docs/validation.md:259` citaba `docs/benchmarks/m0/probe_report.md` (ruta inexistente) y `docs/validation.md:108` usaba `benchmarks/m1/...` sin prefijo `docs/`; `docs/benchmarks/m0/host_fingerprint.json` filtraba el UUID de partición raíz `root=UUID=101462c8-466f-48e2-a6e2-37379476ced6` en `turbostat_details`. | Corregir rutas a `docs/benchmarks/m0/m0_probe_report.md` y `docs/benchmarks/m1/...`; redactar a `root=UUID=<REDACTED>` sin alterar métricas y añadir `sanitization_note`. |
+| `F-08` | LOW | Erratas de ruta y sanitización UUID | `docs/validation.md:259` citaba `docs/benchmarks/m0/probe_report.md` (ruta inexistente) y `docs/validation.md:108` usaba `benchmarks/m1/...` sin prefijo `docs/`; `docs/benchmarks/m0/host_fingerprint.json` filtraba el UUID de partición raíz `root=UUID=<REDACTED>` en `turbostat_details`. | Corregir rutas a `docs/benchmarks/m0/m0_probe_report.md` y `docs/benchmarks/m1/...`; redactar a `root=UUID=<REDACTED>` sin alterar métricas y añadir `sanitization_note`. |
 | `F-09` | LOW | `text_norm` y chunking | Faltaban casos límite explícitos para *golden tests* de español y su interacción con `MAX_TOKEN_PER_CHUNK = 50` (`defaults.rs:6`). | Incorporar en `docs/architecture.md` (sección `text_norm`) 4 grupos: apócope/concordancia de género y ordinales; números romanos y abreviaturas; versiones/IPs/rutas/negativos/rangos; expansión de longitud frente a 50 tokens coordinada con fronteras prosódicas. |
 
 ### 1.2. Resumen del checklist A–D
@@ -134,20 +135,43 @@ Se re-ejecutaron tras las ediciones:
 
 ---
 
-## 3. Re-verificación M0-T6 (pendiente)
+## 3. Re-verificación M0-T6 (Gemini 4 Carbon — `PASS`)
 
-> **Bloque reservado — PENDIENTE.** No completar por el implementador.
+- **Estado:** **`PASS`** (`0` hallazgos abiertos; `9/9` remediaciones `F-01`..`F-09`
+  verificadas).
+- **Auditor:** Gemini 4 Carbon (`gemini-4-carbon`, Antigravity), ejecutado con
+  `thought_level: "medium"` siguiendo la directiva de gestión de recursos del
+  propietario (2026-12-18).
+- **Fecha de ejecución:** 2026-12-18.
+- **Rama y commits verificados:** `m0/research-architecture` en `b23cd7f` (commits
+  `ccab307` y `b23cd7f` desde `af1fa5a`), con `main` intacto en
+  `a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`.
+- **Veredicto M0-T6:** **`PASS`**.
+- **Comprobaciones y resultado:**
+  - `9/9` hallazgos `F-01`..`F-09`: **`VERIFIED`**.
+  - Directiva de recursos del propietario registrada en `AGENTS.md` §2 y trazabilidad
+    en `docs/reviews/m0-audit.md` (sin `docs/reviews/.gitkeep`): **`VERIFIED`**.
+  - Cero regresiones: `5` ficheros JSON/JSONC válidos + precedencia denylist
+    `.opencode/opencode.jsonc`, `83/83` enlaces Markdown relativos válidos en `18`
+    ficheros, `2/2` diagramas Mermaid sintácticamente limpios, `11` hitos × `10`
+    secciones (`110` subsecciones) en `docs/roadmap.md`, `24` ficheros limpios en
+    `git ls-files`.
+- **Nota menor no bloqueante:** M0-T6 observó que la descripción histórica de `F-08` en
+  la tabla §1.1 de este archivo conservaba el literal antiguo del UUID de partición
+  raíz; quedó redactado a `root=UUID=<REDACTED>` en este commit final de cierre técnico.
 
-- **Estado:** PENDIENTE.
-- **Auditor asignado:** Gemini 4 Carbon (`gemini-4-carbon`), con
-  `thought_level: "medium"` según la directiva del propietario (2026-12-18); puede
-  delegarse en Gemini 4 Hydrogen si procede.
-- **Fecha de ejecución:** _pendiente_.
-- **Alcance:** verificar la remediación M0-T5 de `F-01`..`F-09`, las comprobaciones
-  automáticas y que no se introdujeron regresiones documentales.
-- **Veredicto M0-T6:** _pendiente_.
-- **Hallazgos residuales:** _pendiente_.
-- **Aprobación de Neon:** _pendiente_.
+---
 
-M0 permanece **abierto / no cerrado** hasta que M0-T6 esté registrado y Neon apruebe
-el cierre y autorice M1.
+## 4. Aprobación técnica de Orchestrator (Neon)
+
+- **Fecha:** 2026-12-18.
+- **Decisión:** **Aceptación técnica de M0 concedida** tras inspección directa de las
+  evidencias brutas de M0-T1, la auditoría de Voxmancer y licencias M0-T2, la
+  corrección del parser multi-chunk de Rust en `docs/benchmarks/m0/probe_results.json`,
+  la auditoría independiente M0-T4 (`PASS_WITH_MINOR_NOTES`) y la re-verificación
+  independiente M0-T6 (`PASS`).
+- **Condición restante para el cierre formal y apertura de M1:** resolución explícita
+  por parte del propietario (Javier) de las preguntas abiertas y decisiones
+  estratégicas/legales `Q-001`..`Q-008` en [open_questions.md](../open_questions.md).
+  No se escribe código en `src/` ni se realiza `git push` o merge en `main` hasta
+  autorización.

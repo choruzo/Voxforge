@@ -5,10 +5,11 @@ Voxforge is a local, CPU-first text-to-speech project focused on European Spanis
 offline by default, with a small, observable and OpenAI-compatible service boundary.
 
 > **Status: M0 — research, viability, architecture and planning.** There is no
-> production prototype, no runtime package and no release yet. M0 is not closed:
-> independent audit M0-T4 returned `PASS_WITH_MINOR_NOTES`, remediation M0-T5
-> addressed findings F-01..F-09, and re-verification M0-T6 plus owner approval are
-> still pending. Nothing in this repository should be read as a shipped product.
+> production prototype, no runtime package and no release yet. M0 has been audited
+> (`M0-T4 PASS_WITH_MINOR_NOTES` → `M0-T5` remediated F-01..F-09 → `M0-T6 PASS`) and
+> technically accepted by Orchestrator (Neon); formal closure and M1 start await only
+> owner sign-off on `Q-001`..`Q-008`. Nothing in this repository should be read as a
+> shipped product.
 
 ## Why Voxforge exists
 
@@ -93,7 +94,8 @@ retro-transcription tool for TTS evaluation, with explicit caveats. See
 - [docs/benchmarks/m0/m0_probe_report.md](docs/benchmarks/m0/m0_probe_report.md) —
   M0 disposable probe report (not final M1 benchmarks).
 - [docs/reviews/m0-audit.md](docs/reviews/m0-audit.md) — independent M0 audit
-  (M0-T4), M0-T5 remediation traceability and pending M0-T6 re-verification.
+  (M0-T4), M0-T5 remediation traceability, M0-T6 `PASS` re-verification and Neon
+  technical acceptance.
 
 ## Licence
 

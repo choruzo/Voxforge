@@ -5,11 +5,12 @@ instrucción puntual del propietario entra en conflicto con este documento, prev
 la del propietario, pero debe quedar registrada y este documento debe actualizarse.
 
 **Estado del proyecto:** M0 (investigación, viabilidad, arquitectura y planificación).
-No hay código de producción ni prototipo operativo todavía. M0 **no está cerrado**:
-la auditoría independiente M0-T4 (Gemini 4 Carbon) se completó con
-`PASS_WITH_MINOR_NOTES` y M0-T5 aplicó la remediación de F-01..F-09; quedan
-pendientes la re-verificación M0-T6 (Gemini 4 Carbon) y la aprobación del
-Orchestrator Neon.
+No hay código de producción ni prototipo operativo todavía. M0 **auditado (`M0-T6 PASS`)
+y aceptado técnicamente por Orchestrator (Neon)** el 2026-12-18: la auditoría
+independiente M0-T4 (Gemini 4 Carbon) devolvió `PASS_WITH_MINOR_NOTES`, M0-T5 aplicó
+la remediación de F-01..F-09 y la re-verificación M0-T6 (Gemini 4 Carbon,
+`thought_level: "medium"`) cerró con `PASS`. El cierre formal de M0 y la apertura de M1
+quedan pendientes únicamente de la decisión del propietario sobre `Q-001`..`Q-008`.
 
 ## 1. Principios no negociables
 

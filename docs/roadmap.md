@@ -1,10 +1,12 @@
 # Roadmap M0–M10
 
-Estado: **M0 pendiente de re-verificación M0-T6 (2026-12-18)**. Los hitos se cierran con evidencias, no con
-fechas. Un hito no se abre hasta que el anterior está auditado y aprobado. Cada hito
-incluye las 10 secciones obligatorias de la Constitución §7: Objetivo, Alcance,
-Exclusiones, Dependencias, Entregables, Criterios de aceptación verificables, Plan de
-pruebas, Riesgos, Evidencias requeridas y Condiciones de cierre.
+Estado: **M0 auditado (`M0-T6 PASS`) y aceptado técnicamente por Orchestrator Neon
+(2026-12-18); pendiente aprobación del propietario sobre `Q-001`..`Q-008` para cerrar
+M0 y autorizar M1.** Los hitos se cierran con evidencias, no con fechas. Un hito no se
+abre hasta que el anterior está auditado y aprobado. Cada hito incluye las 10 secciones
+obligatorias de la Constitución §7: Objetivo, Alcance, Exclusiones, Dependencias,
+Entregables, Criterios de aceptación verificables, Plan de pruebas, Riesgos, Evidencias
+requeridas y Condiciones de cierre.
 
 | Hito | Tema | Salida principal |
 |---|---|---|

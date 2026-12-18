@@ -1,10 +1,9 @@
 # Preguntas abiertas y decisiones pendientes
 
-Estado: **M0 pendiente de re-verificación M0-T6 (2026-12-18)**. Q-001 a Q-008 están
-abiertas hasta que el propietario/Orchestrator Neon las resuelva tras la auditoría
-M0-T4 de Gemini 4 Carbon y su re-verificación M0-T6. Cada pregunta conserva
-contexto, opciones, consecuencias, qué bloquea y una recomendación fundamentada en
-la evidencia M0.
+Estado: **M0 auditado (`M0-T6 PASS`) y aceptado técnicamente por Orchestrator Neon
+(2026-12-18); pendiente aprobación estratégica del propietario sobre Q-001..Q-008
+para cerrar M0 y autorizar M1.** Cada pregunta conserva contexto, opciones,
+consecuencias, qué bloquea y una recomendación fundamentada en la evidencia M0.
 
 ## Resumen
 
