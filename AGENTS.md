@@ -6,7 +6,9 @@ la del propietario, pero debe quedar registrada y este documento debe actualizar
 
 **Estado del proyecto:** M0 (investigación, viabilidad, arquitectura y planificación).
 No hay código de producción ni prototipo operativo todavía. M0 **no está cerrado**:
-está pendiente la auditoría independiente M0-T4 (Gemini 4 Carbon) y la aprobación del
+la auditoría independiente M0-T4 (Gemini 4 Carbon) se completó con
+`PASS_WITH_MINOR_NOTES` y M0-T5 aplicó la remediación de F-01..F-09; quedan
+pendientes la re-verificación M0-T6 (Gemini 4 Carbon) y la aprobación del
 Orchestrator Neon.
 
 ## 1. Principios no negociables
@@ -45,11 +47,16 @@ registran credenciales ni tokens.
 | Orquestación y aprobación | Orchestrator (Neon) | Antigravity | `gemini-4-neon` (alias `antigravity-default`; también existe la entrada `gemini-pro-orchestrator-neon` «Orchestrator (Neon)») |
 | Investigación y auditoría técnica | Gemini 4 Hydrogen | Antigravity | `gemini-4-hydrogen` |
 | Auditoría independiente M0-T4 | Gemini 4 Carbon | Antigravity | `gemini-4-carbon` |
-| Implementación M0-T3 | DeepSeek V4 Flash | OpenCode / NaN | `nan/deepseek-v4-flash` |
+| Implementación M0-T3 / M0-T5 | DeepSeek V4 Flash | OpenCode / NaN | `nan/deepseek-v4-flash` |
 
 Regla: el implementador no se autoconcede el cierre de M0. La auditoría M0-T4 la
 realiza Gemini 4 Carbon y la aprobación corresponde a Neon. Los subagentes solo se
-lanzan si la tarea lo autoriza; en M0-T3 se trabajó sin subagentes.
+lanzan si la tarea lo autoriza; en M0-T3 y M0-T5 se trabajó sin subagentes.
+
+**Directiva de gestión de recursos del propietario (2026-12-18):** *"Para auditorías
+documentales y re-verificaciones rutinarias en Gemini 4 Carbon usar
+`thought_level: "medium"` (o delegar en Gemini 4 Hydrogen cuando proceda), reservando
+`high` para revisiones de alto riesgo o seguridad crítica."*
 
 ## 3. Idiomas y documentación
 

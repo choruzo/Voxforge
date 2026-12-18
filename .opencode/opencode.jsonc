@@ -15,6 +15,12 @@
     { "action": "edit", "resource": "/tmp/*", "effect": "allow" },
     { "action": "edit", "resource": "/tmp/**", "effect": "allow" },
 
+    // Excepciones de solo lectura: las denegaciones van después de los allow
+    // de /tmp para que prevalezcan sobre ellos (AGENTS.md §1 y §6).
+    { "action": "edit", "resource": "/tmp/voxforge-m0-probe/evidence/*", "effect": "deny" },
+    { "action": "edit", "resource": "/tmp/voxforge-m0-probe/evidence/**", "effect": "deny" },
+    { "action": "edit", "resource": "/home/ai/Documentos/Voxmancer/**", "effect": "deny" },
+
     // Shell permitido, salvo la denylist explícita de abajo.
     { "action": "shell", "resource": "*", "effect": "allow" },
 
@@ -38,11 +44,23 @@
     { "action": "shell", "resource": "git checkout main *", "effect": "deny" },
     { "action": "shell", "resource": "git merge", "effect": "deny" },
     { "action": "shell", "resource": "git merge *", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * push*", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * merge*", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * checkout main*", "effect": "deny" },
+    { "action": "shell", "resource": "git -C * reset --hard*", "effect": "deny" },
+    { "action": "shell", "resource": "git switch main", "effect": "deny" },
+    { "action": "shell", "resource": "git switch main*", "effect": "deny" },
+    { "action": "shell", "resource": "git rebase", "effect": "deny" },
+    { "action": "shell", "resource": "git rebase*", "effect": "deny" },
+    { "action": "shell", "resource": "pip install*", "effect": "deny" },
+    { "action": "shell", "resource": "npm * -g*", "effect": "deny" },
+    { "action": "shell", "resource": "cargo install*", "effect": "deny" },
 
     // Operaciones destructivas.
     { "action": "shell", "resource": "rm -rf /", "effect": "deny" },
     { "action": "shell", "resource": "rm -rf ~", "effect": "deny" },
     { "action": "shell", "resource": "rm -rf /*", "effect": "deny" },
+    { "action": "shell", "resource": "git reset --hard", "effect": "deny" },
     { "action": "shell", "resource": "git reset --hard *", "effect": "deny" }
   ]
 }
