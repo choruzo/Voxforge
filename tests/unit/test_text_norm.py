@@ -75,6 +75,7 @@ S_CAST = (
         ("2026-12-18", "dieciocho de diciembre de dos mil veintiséis"),
         ("7:15", "las siete y cuarto"),
         ("14:30", "las dos y media"),
+        ("14:30 h", "las dos y media"),
         ("0:00", "las doce en punto"),
         ("9:05", "las nueve y cinco"),
         # Currency and units
@@ -103,6 +104,7 @@ S_CAST = (
         ),
         ("localhost:8000", "localhost dos puntos ocho mil"),
         ("v4.0.1", "versión cuatro punto cero punto uno"),
+        ("la versión v4.0.1", "la versión cuatro punto cero punto uno"),
         ("3.12.16", "tres punto doce punto dieciséis"),
         ("3.12", "tres punto doce"),
         ("7730U", "siete mil setecientos treinta u"),
@@ -113,6 +115,9 @@ S_CAST = (
         ("Ryzen 7 7730U", "raizen siete siete mil setecientos treinta u"),
         # Roman numerals and abbreviations
         ("siglo XXI", "siglo veintiuno"),
+        ("capítulo IV", "capítulo cuatro"),
+        ("Carlos III", "Carlos tercero"),
+        ("Isabel II", "Isabel segunda"),
         ("p. ej.", "por ejemplo"),
         ("EE. UU.", "Estados Unidos"),
         ("Sr.", "señor"),

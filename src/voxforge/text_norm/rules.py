@@ -671,6 +671,60 @@ def apply_rules(
         work,
         flags=re.IGNORECASE,
     )
+
+    def _roman_context(match: re.Match[str]) -> str:
+        value = _roman_to_int(match.group(2))
+        if value is None:
+            return match.group(0)
+        return f"{match.group(1)} {number_to_words(value)}"
+
+    work = re.sub(
+        r"(?i)\b(capítulos?|capitulos?|tomos?|volúmenes?|volumenes?|actos?|escenas?|libros?|partes?)"
+        r"\s+([IVXLCDM]+)\b",
+        _roman_context,
+        work,
+    )
+
+    monarch_re = (
+        r"\b(Carlos|Alfonso|Fernando|Isabel|Felipe|Juan|Luis|Enrique|Pedro|Sancho|Jaime|"
+        r"Ramón|Pío|León|Gregorio|Inocencio|Bonifacio|Clemente|Urbano|Alejandro|Nicolás|"
+        r"Francisco|José|María|Eduardo|Jorge|Alberto|Federico|Guillermo|Roberto|Ricardo|"
+        r"Arturo|Manuel|Miguel|Ana|Juana|Catalina|Leonor|Sofía|Margarita|Beatriz|Mariana|"
+        r"Victoria|Eugenia|Cristina)\s+([IVXLCDM]+)\b"
+    )
+    feminine_monarchs = {
+        "Isabel",
+        "María",
+        "Ana",
+        "Juana",
+        "Catalina",
+        "Leonor",
+        "Sofía",
+        "Margarita",
+        "Beatriz",
+        "Mariana",
+        "Victoria",
+        "Eugenia",
+        "Cristina",
+    }
+
+    def _roman_monarch(match: re.Match[str]) -> str:
+        value = _roman_to_int(match.group(2))
+        if value is None:
+            return match.group(0)
+        name = match.group(1)
+        if value in ORDINALS_M:
+            words = ORDINALS_M[value]
+            if name in feminine_monarchs:
+                if value == 1:
+                    words = "primera"
+                elif words.endswith("o"):
+                    words = words[:-1] + "a"
+        else:
+            words = number_to_words(value)
+        return f"{name} {words}"
+
+    work = re.sub(monarch_re, _roman_monarch, work)
     record("roman_numerals", before)
 
     # 5. Dates: dd/mm/yyyy and ISO yyyy-mm-dd.
@@ -715,7 +769,11 @@ def apply_rules(
             return match.group(0)
         return _time_to_words(hour, minute)
 
-    work = re.sub(r"(?<![\d:])([01]?\d|2[0-3]):([0-5]\d)(?!\d)", _replace_time, work)
+    work = re.sub(
+        r"(?<![\d:])([01]?\d|2[0-3]):([0-5]\d)(?:\s*h\b)?(?!\d)",
+        _replace_time,
+        work,
+    )
     work = re.sub(r"\b(las?)\s+\1\b", lambda m: str(m.group(1)), work, flags=re.IGNORECASE)
     record("times", before)
 
@@ -756,11 +814,15 @@ def apply_rules(
     before = work
 
     def _replace_prefixed_version(match: re.Match[str]) -> str:
-        parts = match.group(1).split(".")
-        return "versión " + " punto ".join(number_to_words(int(part)) for part in parts)
+        parts = match.group(2).split(".")
+        rendered = " punto ".join(number_to_words(int(part)) for part in parts)
+        prefix = match.group(1)
+        if prefix:
+            return f"{prefix}{rendered}"
+        return "versión " + rendered
 
     work = re.sub(
-        r"(?i)\bv(\d+(?:\.\d+)+)\b",
+        r"(?i)(\bversi[oó]n\s+)?\bv(\d+(?:\.\d+)+)\b",
         _replace_prefixed_version,
         work,
     )
