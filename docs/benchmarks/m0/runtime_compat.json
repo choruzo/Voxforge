@@ -1,0 +1,297 @@
+{
+  "generated_at_utc": "2026-12-18T12:20:14.812967+00:00",
+  "method": "Direct read-only inspection via GitHub API (gh api), raw.githubusercontent.com and Hugging Face API; every claim tied to source code/files inspected. No downloads of model weights were made for this probe.",
+  "sherpa_onnx": {
+    "repo": "https://github.com/k2-fsa/sherpa-onnx",
+    "license": "Apache-2.0",
+    "default_branch": "master",
+    "head_commit": "279a17d003a0676c6d6fdf121031b9856573068f",
+    "head_commit_date": "2026-12-18T06:11:39Z",
+    "files_inspected": [
+      "sherpa-onnx/csrc/offline-tts-pocket-model.cc (452 lines)",
+      "sherpa-onnx/csrc/offline-tts-pocket-model-config.h (58 lines)",
+      "sherpa-onnx/csrc/offline-tts-pocket-model-config.cc (162 lines)",
+      "sherpa-onnx/csrc/offline-tts-pocket-impl.h (795 lines)",
+      "scripts/pocket-tts/README.md, convert_tokenizer.py, test_tokenizer.py",
+      ".github/workflows/export-pocket-tts.yaml"
+    ],
+    "source_dir": "/tmp/voxforge-m0-probe/evidence/compat_src/",
+    "required_model_files": [
+      "lm_flow ONNX",
+      "lm_main ONNX",
+      "encoder ONNX",
+      "decoder ONNX",
+      "text_conditioner ONNX",
+      "vocab.json",
+      "token_scores.json"
+    ],
+    "layer_count_handling": "Layer-count agnostic at inference: lm_main_init_states_ is built from lm_main_input_names_.size()-2 (offline-tts-pocket-model.cc InitLmMain ~lines 285-292); RunLmMain/RunLmFlow delegate to ONNX Runtime sessions; no hardcoded 6-layer constant in the C++ engine. Therefore an ONNX export of a 24L model that exposes the same IO contract can run if exported correctly.",
+    "text_conditioner_handling": "Separate ORT session (config.pocket.text_conditioner). OfflineTtsPocketImpl::GetTextEmbedding tokenizes text then calls model_->RunTextConditioner(tokens) (offline-tts-pocket-impl.h ~lines 585-595).",
+    "tokenizer_handling": "SentencePieceTokenizer built from vocab.json + token_scores.json (offline-tts-pocket-impl.h lines 467-477); convert_tokenizer.py generates both JSON files from tokenizer.model. The C++ engine does NOT load Hugging Face tokenizer.json directly; a tokenizer.model -> vocab.json/token_scores.json conversion (or equivalent) is required. Kyutai configs reference tokenizer.json, but kyutai/pocket-tts-without-voice-cloning also ships tokenizer.model for spanish and spanish_24l.",
+    "voice_handling": "Voice conditioning comes from reference audio in GenerationConfig (GetVoiceEmbedding ~lines 479-583: resample, max_reference_audio_len, mimi encoder -> embedding, hash-keyed LRU cache). No config field for precomputed voice-state .safetensors files like Kyutai/Python's lola.safetensors; a WAV/audio reference is supplied instead.",
+    "bos_before_voice_handling": "No BOS insertion or bos_before_voice handling found in offline-tts-pocket-model.cc, offline-tts-pocket-model-config.h or offline-tts-pocket-impl.h at HEAD 279a17d. haex-space/pocket-tts-sherpa-onnx README documents that sherpa-onnx 2.0.1 does not insert the learned BOS start embedding for multilingual models and ships a patched encoder.onnx with a Concat of bos_before_voice.npy; upstream PR k2-fsa/sherpa-onnx#4148 is cited as proposed. This affects spanish_24l and castilian configs (both have insert_bos_before_voice: true).",
+    "export_pipeline": "k2-fsa/sherpa-onnx .github/workflows/export-pocket-tts.yaml clones csukuangfj/pocket-tts-onnx-export, runs export.py and export.py --quantize, producing lm_flow/lm_main/encoder/decoder/text_conditioner .onnx and .int8.onnx; scripts/pocket-tts/convert_tokenizer.py makes vocab.json/token_scores.json from tokenizer.model.",
+    "spanish_24l_compatibility": "Mechanically compatible at engine level (ONNX sessions, dynamic state count, SentencePiece vocab files generated from tokenizer.model) provided someone exports the 24L model to the five ONNX components and handles insert_bos_before_voice (encoder patch or newer sherpa-onnx implementation) plus tokenizer conversion. No ready-to-download sherpa-onnx Spanish 24L package was found in haex-space es/ (es/ is 6L base). KevinAHM/pocket-tts-onnx does provide onnx/spanish_24l ONNX exports of the base spanish_24l (not the inferencekey castilian fine-tune), with bos_before_voice.npy separate.",
+    "inferencekey_castilian_compatibility": "No prebuilt sherpa-onnx package for inferencekey/pocket-tts-spanish-24l-castilian found. It would require exporting the fine-tune to the five ONNX files, converting the tokenizer to vocab.json/token_scores.json, patching/inserting the BOS embedding, and supplying a reference audio (the config uses alba wav clone)."
+  },
+  "haex_space_pocket_tts_sherpa_onnx": {
+    "actual_location": "Hugging Face model repository https://huggingface.co/haex-space/pocket-tts-sherpa-onnx (GitHub repo haex-space/pocket-tts-sherpa-onnx returns HTTP 404)",
+    "license": "CC-BY-4.0 (LICENSE file, cardData.license)",
+    "created": "2026-10-31T11:24:45Z",
+    "last_modified": "2026-10-31T11:26:58Z",
+    "downloads": 0,
+    "base_model": "KevinAHM/pocket-tts-onnx @ 58a6d00cf13d239b6748cb0769f35c580a8f606c (Spanish source: KevinAHM onnx/spanish)",
+    "es_folder_files_exact": [
+      {
+        "name": "es/decoder.int8.onnx",
+        "size_bytes": 22684077
+      },
+      {
+        "name": "es/encoder.onnx",
+        "size_bytes": 20783791
+      },
+      {
+        "name": "es/lm_flow.int8.onnx",
+        "size_bytes": 9962530
+      },
+      {
+        "name": "es/lm_main.int8.onnx",
+        "size_bytes": 76341079
+      },
+      {
+        "name": "es/text_conditioner.onnx",
+        "size_bytes": 16388384
+      },
+      {
+        "name": "es/token_scores.json",
+        "size_bytes": 125010
+      },
+      {
+        "name": "es/vocab.json",
+        "size_bytes": 70961
+      }
+    ],
+    "es_sha256_from_repo_README": {
+      "es/decoder.int8.onnx": "309efd11b65c58cd176e554d09241f3e2c9aaabd8cbf74b8f01bdd3ec8f7d8e5",
+      "es/encoder.onnx": "59297cc3c56f6ba86f3fa8a5559787ebe3b3908610f6c57233e76cb9f1487acf",
+      "es/lm_flow.int8.onnx": "4cc630a8fc1d28e3b432349e492f5f81696aab88b1067b5282b15427fde19efe",
+      "es/lm_main.int8.onnx": "9b020318976e0437bcc78ad0f4a49bf1de6e6e2193c6b0380398038601f9a270",
+      "es/text_conditioner.onnx": "d6b0f7600ded387b6289d2034d937765fb2a9ca63745d83ec98144efc4eea3bd",
+      "es/token_scores.json": "562bc5a4c45aca4322361f9c5c6126ba8eb715e09121d397d8381b51518fda6f",
+      "es/vocab.json": "34cce5b2a942b69c43f5c8787fe2f9b01e5389c4dbbf69700ee3a10397313e48"
+    },
+    "model_layer_identification": "es/ corresponds to KevinAHM onnx/spanish (base 6-layer Spanish): lm_main.int8.onnx size 76,341,079 equals KevinAHM onnx/spanish/flow_lm_main_int8.onnx exactly; KevinAHM onnx/spanish_24l/flow_lm_main_int8.onnx is 305,144,125 bytes. So es/ is NOT 24L and NOT the castilian fine-tune.",
+    "precision": "INT8 dynamic on lm_flow, lm_main, decoder; encoder.onnx is the patched FP32 encoding with BOS Concat (20,783,791 vs source mimi_encoder_int8 20,779,616); text_conditioner.onnx 16,388,384 matches text_conditioner_int8 source size. README table lists these filenames.",
+    "tokenizer": "vocab.json + token_scores.json converted from KevinAHM bundle tokenizer.model (SentencePiece) using k2-fsa sherpa-onnx scripts/pocket-tts/convert_tokenizer.py.",
+    "voice": "No built-in/precomputed voices in es/; README states Pocket TTS has no built-in voices and asks for a short reference recording via GenerationConfig.reference_audio (runtime voice cloning through mimi encoder). Lola safetensors is not included.",
+    "other_languages": [
+      "de",
+      "en",
+      "fr (24l)",
+      "it",
+      "pt"
+    ],
+    "conclusion": "Not castilian 24L; it is a working sherpa-onnx-consumable INT8 ONNX packing of base Spanish 6L with voice cloning from reference audio. Useful only as a base 6L option, not as the castilian fine-tune."
+  },
+  "volga_pockettts_cpp": {
+    "repo": "https://github.com/VolgaGerm/PocketTTS.cpp",
+    "license": "MIT",
+    "created": "2026-03-10T14:02:16Z",
+    "pushed_at": "2026-03-29T05:42:38Z",
+    "default_branch": "master",
+    "stars": 68,
+    "files_inspected": [
+      "README.md",
+      "export_onnx.py (53133 bytes)",
+      "pocket_tts.cpp (126481 bytes)",
+      "CMakeLists.txt"
+    ],
+    "layer_support": "export_onnx.py hardcodes NUM_LAYERS = 6 in FlowLMMainWrapper (line 287, also comments 'state_0..11 - 6 x (cache...)' and dummy_states built over 6 layers; lines 362-364 and 401-415 loop over self.NUM_LAYERS). No dynamic layer count from config. Therefore exporting a 24-layer model (spanish_24l/castilian) would require modifying the exporter; C++ runtime loads ONNX inputs dynamically but the ONNX graph produced for 6L cannot represent 24L until export is fixed.",
+    "tokenizer_support": "SentencePiece only: pocket_tts.cpp includes sentencepiece_processor.h (line 46), defines class Tokenizer wrapping sentencepiece::SentencePieceProcessor proc_ (lines 1376-1388), CLI default tokenizer path models/tokenizer.model (lines 163, 2710); no Hugging Face tokenizer.json loader. It could consume a SentencePiece tokenizer.model equivalent (kyutai repo ships tokenizer.model), but does not read tokenizer.json directly.",
+    "config_support": "export_onnx.py accepts --config YAML but downloads weights from Verylicious/pocket-tts-ungated (tts_b6369a24.safetensors by default) and line 1276 loads config; runtime takes --models-dir and --tokenizer, not a YAML config. Combined with hardcoded NUM_LAYERS=6, spanish_24l/castilian are not supported without source changes. No prebuilt castilian files in repo.",
+    "conclusion": "Real C++/ONNX runtime with voice cloning/streaming/HTTP (MIT), but effectively 6-layer + SentencePiece-only; not directly compatible with spanish_24l 24L or inferencekey castilian without code changes."
+  },
+  "stepupgaming_pocket_tts": {
+    "repo": "https://github.com/stepupgaming/pocket-tts",
+    "exists": true,
+    "is_fork": true,
+    "parent_listed_by_github": "kyutai-labs/pocket-tts",
+    "language": "Rust",
+    "license": "MIT",
+    "created": "2026-01-14T06:23:54Z",
+    "pushed_at": "2026-02-13T05:41:46Z",
+    "last_commit": "dbf78c816cd83c89f11dbeb9d87290ad0a3dccd0 (2026-02-13T05:40:26Z)",
+    "stars": 130,
+    "readme_title": "Pocket TTS (Rust/Candle) - native Rust port using Candle; CPU-only; int8 quantization; streaming; HTTP API/web UI; WASM",
+    "files_inspected": [
+      "README.md",
+      "repository tree (266 paths)"
+    ],
+    "supported_configs": "Only single config crates/pocket-tts/config/b6369a24.yaml and embedded crates/pocket-tts/assets/tokenizer.json; README/CLI default --variant b6369a24. No Spanish or 24L configs, no castilian support, no PyTorch/safetensors conversion of new configs documented. Uses safetensors + Candle (not GGUF/GGML).",
+    "activity": "No commits since 2026-02-13 (about 10 months stale as of 2026-12-18).",
+    "other_candle_ports": {
+      "unistorm10/pocket-tts-rs": "https://github.com/unistorm10/pocket-tts-rs, MIT, created 2026-09-06, pushed 2026-10-29, README claims Rust/Candle, multi-language YAML configs per language/variant, int8, HTTP API; not tested here and no castilian mention.",
+      "jamesfebin/pocket-tts-candle": "https://github.com/jamesfebin/pocket-tts-candle archived, points to babybirdprd/pocket-tts which GitHub resolves to stepupgaming/pocket-tts."
+    },
+    "conclusion": "Real Candle Rust port but pinned to the original 6L b6369a24 English config and stale; no spanish_24l or castilian support out of the box."
+  },
+  "ggml_gguf": {
+    "real_support_exists": true,
+    "serveurperso_pockettts_cpp": {
+      "repo": "https://github.com/ServeurpersoCom/pockettts.cpp",
+      "license": "MIT",
+      "created": "2026-09-25T19:47:44Z",
+      "pushed_at": "2026-12-14T09:41:46Z",
+      "stars": 9,
+      "files_inspected": [
+        "README.md",
+        "convert.py",
+        "docs/ARCHITECTURE.md",
+        "src/model.h"
+      ],
+      "support": "C++17/GGML port (CPU/CUDA/Metal/Vulkan) of Pocket TTS, 6 and 24 layer packs, 7 languages, predefined voices and voice cloning; n_layers read from GGUF key pocket.flow.n_layers (model.h lines 38,233); architecture doc says flow LM 6 or 24 layers."
+    },
+    "serveurperso_gguf_weights": {
+      "url": "https://huggingface.co/Serveurperso/pocket-tts-GGUF",
+      "license": "CC-BY-4.0 (model weights; license_link kyutai/pocket-tts)",
+      "created": "2026-09-27T09:10:21Z",
+      "last_modified": "2026-09-27T09:12:05Z",
+      "total_files": 92,
+      "spanish_24l_files_exact": [
+        {
+          "name": "pocket-tts-spanish_24l-F32.gguf",
+          "size_bytes": 1344376608
+        },
+        {
+          "name": "pocket-tts-spanish_24l-BF16.gguf",
+          "size_bytes": 687408608
+        },
+        {
+          "name": "pocket-tts-spanish_24l-Q8_0.gguf",
+          "size_bytes": 379455008
+        },
+        {
+          "name": "pocket-tts-spanish_24l-Q4_K_M.gguf",
+          "size_bytes": 229386816
+        },
+        {
+          "name": "pocket-tts-spanish_24l-voices.gguf",
+          "size_bytes": 680856704
+        }
+      ],
+      "spanish_6l_files_exact": [
+        {
+          "name": "pocket-tts-spanish-F32.gguf",
+          "size_bytes": 438100352
+        },
+        {
+          "name": "pocket-tts-spanish-BF16.gguf",
+          "size_bytes": 234117216
+        },
+        {
+          "name": "pocket-tts-spanish-Q8_0.gguf",
+          "size_bytes": 138500256
+        },
+        {
+          "name": "pocket-tts-spanish-Q4_K_M.gguf",
+          "size_bytes": 91405504
+        },
+        {
+          "name": "pocket-tts-spanish-voices.gguf",
+          "size_bytes": 170216576
+        }
+      ],
+      "languages": [
+        "english",
+        "english_2026-01",
+        "english_2026-04",
+        "english_2026-09",
+        "english_2026-09_24l",
+        "english_2026-04_24l",
+        "french",
+        "french_24l",
+        "german",
+        "german_24l",
+        "italian",
+        "italian_24l",
+        "portuguese",
+        "portuguese_24l",
+        "spanish",
+        "spanish_24l",
+        "dutch",
+        "dutch_24l"
+      ],
+      "conversion": "convert.py reads kyutai/pocket-tts checkpoint directory layout languages/<pack>/{model.safetensors,tokenizer.json,embeddings/*.safetensors} and hardcodes text rules keyed by pack.split('_')[0] (so 'spanish_24l' -> spanish rules). Prebuilt files exist for official kyutai packs only.",
+      "castilian_status": "No prebuilt GGUF for inferencekey/pocket-tts-spanish-24l-castilian found on HF (searches 'castilian', 'spanish_24l', 'inferencekey' return only the safetensors repo). Converting the fine-tune would require preparing a compatible pack directory (model.safetensors + tokenizer.json + appropriate voice embeddings or using WAV cloning) and running/modifying convert.py; not a ready artifact."
+    },
+    "audio_cpp": {
+      "repo": "https://github.com/0xShug0/audio.cpp",
+      "license": "Apache-2.0 text in LICENSE (GitHub API license field: NOASSERTION)",
+      "created": "2026-06-23T15:40:46Z",
+      "pushed_at": "2026-12-18T05:26:52Z",
+      "stars": 4889,
+      "files_inspected": [
+        "README.md",
+        "docs/models/tts.md",
+        "docs/models/pocket_tts_small.md",
+        "model_specs/pocket_tts.json",
+        "include/engine/models/pocket_tts/flow_lm.h",
+        "src/models/pocket_tts/assets.cpp",
+        "src/models/pocket_tts/loader.cpp"
+      ],
+      "pocket_support": "model_specs/pocket_tts.json: status supported, tasks tts+clone, modes offline+streaming, languages [en,fr,de,it,pt,es,el], GGUF 16/Q8. assets.cpp descriptor_from_builtin_defaults sets flow_layers = language.find('_24l') != npos ? 24 : 6 (line 154), or reads flow_lm.transformer.num_layers from YAML config; flow_lm.h default layers=6. FlowLM supports configurable layer count.",
+      "gguf_repo": "https://huggingface.co/audio-cpp/audio.cpp-gguf (license tag other; lastModified 2026-12-16T05:38:51Z). PocketTTS-GGUF/ contains only base 6L packs: english, french, german, greek, italian, portuguese, spanish (each bf16/q8_0 + 27 embedding safetensors), plus PocketTTS-Small-GGUF (English-only 18M/7M/2M). No spanish_24l and no castilian files. Spanish GGUF: pocket-tts-spanish-bf16.gguf 219,108,864; pocket-tts-spanish-q8_0.gguf 127,869,504; embeddings/lola.safetensors 5,948,664. Audio.cpp code appears capable of 24L via '_24l' naming/YAML config, but no 24L/castilian artifact or evidence of exported config was present in the public repo.",
+      "crispasr_gguf_variant": "cstr/pocket-tts-GGUF (https://huggingface.co/cstr/pocket-tts-GGUF, CC-BY-4.0, created 2026-06-03, lastModified 2026-08-31) has 18 files for CrispASR: English/German/Spanish/Italian/Portuguese base 6L f16+q8_0 and French 24L f16/q8_0; Spanish files pocket-tts-spanish-f16.gguf (219,236,032) and pocket-tts-spanish-q8_0.gguf (123,634,464). No spanish_24l and no castilian. README explicitly says German, Spanish, Italian, Portuguese are Kyutai distilled 6-layer releases; French is the 24-layer preview. Local CrispASR 0.8.57 binary lists pocket-tts and pocket-tts-{de,es,fr,it,pt} backends, so it can run these GGUF base models, not castilian."
+    },
+    "storyteller_spanish_gguf_mirror": {
+      "url": "https://huggingface.co/storyteller-platform/pocket-tts-spanish",
+      "license": "CC-BY-4.0",
+      "created": "2026-11-13T18:21:02Z",
+      "content": "gguf/pocket-tts-spanish-q8_0.gguf (127,858,240) + 27 gguf/embeddings/*.safetensors (lola.safetensors 5,948,664) + README",
+      "provenance": "README: converted to GGUF by audio.cpp from audio-cpp/audio.cpp-gguf PocketTTS-GGUF/spanish revision 7bf52723f5a9; base Spanish 6L, not 24L and not castilian."
+    },
+    "gtubolcev_linux_tts": {
+      "repo": "https://github.com/gtubolcev/linux-tts",
+      "license": "GPL-3.0",
+      "created": "2026-11-12T10:21:13Z",
+      "pushed_at": "2026-12-14T17:15:08Z",
+      "findings": "README module table says Pocket TTS is via sherpa-onnx ONNX, language en only; repository tree (557 paths) has no pocket/ggml/gguf files, only sherpa module. It is a Linux speech-dispatcher integration, not Spanish/castilian support. gtubolcev/audio.cpp returns HTTP 404; the real audio.cpp project is 0xShug0/audio.cpp."
+    },
+    "other_gguf_searches": "HF search returned additional community repos: idle-intelligence/pocket-tts-gguf, rleo/pocket-tts-GGUF, EryriLabs/pocket-tts-GGUF, Esoteric-Nonsense/PocketTTS-GGUF, BricksDisplay/Pocket-TTS-ja-GGUF, codebucketsolutions/pocket-tts-multilingual-GGUF; none surfaced castilian/spanish_24l fine-tune artifacts in search results. HF search 'castilian' returned only inferencekey/pocket-tts-spanish-24l-castilian (safetensors); search 'spanish_24l' returned only that same repo; search 'inferencekey' returned only that repo plus an unrelated model."
+  },
+  "summary_matrix": {
+    "spanish_6l_base": {
+      "python_pocket_tts": "supported (tested)",
+      "rust_official_binary": "supported (tested)",
+      "sherpa_onnx": "supported via haex-space es/ INT8 ONNX (base 6L, reference-audio cloning; not tested here)",
+      "volga_pockettts_cpp": "supported if exported from 6L (hardcoded 6 layers; no prebuilt es ONNX in repo)",
+      "gguf_serveurperso": "prebuilt spanish 6L GGUF + voices",
+      "gguf_audio_cpp_crispasr": "prebuilt spanish 6L GGUF (audio.cpp / crispasr)",
+      "candle_stepupgaming": "not supported (only b6369a24 config)"
+    },
+    "spanish_24l_base": {
+      "python_pocket_tts": "supported (tested)",
+      "rust_official_binary": "supported (tested with --language spanish_24l and --quantize)",
+      "sherpa_onnx": "engine layer-agnostic, but no prebuilt sherpa 24L package; KevinAHM ONNX onnx/spanish_24l exists; needs tokenizer.model->vocab/token_scores conversion and BOS fix",
+      "volga_pockettts_cpp": "requires exporter changes (NUM_LAYERS=6 hardcoded)",
+      "gguf_serveurperso": "prebuilt F32/BF16/Q8_0/Q4_K_M/voices for spanish_24l",
+      "gguf_audio_cpp": "no 24L Spanish artifact in audio-cpp/audio.cpp-gguf (only base 6L); code has 24L-aware naming",
+      "crispasr_gguf": "no spanish_24l (only base 6L Spanish; French 24L exists)",
+      "candle_stepupgaming": "not supported"
+    },
+    "inferencekey_castilian_24l_finetune": {
+      "python_pocket_tts": "supported (tested; config via hf://, public no token, alba wav cloning, export/reload voice state works)",
+      "rust_official_binary": "supported (tested with --config hf://inferencekey/.../config.yaml, fp32 and --quantize)",
+      "sherpa_onnx": "no prebuilt package; would require custom ONNX export + BOS patch + tokenizer conversion; no evidence it has been done",
+      "volga_pockettts_cpp": "not usable without code changes (6-layer export hardcode); no artifact",
+      "gguf_serveurperso_audio_cpp_crispasr": "no prebuilt GGUF/ONNX artifact found on HF/GitHub as of 2026-12-18; conversion possible in principle only with custom work",
+      "candle_stepupgaming": "not supported"
+    }
+  },
+  "overall_conclusions": [
+    "For the castilian 24L fine-tune, only two ready-to-run paths were verified empirically: Python pocket-tts 4.0.1 and the official Rust binary (asset pocket-tts-3.3.0... under release v4.0.1).",
+    "Real GGML/GGUF support for Pocket TTS exists (ServeurpersoCom/pockettts.cpp with prebuilt spanish_24l GGUFs; 0xShug0/audio.cpp with base 6L Spanish GGUFs; CrispASR 0.8.57 GGUF), but no prebuilt castilian fine-tune artifact was found and conversion/tooling for custom fine-tunes is not turnkey.",
+    "sherpa-onnx C++ engine is not hardcoded to 6 layers, but requires exported 5-component ONNX bundles + SentencePiece vocab/token_scores JSON + BOS insertion workaround; haex-space es/ is base 6L, not castilian 24L.",
+    "VolgaGerm/PocketTTS.cpp is 6-layer and SentencePiece-only by construction (exporter NUM_LAYERS=6), so it does not support spanish_24l/castilian without modification."
+  ]
+}
