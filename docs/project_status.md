@@ -24,11 +24,14 @@ de 212 transcripciones sin alterar WAV, `results.jsonl`, `warmups.jsonl` ni
 **`PASS_WITH_MINOR_NOTES`** (`0 CRITICAL/HIGH/MEDIUM`, `5 LOW` `M1-F01`..`M1-F05` e
 informativo `M1-F06`); **M1-T4:** remediación de los 5 LOW aplicada sin re-ejecutar el
 benchmark ni alterar `results.jsonl`, `warmups.jsonl`, `fingerprint.json`,
-`quality_summary.json` ni los WAV/clave ciega de `artifacts/m1/`.
+`quality_summary.json` ni los WAV/clave ciega de `artifacts/m1/`; **M1-T5:**
+re-verificación independiente por **GLM 5.3 Flash** sobre `3d9f2b1` con veredicto
+**`PASS`** (`5/5` hallazgos LOW `VERIFIED`, `0` abiertos, `0` regresiones);
+aprobación técnica condicionada de Orchestrator (Neon) registrada.
 `M1-AC-10` sigue `pendiente_escucha_humana`, `M1-AC-11` mantiene el umbral `600 MB`
-sin cambios y **M1 sigue abierto y no aprobado** (pendiente de re-verificación
-independiente `M1-T5` por GLM 5.3 Flash, escucha humana, decisión del propietario
-sobre `M1-AC-11` y aprobación formal de Orchestrator Neon; ver
+sin cambios y **M1 sigue abierto y no cerrado** únicamente a la espera de escucha
+humana, decisión del propietario sobre `M1-AC-11` y cierre formal / autorización de M2
+por Javier (ver
 [3.3](#33-m1-t2--integración-real-benchmark-y-evaluación-2026-12-18),
 [3.4](#34-m1-t3a--correcciones-de-seguridad-robustez-text_norm-y-scoring-2026-12-18),
 [3.5](#35-m1-t3-auditoría-independiente-y-m1-t4-remediación-2026-12-18) y
@@ -535,13 +538,15 @@ propietario el 2026-12-18. Ver detalle completo en
    [`docs/benchmarks/m1/human_listening_sheet.md`](benchmarks/m1/human_listening_sheet.md)
    escuchando `artifacts/m1/listening_pack/SAMPLE_01.wav`..`SAMPLE_18.wav` sin leer
    `artifacts/m1/listening_pack/blind_key.json` hasta terminar.
-5. **M1-T5 (re-verificación independiente) y cierre:** `M1-T3` (GLM 5.3 Flash,
-   `PASS_WITH_MINOR_NOTES`) y `M1-T4` (remediación de los 5 LOW) **completados**; la
-   re-verificación `M1-T5` corresponde a **GLM 5.3 Flash (`nan/glm5.3-flash`)**, la
-   decisión sobre `M1-AC-11` (`600 MB` sin cambios; `VmHWM` 6L `631,32 MB`) al
-   propietario y la aprobación técnica final a Orchestrator (Neon). M1 no se cierra
-   hasta completar `M1-AC-01..12` verificados, escucha humana y auditoría/aprobación;
-   el implementador no se autoconcede el cierre.
+5. **M1-T5 (`PASS`) y cierre formal pendiente:** `M1-T3` (GLM 5.3 Flash,
+   `PASS_WITH_MINOR_NOTES`), `M1-T4` (remediación de los 5 LOW) y `M1-T5`
+   (re-verificación independiente por **GLM 5.3 Flash** sobre `3d9f2b1` con
+   veredicto **`PASS`** y `0` hallazgos abiertos) están **completados**; la
+   aprobación técnica condicionada de Orchestrator (Neon) queda registrada en
+   [reviews/m1-audit.md](reviews/m1-audit.md) §4.1. M1 permanece abierto únicamente a
+   la espera de `M1-AC-10` (escucha humana), la decisión del propietario sobre
+   `M1-AC-11` (`VmHWM` 6L `631,32 MB` vs RSS estable `506,00 MB`, umbral `600 MB`
+   sin cambios) y el cierre formal de M1 / autorización de M2 por Javier.
 
 ## 8. Mapa de documentación viva
 
@@ -571,4 +576,5 @@ propietario el 2026-12-18. Ver detalle completo en
   re-verificación M0-T6 (`PASS`) y aprobación técnica de Neon.
 - [reviews/m1-audit.md](reviews/m1-audit.md) — revisión M1-T3a, auditoría
   independiente M1-T3 (`PASS_WITH_MINOR_NOTES` por GLM 5.3 Flash), trazabilidad de
-  remediación M1-T4 y bloque reservado para M1-T5/aprobación.
+  remediación M1-T4, re-verificación independiente M1-T5 (`PASS` por GLM 5.3 Flash) y
+  aprobación técnica condicionada de Orchestrator (Neon).

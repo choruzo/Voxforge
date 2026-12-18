@@ -2,11 +2,12 @@
 
 Estado: **EN CURSO — autorizado el 2026-12-18 (ver
 [ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md)); M1-T1, M1-T2,
-M1-T3a, auditoría independiente M1-T3 (GLM 5.3 Flash, `PASS_WITH_MINOR_NOTES`) y
-la remediación M1-T4 de los 5 hallazgos LOW ejecutados; M1 ABIERTO y pendiente de
-escucha humana `M1-AC-10`, re-verificación independiente M1-T5 (GLM 5.3 Flash),
-decisión del propietario sobre `M1-AC-11` y aprobación final de Orchestrator
-(Neon).** M0 quedó formalmente cerrado (`M0-T6 PASS`, `Q-001`..`Q-008` resueltas) y
+M1-T3a, auditoría independiente M1-T3 (GLM 5.3 Flash, `PASS_WITH_MINOR_NOTES`),
+remediación M1-T4 y re-verificación independiente M1-T5 (GLM 5.3 Flash, `PASS` sobre
+`3d9f2b1`) completadas, con aprobación técnica condicionada de Orchestrator (Neon);
+M1 permanece ABIERTO únicamente a la espera de escucha humana `M1-AC-10`, decisión
+del propietario sobre `M1-AC-11` y cierre formal por Javier.** M0 quedó formalmente
+cerrado (`M0-T6 PASS`, `Q-001`..`Q-008` resueltas) y
 M1 se ejecuta en la rama `m1/cpu-prototype`. Duración orientativa: 5–8 jornadas
 efectivas (estimación, no compromiso). Ver resultados exactos de M1-T2 en
 [§11](#11-estado-de-ejecución-m1-t2-2026-12-18), de M1-T3a en
@@ -345,7 +346,10 @@ Flash) aplicó los 5 LOW sin re-ejecutar el benchmark ni alterar `results.jsonl`
   query, fragment y credenciales.
 
 Registro completo y tabla `M1-AC-01..M1-AC-12`:
-[docs/reviews/m1-audit.md](../reviews/m1-audit.md). `M1-AC-10` sigue
-`pendiente_escucha_humana`, `M1-AC-11` mantiene el umbral `600 MB` sin cambios y
-`M1-T5` corresponde a GLM 5.3 Flash; la aprobación técnica final y el cierre siguen
-reservados a Orchestrator (Neon) y al propietario.
+[docs/reviews/m1-audit.md](../reviews/m1-audit.md). La re-verificación
+independiente `M1-T5` (GLM 5.3 Flash sobre `3d9f2b1`) cerró con veredicto **`PASS`**
+(`0` hallazgos abiertos) y Orchestrator (Neon) registró su aprobación técnica
+condicionada en [docs/reviews/m1-audit.md §4.1](../reviews/m1-audit.md#41-aprobación-técnica-condicionada--orchestrator-neon-2026-12-18).
+M1 sigue ABIERTO únicamente a la espera de `M1-AC-10` (`pendiente_escucha_humana`),
+decisión del propietario sobre `M1-AC-11` (`VmHWM` 6L `631,32 MB` vs RSS estable
+`506,00 MB`, umbral `600 MB` sin cambios) y cierre formal de M1 por Javier.

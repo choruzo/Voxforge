@@ -2,18 +2,22 @@
 
 **Hito:** M1 — Prototipo CPU de síntesis castellana.
 **Tareas cubiertas:** M1-T3a (revisión arquitectónica previa), M1-T3 (auditoría
-independiente), M1-T4 (remediación de hallazgos LOW) y bloque reservado para M1-T5
-(re-verificación independiente) y cierre/aprobación.
+independiente), M1-T4 (remediación de hallazgos LOW), M1-T5 (re-verificación
+independiente `PASS`) y aprobación técnica condicionada de Orchestrator (Neon).
 **Fecha:** 2026-12-18.
 **Rama de trabajo:** `m1/cpu-prototype` (`main` intacto en
 `a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`; solo commits locales, sin `git push`,
 merge, tags ni reescritura de historia).
-**Estado de M1:** **ABIERTO / NO CERRADO.** La auditoría independiente M1-T3 devolvió
-`PASS_WITH_MINOR_NOTES` y M1-T4 remedió los 5 hallazgos LOW, pero M1 sigue pendiente
-de la re-verificación independiente **M1-T5** (GLM 5.3 Flash), de la escucha humana
-**M1-AC-10** (`pendiente_escucha_humana`), de la decisión del propietario sobre
-**M1-AC-11** (umbral `600 MB` sin cambios) y de la aprobación técnica/formal de
-Orchestrator (Neon) y Javier. El implementador no se autoconcede el cierre.
+**Estado de M1:** **ABIERTO / NO CERRADO.** La re-verificación independiente
+**M1-T5** (`GLM 5.3 Flash`, `nan/glm5.3-flash`, `variant: "high"`, sobre `3d9f2b1`)
+devolvió **`PASS`** (`5/5` remediaciones `M1-F01`..`M1-F05` `VERIFIED`, `0`
+hallazgos abiertos, `0` regresiones), y **Orchestrator (Neon)** concede la
+**aprobación técnica condicionada** de la parte automatizada y auditada
+(`M1-AC-01`..`AC-09`, `M1-AC-12`). M1 permanece abierto únicamente a la espera de:
+(a) escucha humana ciega **`M1-AC-10`** (`pendiente_escucha_humana`), (b) decisión
+del propietario sobre **`M1-AC-11`** (`VmHWM` 6L `631,32 MB` vs RSS estable
+`506,00 MB`, umbral `600 MB` sin cambios) y (c) cierre formal de M1 y autorización
+de M2 por Javier.
 
 **Integridad de la evidencia `M1-E01`:** no se re-ejecutó el benchmark ni se alteraron
 `results.jsonl`, `warmups.jsonl`, `fingerprint.json`, `quality_summary.json`, los 18
@@ -149,18 +153,35 @@ en este repositorio (la estructura real separa `tests/unit/` y `tests/contract/`
 
 ---
 
-## 4. Bloque reservado: re-verificación M1-T5 y cierre/aprobación de M1
+## 4. Re-verificación independiente M1-T5 y aprobación técnica condicionada
 
-> **PENDIENTE — sin cumplimentar.** Este bloque se reserva para la re-verificación
-> independiente **M1-T5** por **GLM 5.3 Flash** (`nan/glm5.3-flash`) y para la
-> aprobación técnica/formal de Orchestrator (Neon) y Javier.
+- **Auditor:** **GLM 5.3 Flash** (`nan/glm5.3-flash`, OpenCode / NaN,
+  `variant: "high"`, modo solo lectura estricto, sin subagentes).
+- **Objeto verificado:** rama `m1/cpu-prototype`, rango `fbf0f7b..3d9f2b1`
+  (4 commits: `0bb36db`, `d71953e`, `92984f0`, `3d9f2b1`).
+- **Fecha:** 2026-12-18.
+- **Veredicto M1-T5:** **`PASS`** (`0` hallazgos abiertos; `5/5` remediaciones
+  `M1-F01`..`M1-F05` `VERIFIED`; `m1-audit.md`, integridad `M1-E01` y
+  regresiones/higiene `VERIFIED`).
 
-- **M1-T5 (GLM 5.3 Flash):** pendiente de ejecución tras `M1-T4`. Deberá verificar
-  `M1-F01`..`M1-F05` (`VERIFIED`/observaciones), ausencia de regresiones (tests,
-  lint, tipado, JSON/JSONC, enlaces, higiene Git), integridad de `M1-E01` y estado
-  honesto de `M1-AC-10`/`M1-AC-11`.
-- **M1-AC-10:** `pendiente_escucha_humana` (hoja y pack ciego intactos).
-- **M1-AC-11:** umbral `600 MB` sin cambios; `VmHWM` 6L `631,32 MB` frente a RSS
-  estable `506,00 MB`; decisión del propietario pendiente.
-- **Aprobación técnica final:** Orchestrator (Neon), pendiente.
-- **Cierre formal de M1:** Javier, pendiente; **M1 ABIERTO**.
+| Ítem | Estado M1-T5 | Evidencia verificada por GLM 5.3 Flash |
+|---|---|---|
+| `M1-F01` (`12/12` vs `11/12`) | `VERIFIED` | [`m1_report.md`](../benchmarks/m1/m1_report.md) §6 y [`report_m1.py`](../../tools/bench/report_m1.py) precisan `12/12` bajo `0.1` (`M1-E01` WAVs y hoja ciega) frente a `11/12` bajo `0.1.1` únicamente por `P07_TECH_NET_VER` / regla `paths`. |
+| `M1-F02` (URLs en `text_norm`) | `VERIFIED` | [`rules.py`](../../src/voxforge/text_norm/rules.py) preserva `URL_RE = https?://[^\s]+` intactas con puertos, query, fragment y mayúsculas sin afectar fechas, unidades SI, rutas POSIX ni siglas; tests nuevos en [`test_text_norm.py`](../../tests/unit/test_text_norm.py). |
+| `M1-F03` (instantánea §4) | `VERIFIED` | `m1_report.md` §4 etiqueta `archivos rastreados al cierre del run M1-E01=65; binarios=[]; rutas ignoradas rastreadas=[]`. |
+| `M1-F04` (gobernanza) | `VERIFIED` | [`AGENTS.md`](../../AGENTS.md) §2 registra GLM 5.3 Flash (`nan/glm5.3-flash`) y la directiva 2026-12-18 (conservando el histórico M0); informe, plan M1 y estado mantienen M1 abierto y alineado. |
+| `m1-audit.md` | `VERIFIED` | Registro íntegro de `M1-T3a`, `M1-T3` (`PASS_WITH_MINOR_NOTES`), `M1-T4` y bloque reservado intacto antes de cerrarse `M1-T5`. |
+| `M1-F05` (IPv6 loopback) | `VERIFIED` | [`app.py`](../../src/voxforge/api/app.py) deriva `http://[::1]:<puerto>` desde scope/`cfg.host` sin leer `Host`; [`rust_pocket.py`](../../src/voxforge/engines/rust_pocket.py) acepta `[::1]` y rechaza hosts externos, traversal, credenciales, query, fragment, HTTPS y subrutas; tests en [`test_speech_api.py`](../../tests/contract/test_speech_api.py) y [`test_rust_pocket_contract.py`](../../tests/contract/test_rust_pocket_contract.py). |
+| Integridad `M1-E01` | `VERIFIED` | `git diff fbf0f7b..3d9f2b1 -- docs/benchmarks/m1/M1-E01/ docs/benchmarks/m1/human_listening_sheet.md` vacío; `M1-AC-10` en `pendiente_escucha_humana` y `M1-AC-11` con umbral `600 MB` sin cambios. |
+| Regresiones / higiene | `VERIFIED` | `pytest -m "not integration" -q`: **224 passed** (`224/232` recogidos, `8` integración deseleccionados); `ruff check` + `ruff format --check` (`40` ficheros); `mypy src/voxforge` (`21` ficheros, 0 errores); `0` enlaces rotos; JSON/JSONC válidos; `0` UUID raíz; `0` binarios en `82` ficheros rastreados; `main` intacto en `a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`; `git status` limpio. |
+
+- **Observaciones informativas no bloqueantes (GLM 5.3 Flash):**
+  - El campo de metadatos `chunks` en `NormalizationResult` divide las URLs por los puntos (`"https://example."` / `"com/ruta/x"`), lo que no afecta a la síntesis porque [`service.py`](../../src/voxforge/synthesis/service.py) consume `normalized.normalized_text` (que preserva la URL íntegra).
+  - Los marcadores temporales privados `\x00` + PUA usados al proteger URLs son aceptables para M1 (solo colisionarían si la entrada incluyera esos códigos privados).
+
+### 4.1. Aprobación técnica condicionada — Orchestrator (Neon) (2026-12-18)
+
+- **Resolución técnica:** todas las puertas técnicas, de seguridad, reproducibilidad y auditoría independiente de M1 (`M1-T1`..`M1-T5`) quedan **técnicamente aprobadas por Orchestrator (Neon)** sobre `m1/cpu-prototype` (`M1-AC-01`..`AC-09`, `M1-AC-12`, y verificación objetiva/ASR de `M1-AC-06` y FP32 vs Q8_0).
+- **Condición abierta (`M1-AC-10`):** `pendiente_escucha_humana` — escucha ciega de `artifacts/m1/listening_pack/SAMPLE_01.wav`..`SAMPLE_18.wav` con hoja [`human_listening_sheet.md`](../benchmarks/m1/human_listening_sheet.md) intacta.
+- **Condición abierta (`M1-AC-11`):** decisión del propietario sobre el perfil eco Spanish 6L Q8_0 (`VmHWM` pico transitorio de cuantización `631,32 MB` > `600 MB`, frente a RSS estable máximo `506,00 MB`; el resto del presupuesto —24L Q8 `1748,31 MB ≤ 2048 MB`, API `83,21 MB < 200 MB`, `MemAvailable` mín `2821,4 MB ≥ 1024 MB`— cumple).
+- **Cierre formal de M1 y apertura de M2:** Javier, pendiente; **M1 permanece ABIERTO**.
