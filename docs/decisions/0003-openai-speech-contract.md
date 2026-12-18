@@ -4,7 +4,7 @@
 - **Fecha:** 2026-12-18
 - **Decisores:** propietario del proyecto (Javier) y Orchestrator (Neon); auditoría M0-T4/M0-T6 por Gemini 4 Carbon
 - **Relacionado:** `docs/architecture.md` §9, `docs/open_questions.md` (Q-006),
-  `docs/validation.md`, ADR 0004; patrón de `docs/adr/0005-openai-compatibility.md` de Voxmancer
+  `docs/validation.md`, ADR 0004, [ADR 0005](0005-m1-approval-baseline-and-m2-authorization.md); patrón de `docs/adr/0005-openai-compatibility.md` de Voxmancer
 
 ## Contexto
 
@@ -114,3 +114,9 @@ transcripción con HTTP 422 y pruebas de contrato; Voxforge adopta el mismo crit
   Rust real en M1.
 - `openapi.json` documenta parámetros, códigos y esquema de error.
 - `docs/architecture.md` y README reflejan las diferencias con OpenAI.
+
+## Actualización tras cierre de M1 (ADR 0005, 2026-12-18)
+
+M1 validó en código y tests de integración reales el contrato estricto HTTP 422, streaming con retención de cabeceras hasta el primer byte PCM (`byte > 44` en WAV / `byte > 0` en `pcm`), timeout de drenaje ante lector lento liberando el mutex del worker, cancelación (`0,032 s`), métricas Prometheus ante fallos tras `200 OK`, rechazo *fail-closed* de `serve` fuera de loopback sin autenticación y blindaje frente a SSRF por cabecera `Host` en IPv4 (`127.0.0.1`) e IPv6 (`[::1]`).
+
+Con la apertura de **M2** ([ADR 0005](0005-m1-approval-baseline-and-m2-authorization.md)), el contrato `POST /v1/audio/speech` se consolida con: verificación real frente al SDK oficial de OpenAI y **LiteLLM** ejecutable en loopback, publicación de `openapi.json` y guía de integración que documente el subconjunto soportado, diferencias (p. ej. 422) y limitaciones sin declarar compatibilidad total falsa, integración con cola persistente SQLite/WAL, almacenamiento TTL y autenticación Argon2id con scopes.

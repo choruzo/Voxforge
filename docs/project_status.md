@@ -1,44 +1,25 @@
 # Estado del proyecto
 
 **Última actualización:** 2026-12-18
-**Hito activo:** **M1 — Prototipo CPU de síntesis castellana** (autorizado el 2026-12-18).
+**Hito activo:** **M2 — Normalización v1, backend modular y contrato OpenAI** (autorizado el 2026-12-18 en [ADR 0005](decisions/0005-m1-approval-baseline-and-m2-authorization.md)).
 **Estado de M0:** **CERRADO Y APROBADO (2026-12-18; ver
-[ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md)).** M0-T1..M0-T6
-completadas (`M0-T4 PASS_WITH_MINOR_NOTES`, `M0-T5` remediación F-01..F-09,
-`M0-T6 PASS`), aprobación técnica de Neon concedida y resolución formal de
-`Q-001`..`Q-008` por Javier con 8 directivas adicionales (`LICENSE` Apache-2.0, ADRs
-`0001`..`0004` en estado `Aceptado`). Resultados M0 clasificados como exploratorios.
-**M1-T1:** implementación base, manifiestos/instalador verificable, `text_norm`
-desacoplado, adaptador Rust, API/CLI y tests unitarios/de contrato **completados y
-en verde**; pendiente de revisión/auditoría. **M1-T2:** tests de integración reales,
-corpus de 12 frases, benchmark reproducible `M1-E01` (`run_id`
-`2026-12-18T13-43-40Z`), evaluación auxiliar Voxmancer/acústica y pack de escucha
-ciega **ejecutados**. **M1-T3a:** correcciones de seguridad (SSRF por `Host`,
-fail-closed fuera de loopback, `trust_env=False`), integridad de artefactos
-(copias sin hardlink, descarga solo HTTPS con límite), `text_norm` 0.1.1 (enteros
-`≥ 10^9` sin excepción y rutas POSIX) y metodología de scoring no circular/simétrica
-**aplicadas**; `quality_summary.json` y `m1_report.md` regenerados desde la caché ASR
-de 212 transcripciones sin alterar WAV, `results.jsonl`, `warmups.jsonl` ni
-`fingerprint.json`. **M1-T3:** auditoría independiente ejecutada por **GLM 5.3 Flash
-(`nan/glm5.3-flash`, `variant: "xhigh"`)** sobre `fbf0f7b` con veredicto
-**`PASS_WITH_MINOR_NOTES`** (`0 CRITICAL/HIGH/MEDIUM`, `5 LOW` `M1-F01`..`M1-F05` e
-informativo `M1-F06`); **M1-T4:** remediación de los 5 LOW aplicada sin re-ejecutar el
-benchmark ni alterar `results.jsonl`, `warmups.jsonl`, `fingerprint.json`,
-`quality_summary.json` ni los WAV/clave ciega de `artifacts/m1/`; **M1-T5:**
-re-verificación independiente por **GLM 5.3 Flash** sobre `3d9f2b1` con veredicto
-**`PASS`** (`5/5` hallazgos LOW `VERIFIED`, `0` abiertos, `0` regresiones);
-aprobación técnica condicionada de Orchestrator (Neon) registrada.
-`M1-AC-10` sigue `pendiente_escucha_humana`, `M1-AC-11` mantiene el umbral `600 MB`
-sin cambios y **M1 sigue abierto y no cerrado** únicamente a la espera de escucha
-humana, decisión del propietario sobre `M1-AC-11` y cierre formal / autorización de M2
-por Javier (ver
-[3.3](#33-m1-t2--integración-real-benchmark-y-evaluación-2026-12-18),
-[3.4](#34-m1-t3a--correcciones-de-seguridad-robustez-text_norm-y-scoring-2026-12-18),
-[3.5](#35-m1-t3-auditoría-independiente-y-m1-t4-remediación-2026-12-18) y
-[reviews/m1-audit.md](reviews/m1-audit.md)).
+[ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md)).** Resultados M0 clasificados como exploratorios.
+**Estado de M1:** **CERRADO Y APROBADO (2026-12-18; ver
+[ADR 0005](decisions/0005-m1-approval-baseline-and-m2-authorization.md) e
+[informe de cierre M1](milestones/m1-closure-report.md)).** Completadas `M1-T1`,
+`M1-T2` (`M1-E01` `2026-12-18T13-43-40Z`), `M1-T3a`, auditoría independiente `M1-T3`
+(GLM 5.3 Flash, `PASS_WITH_MINOR_NOTES`), remediación `M1-T4` y re-verificación
+independiente `M1-T5` (GLM 5.3 Flash, **`PASS`** sobre `3d9f2b1`), aprobación
+técnica de Orchestrator (Neon) y cierre formal del Product Owner (Javier) resolviendo
+`M1-AC-10` (aprobación cualitativa tras escucha, sin puntuaciones/MOS inventados) y
+`M1-AC-11` (combinación B+C: `VmHWM` arranque `≤ 700 MB`, RSS estable `≤ 600 MB`,
+objetivo M3 `≤ 600 MB` + 7 ejes de investigación). Los resultados `M1-E01` quedan
+fijados como la **primera línea base reproducible de Voxforge** (con sus evidencias
+brutas preservadas sin modificación; ver [3.6](#36-cierre-formal-de-m1-y-línea-base-reproducible-m1-e01-2026-12-18)
+y [reviews/m1-audit.md](reviews/m1-audit.md)).
 
-**Rama de trabajo activa:** `m1/cpu-prototype` (creada desde el estado final aceptado
-de `m0/research-architecture`). `main` intacto en
+**Rama de trabajo activa:** `m2/text-norm-and-api` (creada tras el cierre formal de M1
+en `m1/cpu-prototype`). `main` intacto en
 `a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`; sin `git push`, sin merge, sin tags ni
 releases hasta autorización explícita.
 
@@ -412,6 +393,21 @@ sin puntuaciones inventadas), `M1-AC-11` mantiene el umbral `600 MB` sin cambios
 Flash; la aprobación técnica final y el cierre de M1 corresponden a Orchestrator
 (Neon) y al propietario (Javier).
 
+### 3.6. Cierre formal de M1 y línea base reproducible M1-E01 (2026-12-18)
+
+**Estado:** **M1 CERRADO Y APROBADO (`ADR 0005`).** `M1-T5` (GLM 5.3 Flash, `variant: "high"`, sobre `3d9f2b1`) devolvió **`PASS`** (`5/5` `M1-F01`..`M1-F05` `VERIFIED`, `0` hallazgos abiertos, `224` tests unit/contrato en verde, `0` regresiones); Orchestrator (Neon) otorgó la aprobación técnica y Javier cerró formalmente M1 resolviendo `M1-AC-10` (aprobación cualitativa sin puntuaciones/MOS inventados; nuevas escuchas obligatorias ante cambios futuros) y `M1-AC-11` (combinación B+C: `VmHWM` arranque `≤ 700 MB`, RSS estable `≤ 600 MB`, objetivo M3 `VmHWM ≤ 600 MB` + 7 ejes de investigación).
+
+Línea base oficial preservada para control de regresión en M2+:
+
+| Modelo | Wall RTF | TTFA | RSS pico (`VmHWM`) | Nota adicional |
+|---|---:|---:|---:|---|
+| Castilian 24L Q8_0 | `0,3435` | `261 ms` | `1748,3 MB` | TTFA p95 `419 ms`; `internal_rtf` `0,3455` (`2,89x`) |
+| Castilian 24L FP32 | `0,8477` | `337 ms` | `2579,1 MB` | Q8_0 vs FP32 ΔWER ortográfica `0,0053`; `0` clips |
+| Spanish 6L Q8_0 | `0,1488` | `95 ms` | `631,3 MB` | RSS estable máx `506,0 MB`; Eco M1-AC-11 |
+| Python FP32 (aux.) | `1,1463` | `784 ms` | `2933,6 MB` | Referencia experimental auxiliar (1 hilo Torch) |
+
+API RSS máx: `83,2 MB` (`83,21 MB`); `P02_S_TECH` WER ortográfica `0,7400` (`text_norm OFF`) → `0,1600` (`text_norm ON`). Registro completo en [milestones/m1-closure-report.md](milestones/m1-closure-report.md) y [decisions/0005-m1-approval-baseline-and-m2-authorization.md](decisions/0005-m1-approval-baseline-and-m2-authorization.md).
+
 ## 4. Resumen cuantitativo de las sondas M0
 
 Son **sondas desechables** (`n = 1` por config/frase, 2 frases, un host), no
@@ -538,15 +534,18 @@ propietario el 2026-12-18. Ver detalle completo en
    [`docs/benchmarks/m1/human_listening_sheet.md`](benchmarks/m1/human_listening_sheet.md)
    escuchando `artifacts/m1/listening_pack/SAMPLE_01.wav`..`SAMPLE_18.wav` sin leer
    `artifacts/m1/listening_pack/blind_key.json` hasta terminar.
-5. **M1-T5 (`PASS`) y cierre formal pendiente:** `M1-T3` (GLM 5.3 Flash,
-   `PASS_WITH_MINOR_NOTES`), `M1-T4` (remediación de los 5 LOW) y `M1-T5`
-   (re-verificación independiente por **GLM 5.3 Flash** sobre `3d9f2b1` con
-   veredicto **`PASS`** y `0` hallazgos abiertos) están **completados**; la
-   aprobación técnica condicionada de Orchestrator (Neon) queda registrada en
-   [reviews/m1-audit.md](reviews/m1-audit.md) §4.1. M1 permanece abierto únicamente a
-   la espera de `M1-AC-10` (escucha humana), la decisión del propietario sobre
-   `M1-AC-11` (`VmHWM` 6L `631,32 MB` vs RSS estable `506,00 MB`, umbral `600 MB`
-   sin cambios) y el cierre formal de M1 / autorización de M2 por Javier.
+5. **M1 — CERRADO Y APROBADO (2026-12-18):** `M1-T1`..`M1-T5` (`PASS` por GLM 5.3
+   Flash), aprobación técnica de Neon y cierre formal de Javier ([ADR 0005](decisions/0005-m1-approval-baseline-and-m2-authorization.md),
+   [m1-closure-report.md](milestones/m1-closure-report.md)); línea base `M1-E01`
+   preservada sin modificar evidencias brutas.
+6. **M2 — EN CURSO (`m2/text-norm-and-api`):** planificar e iniciar de forma autónoma
+   el ciclo completo de M2 (`M2-T1` `text_norm` v1 con 16 categorías + corpus `dev`/`eval`
+   en 10 dominios, `M2-T2` consolidación API/SDK OpenAI/LiteLLM/storage/jobs/auth,
+   `M2-T3` evaluación no circular + benchmark latencia/RSS + regresión vs `M1-E01`,
+   `M2-T4` auditoría GLM 5.3 Flash, `M2-T5` remediación, `M2-T6` re-verificación `PASS`).
+7. **M3 (programado):** investigación comparada contra `M1-E01` de GGUF precuantizados,
+   cuantización offline, eliminación/reducción de copias temporales, carga `mmap`,
+   Q4/Q5/Q6/Q8, precisiones mixtas por capa y reducción de RAM (`VmHWM ≤ 600 MB` eco).
 
 ## 8. Mapa de documentación viva
 
@@ -563,18 +562,21 @@ propietario el 2026-12-18. Ver detalle completo en
 - [decisions/0001-initial-architecture-and-scope.md](decisions/0001-initial-architecture-and-scope.md),
   [decisions/0002-primary-tts-candidate-and-runtimes.md](decisions/0002-primary-tts-candidate-and-runtimes.md),
   [decisions/0003-openai-speech-contract.md](decisions/0003-openai-speech-contract.md),
-  [decisions/0004-m0-approval-and-m1-authorization.md](decisions/0004-m0-approval-and-m1-authorization.md)
+  [decisions/0004-m0-approval-and-m1-authorization.md](decisions/0004-m0-approval-and-m1-authorization.md),
+  [decisions/0005-m1-approval-baseline-and-m2-authorization.md](decisions/0005-m1-approval-baseline-and-m2-authorization.md)
   — ADRs aceptados.
 - [open_questions.md](open_questions.md) — Q-001..Q-008.
 - [roadmap.md](roadmap.md) — M0–M10.
 - [milestones/m0-research-and-architecture.md](milestones/m0-research-and-architecture.md),
-  [milestones/m1-cpu-prototype-plan.md](milestones/m1-cpu-prototype-plan.md) —
-  hitos M0 y M1.
+  [milestones/m1-cpu-prototype-plan.md](milestones/m1-cpu-prototype-plan.md),
+  [milestones/m1-closure-report.md](milestones/m1-closure-report.md) —
+  hitos M0 y M1 (cerrados y aprobados).
 - [benchmarks/m0/m0_probe_report.md](benchmarks/m0/m0_probe_report.md) — informe de
   sondas M0.
+- [benchmarks/m1/m1_report.md](benchmarks/m1/m1_report.md) — informe reproducible
+  `M1-E01` (primera línea base oficial).
 - [reviews/m0-audit.md](reviews/m0-audit.md) — auditoría M0-T4, remediación M0-T5,
   re-verificación M0-T6 (`PASS`) y aprobación técnica de Neon.
-- [reviews/m1-audit.md](reviews/m1-audit.md) — revisión M1-T3a, auditoría
-  independiente M1-T3 (`PASS_WITH_MINOR_NOTES` por GLM 5.3 Flash), trazabilidad de
-  remediación M1-T4, re-verificación independiente M1-T5 (`PASS` por GLM 5.3 Flash) y
-  aprobación técnica condicionada de Orchestrator (Neon).
+- [reviews/m1-audit.md](reviews/m1-audit.md) — revisión M1-T3a, auditoría M1-T3,
+  remediación M1-T4, re-verificación M1-T5 (`PASS` por GLM 5.3 Flash), aprobación
+  técnica de Neon y cierre formal de Javier.

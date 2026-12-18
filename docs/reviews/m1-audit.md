@@ -8,16 +8,15 @@ independiente `PASS`) y aprobación técnica condicionada de Orchestrator (Neon)
 **Rama de trabajo:** `m1/cpu-prototype` (`main` intacto en
 `a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`; solo commits locales, sin `git push`,
 merge, tags ni reescritura de historia).
-**Estado de M1:** **ABIERTO / NO CERRADO.** La re-verificación independiente
-**M1-T5** (`GLM 5.3 Flash`, `nan/glm5.3-flash`, `variant: "high"`, sobre `3d9f2b1`)
-devolvió **`PASS`** (`5/5` remediaciones `M1-F01`..`M1-F05` `VERIFIED`, `0`
-hallazgos abiertos, `0` regresiones), y **Orchestrator (Neon)** concede la
-**aprobación técnica condicionada** de la parte automatizada y auditada
-(`M1-AC-01`..`AC-09`, `M1-AC-12`). M1 permanece abierto únicamente a la espera de:
-(a) escucha humana ciega **`M1-AC-10`** (`pendiente_escucha_humana`), (b) decisión
-del propietario sobre **`M1-AC-11`** (`VmHWM` 6L `631,32 MB` vs RSS estable
-`506,00 MB`, umbral `600 MB` sin cambios) y (c) cierre formal de M1 y autorización
-de M2 por Javier.
+**Estado de M1:** **CERRADO Y APROBADO (2026-12-18; ver
+[ADR 0005](../decisions/0005-m1-approval-baseline-and-m2-authorization.md)).** La
+re-verificación independiente **M1-T5** (`GLM 5.3 Flash`, `nan/glm5.3-flash`,
+`variant: "high"`, sobre `3d9f2b1`) devolvió **`PASS`** (`5/5` remediaciones
+`M1-F01`..`M1-F05` `VERIFIED`, `0` hallazgos abiertos, `0` regresiones),
+Orchestrator (Neon) otorgó la aprobación técnica y el Product Owner (Javier) cerró
+formalmente M1 resolviendo `M1-AC-10` (aprobación cualitativa) y `M1-AC-11`
+(combinación B+C), estableciendo `M1-E01` como primera línea base reproducible y
+autorizando el inicio inmediato de **M2** en `m2/text-norm-and-api`.
 
 **Integridad de la evidencia `M1-E01`:** no se re-ejecutó el benchmark ni se alteraron
 `results.jsonl`, `warmups.jsonl`, `fingerprint.json`, `quality_summary.json`, los 18
@@ -184,4 +183,25 @@ en este repositorio (la estructura real separa `tests/unit/` y `tests/contract/`
 - **Resolución técnica:** todas las puertas técnicas, de seguridad, reproducibilidad y auditoría independiente de M1 (`M1-T1`..`M1-T5`) quedan **técnicamente aprobadas por Orchestrator (Neon)** sobre `m1/cpu-prototype` (`M1-AC-01`..`AC-09`, `M1-AC-12`, y verificación objetiva/ASR de `M1-AC-06` y FP32 vs Q8_0).
 - **Condición abierta (`M1-AC-10`):** `pendiente_escucha_humana` — escucha ciega de `artifacts/m1/listening_pack/SAMPLE_01.wav`..`SAMPLE_18.wav` con hoja [`human_listening_sheet.md`](../benchmarks/m1/human_listening_sheet.md) intacta.
 - **Condición abierta (`M1-AC-11`):** decisión del propietario sobre el perfil eco Spanish 6L Q8_0 (`VmHWM` pico transitorio de cuantización `631,32 MB` > `600 MB`, frente a RSS estable máximo `506,00 MB`; el resto del presupuesto —24L Q8 `1748,31 MB ≤ 2048 MB`, API `83,21 MB < 200 MB`, `MemAvailable` mín `2821,4 MB ≥ 1024 MB`— cumple).
-- **Cierre formal de M1 y apertura de M2:** Javier, pendiente; **M1 permanece ABIERTO**.
+- **Cierre formal de M1 y apertura de M2:** ejecutado por Javier el 2026-12-18 (ver §4.2 y [ADR 0005](../decisions/0005-m1-approval-baseline-and-m2-authorization.md)).
+
+### 4.2. Cierre formal del Product Owner (Javier, 2026-12-18)
+
+- **Aceptación general:** aceptados la aprobación técnica de M1, los resultados
+  experimentales reproducibles `M1-E01` y el veredicto **`PASS`** de `M1-T5` (GLM 5.3
+  Flash).
+- **`M1-AC-10`:** cerrado mediante **aprobación cualitativa del Product Owner** tras
+  escuchar las muestras proporcionadas; sin inventar puntuaciones individuales, MOS ni
+  preferencias. Se conservan muestras, hoja ciega y `blind_key.json` como evidencias
+  experimentales; nuevas evaluaciones auditivas serán obligatorias ante cambios
+  significativos en modelos, cuantizaciones, normalización o runtime.
+- **`M1-AC-11` (combinación B + C):** conservando el criterio original (`≤ 600 MB`), la
+  desviación (`VmHWM` `631,32 MB` al cuantizar en carga frente a `506,00 MB` RSS
+  estable), se fija límite provisional `VmHWM ≤ 700 MB` al arranque, RSS estable
+  `≤ 600 MB` y objetivo de optimización en **M3** `VmHWM ≤ 600 MB` (investigando GGUF
+  precuantizados, cuantización offline, reducción de copias temporales, `mmap`,
+  cuantizaciones Q4/Q5/Q6/Q8, precisiones mixtas por capa/componente y consumo RAM en
+  arranque e inferencia frente a `M1-E01`). No se relajan otros criterios.
+- **Autorización de M2 y línea base:** M1 **CERRADO Y APROBADO**; rama
+  `m2/text-norm-and-api` autorizada desde el estado aceptado de M1; `main`, `push`,
+  `merge`, tags y releases restringidos.

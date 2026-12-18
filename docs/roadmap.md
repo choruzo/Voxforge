@@ -1,18 +1,18 @@
 # Roadmap M0–M10
 
-Estado: **M0 cerrado y aprobado (`ADR 0004`, 2026-12-18); M1 autorizado y en curso en
-`m1/cpu-prototype`.** Los hitos se cierran con evidencias, no con fechas. Un hito no se
-abre hasta que el anterior está auditado y aprobado. Cada hito incluye las 10 secciones
-obligatorias de la Constitución §7: Objetivo, Alcance, Exclusiones, Dependencias,
-Entregables, Criterios de aceptación verificables, Plan de pruebas, Riesgos, Evidencias
-requeridas y Condiciones de cierre.
+Estado: **M0 cerrado (`ADR 0004`) y M1 cerrado y aprobado (`ADR 0005`, 2026-12-18);
+M2 autorizado y en curso en `m2/text-norm-and-api`.** Los hitos se cierran con
+evidencias, no con fechas. Un hito no se abre hasta que el anterior está auditado y
+aprobado. Cada hito incluye las 10 secciones obligatorias de la Constitución §7:
+Objetivo, Alcance, Exclusiones, Dependencias, Entregables, Criterios de aceptación
+verificables, Plan de pruebas, Riesgos, Evidencias requeridas y Condiciones de cierre.
 
 | Hito | Tema | Estado / Salida principal |
 |---|---|---|
 | **M0** | Investigación, viabilidad, arquitectura y planificación | **Cerrado y aprobado (`ADR 0004`)**: documentación viva, sondas exploratorias, ADRs, Q-001..Q-008 |
-| **M1** | Prototipo CPU de síntesis castellana | **En curso (`m1/cpu-prototype`)**: Rust Pocket TTS Q8_0 + `text_norm` + comparativa FP32 vs Q8_0 + benchmark |
-| M2 | Backend modular, API y contrato OpenAI | Monolito modular, cola/storage, auth, `/v1/audio/speech`, tests de contrato |
-| M3 | Cuantización alternativa (GGUF/ONNX) y `text_norm` v1 | Informe de conversión castilian GGUF/ONNX y normalizador español completo |
+| **M1** | Prototipo CPU de síntesis castellana | **Cerrado y aprobado (`ADR 0005`)**: Rust Q8_0 vs FP32, línea base `M1-E01`, `M1-T5 PASS` (GLM 5.3 Flash), PO `M1-AC-10`/`AC-11` |
+| **M2** | `text_norm` v1, backend modular y contrato OpenAI/LiteLLM | **En curso (`m2/text-norm-and-api`)**: `text_norm` v1 (16 categorías), corpus dev/eval 10 dominios, `/v1/audio/speech` + SDK/LiteLLM, `jobs`/`storage`/`auth` |
+| M3 | Cuantización alternativa (GGUF/ONNX) y optimización de memoria (`≤ 600 MB` eco) | GGUF precuantizados, cuantización offline, `mmap`, Q4/Q5/Q6/Q8, precisiones mixtas, reducción copias/RAM frente a `M1-E01` |
 | M4 | Observabilidad, rendimiento y perfiles CPU | `/metrics`, dashboard, perfiles, concurrencia, soak, energía `null` |
 | M5 | Interfaz web local y reproducción streaming | UI local de texto/voz/streaming con cancelación y accesibilidad |
 | M6 | Catálogo ampliado y clonación consentida opt-in | Consentimiento, trazabilidad, retención y borrado de voces |
@@ -100,7 +100,10 @@ implementador.**
 
 ---
 
-## M1 — Prototipo CPU de síntesis castellana
+## M1 — Prototipo CPU de síntesis castellana (CERRADO)
+
+> **Estado: Cerrado y aprobado (2026-12-18; ver [ADR 0005](decisions/0005-m1-approval-baseline-and-m2-authorization.md) e [informe de cierre M1](milestones/m1-closure-report.md)).**
+> Re-verificación independiente `M1-T5` (GLM 5.3 Flash): **`PASS`**; `M1-AC-10` cerrado por aprobación cualitativa del Product Owner (sin puntuaciones inventadas); `M1-AC-11` cerrado con resolución B+C (`VmHWM` arranque `≤ 700 MB`, RSS estable `≤ 600 MB`, objetivo M3 `≤ 600 MB`). Línea base reproducible oficial: `M1-E01` ([m1_report.md](benchmarks/m1/m1_report.md)).
 
 ### 1. Objetivo
 Demostrar con mediciones propias que Voxforge puede sintetizar español peninsular de
@@ -161,24 +164,36 @@ revisión adversarial/QA y aprobación.
 
 ### 10. Condiciones de cierre
 Todos los AC obligatorios M1-AC-01..AC-12 verificados con evidencia, sin secretos ni
-binarios en Git, presupuesto de memoria respetado, informe revisado por Gemini 4
-Carbon y aprobación de Neon.
+binarios en Git, presupuesto de memoria respetado/resuelto (`ADR 0005`), auditoría y
+re-verificación independiente (`GLM 5.3 Flash`, `M1-T5 PASS`), aprobación técnica de
+Neon y cierre formal del Product Owner ([m1-closure-report.md](milestones/m1-closure-report.md)).
 
 ---
 
-## M2 — Backend modular, API y contrato OpenAI
+## M2 — Normalización v1, backend modular y contrato OpenAI (EN CURSO)
+
+> **Estado: Autorizado y en curso en `m2/text-norm-and-api` (2026-12-18; ver [ADR 0005](decisions/0005-m1-approval-baseline-and-m2-authorization.md)).**
 
 ### 1. Objetivo
-Construir el backend local de Voxforge: monolito modular completo, cola persistente,
-almacenamiento, auth, contrato estricto `POST /v1/audio/speech` y observabilidad base,
-sin UI ni distribución.
+Construir y consolidar la normalización de texto español v1 como componente
+independiente de primera clase y el backend local completo de Voxforge: monolito
+modular con cola persistente, almacenamiento TTL, autenticación Argon2id, contrato
+estricto `POST /v1/audio/speech` verificado con OpenAI SDK y LiteLLM, y preservación
+de la línea base `M1-E01`, sin UI ni distribución.
 
 ### 2. Alcance
-Módulos `api`, `synthesis`, `text_norm`, `voices` (catálogo sin clonación),
-`engines`, `jobs`, `storage`, `observability`; SQLite/WAL + migraciones; API key
-Argon2id con scopes; `/health`, `/ready`, `/metrics`; streaming y cancelación;
-retención de temporales; tests de contrato con cliente `openai` y LiteLLM local;
-`text_norm` v1 con trazabilidad.
+Módulos `api`, `synthesis`, `text_norm` v1 (16 categorías mínimas: cardinales, ordinales,
+decimales/miles, porcentajes, fechas, horas, monedas, unidades, IPv4/IPv6, versiones,
+alfanuméricos, siglas/acrónimos, terminología IT, nombres comerciales/hardware,
+bilingüe es-en, puntuación/pausas, diccionarios por capas personalizables, abreviaturas
+contextuales, casos ambiguos seguros, cero LLMs/red), `voices` (catálogo sin
+clonación), `engines`, `jobs` (SQLite/WAL + migraciones), `storage` (TTL y límites),
+`auth` (API key Argon2id con scopes `read`/`write`/`admin`, loopback sin auth /
+no-loopback fail-closed), `observability`; `/health`, `/ready`, `/metrics`,
+`/v1/models`, `/api/v1/*`; corpus `dev` y `eval` separados en 10 dominios + evaluación
+no circular con Voxmancer + latencia/RSS de `text_norm`; tests reales con cliente
+`openai` y LiteLLM; `openapi.json` y guía de integración; pack de escucha ciega para
+escalado humano posterior.
 
 ### 3. Exclusiones
 UI web (M5), clonación de voces (M6), GGUF/ONNX (M3), Docker/release (M7),
@@ -186,30 +201,40 @@ multiusuario/OIDC, Kubernetes, Redis/Celery, formatos MP3/OPUS (salvo ADR poster
 almacenamiento en la nube.
 
 ### 4. Dependencias
-M1 cerrado; Q-006 resuelta; decisiones de auth/retención; dependencias del stack
-(FastAPI, Uvicorn, SQLAlchemy, Alembic, Pydantic, Argon2-cffi, httpx,
-prometheus-client) con licencias revisadas; motor adaptador de M1.
+M1 cerrado (`ADR 0005`); Q-005/Q-006 resueltas; línea base `M1-E01` preservada;
+CrispASR + Cohere Nano Q4_K locales de solo lectura; dependencias del stack (FastAPI,
+Uvicorn, Pydantic, `argon2-cffi`, `httpx`, `prometheus-client`, `openai`, `litellm`
+en verificación) con licencias revisadas; motor adaptador Rust de M1.
 
 ### 5. Entregables
-Código y tests en `src/voxforge/` y `tests/`; migraciones; `openapi.json`; guía de
-integración OpenAI/LiteLLM; documento de arquitectura actualizado; benchmark de API
-(cola/storage/streaming); `docs/benchmarks/m2/*`; CI local de tests.
+Código y tests en `src/voxforge/` y `tests/`; migraciones SQLite/WAL;
+`docs/api/openapi.json`; guía de integración `openai`/LiteLLM; corpus `dev`/`eval` en
+10 dominios y scripts `bench_text_norm`/`run_m2`/`score_m2`/`report_m2`; benchmark y
+evaluación no circular frente a `M1-E01` en `docs/benchmarks/m2/*`; hoja ciega y pack
+de audio en `artifacts/m2/listening_pack/`; auditoría en `docs/reviews/m2-audit.md`;
+`docs/project_status.md` actualizado.
 
 ### 6. Criterios de aceptación verificables
-- API `/v1/audio/speech` cumple todas las filas de ADR 0003 con 422/4xx exactos y
-  tests de contrato con cliente OpenAI y LiteLLM.
+- `text_norm` v1 independiente, determinista, cero LLMs/red, cubriendo las 16
+  categorías y diccionarios por capas sin modificar el motor.
+- Corpus `dev`/`eval` separados en 10 dominios; evaluación `OFF` vs `ON` no circular
+  (WER/CER con Voxmancer + validaciones lingüísticas/acústicas + latencia/RSS).
+- API `/v1/audio/speech` + `/v1/models` cumple ADR 0003/0005 con 422/4xx exactos, sin
+  ignorar parámetros ni declarar compatibilidad total falsa; tests con SDK `openai` y
+  LiteLLM real.
 - `src/voxforge` no importa motores (test de imports).
-- Cola persistente sobrevive reinicio, cancela y limpia temporales; retención TTL
-  verificada.
-- Auth: loopback sin auth permitido; bind no loopback sin auth no arranca; scopes
-  401/403; Argon2 fuera del event loop; sin secretos en logs.
-- `/ready` refleja estado real del worker/voces; `/metrics` sin datos de usuario.
-- Cobertura de tests unitarios/contrato y `ruff`/`mypy`/`pytest` en verde.
+- `jobs` SQLite/WAL sobrevive reinicio y cancela; `storage` limpia temporales por TTL.
+- Auth Argon2id fuera del event loop; scopes 401/403; loopback sin auth permitido;
+  bind no loopback sin auth fail-closed; sin secretos/texto/audio en logs.
+- No regresión verificada frente a línea base `M1-E01`; pack ciego listo; auditoría
+  y re-verificación por `GLM 5.3 Flash` (`PASS`) y `ruff`/`mypy --strict`/`pytest` en
+  verde.
 
 ### 7. Plan de pruebas
-Tests unitarios por módulo; contrato de API con motor falso (streaming, 422, errores);
-LiteLLM local; persistencia/recuperación de cola; cancelación; auth/scopes; retención y
-borrado; observabilidad; benchmark de API con motor real y fingerprint.
+Tests unitarios, golden y adversariales de `text_norm` v1; evaluación no circular en
+`eval` con Voxmancer + latencia/RSS; contrato con SDK `openai` y LiteLLM real;
+persistencia/recuperación SQLite `jobs`; retención `storage`; auth/scopes; tests reales
+con worker Rust; comparativa de no regresión frente a `M1-E01` con fingerprint.
 
 ### 8. Riesgos
 Crecimiento de alcance del monolito; SQLite y concurrencia de escritura; fugas de
@@ -222,23 +247,34 @@ OpenAI/LiteLLM; benchmark API con fingerprint; logs/verificación de no fuga de
 secretos/datos; `docs/project_status.md` actualizado.
 
 ### 10. Condiciones de cierre
-AC verificados, contrato estable documentado, sin GPL en runtime, sin secretos ni
-binarios en Git, revisión QA/adversarial y aprobación de Neon.
+AC verificados, contrato estable documentado, evaluación de `text_norm` v1 verificada
+sin regresión respecto a `M1-E01`, sin GPL en runtime, sin secretos ni binarios en Git,
+auditoría independiente + re-verificación `GLM 5.3 Flash` (`PASS`) y aprobación de
+Neon (escalando evaluación humana al PO cuando proceda por cambios en `text_norm`).
 
 ---
 
-## M3 — Cuantización alternativa (GGUF/ONNX) y `text_norm` v1
+## M3 — Cuantización alternativa (GGUF/ONNX) y optimización de memoria
 
 ### 1. Objetivo
-Evaluar y, si procede, habilitar una ruta GGUF/ONNX para el fine-tune castilian o
-alternativas, y completar `text_norm` como módulo maduro de español peninsular.
+Evaluar rutas de cuantización alternativas (GGUF/ONNX) y ejecutar la investigación de
+optimización de consumo de memoria para intentar reducir `VmHWM` en arranque por
+debajo de `600 MB` en el perfil Eco `Spanish 6L` (`M1-AC-11`, ADR 0005) sin
+regresiones significativas de calidad ni latencia frente a la línea base `M1-E01`.
 
 ### 2. Alcance
-Intento de conversión del fine-tune castilian 24L a GGUF (ServeurpersoCom/pockettts.cpp
-o adaptación de `convert.py`); evaluación opcional de `Serveurperso/pocket-tts-GGUF`
-24L oficial como alternativa; exportación ONNX/sherpa-onnx con tokenizer
-SentencePiece y parche BOS si se aborda; `text_norm` v1 con glosario IT amplio,
-fechas/horas/moneda, *code-switching*, tests golden y evaluación antes/después.
+Agenda obligatoria heredada de `ADR 0004` y `ADR 0005`:
+- Investigación de **pesos GGUF precuantizados** (`ServeurpersoCom/pockettts.cpp`,
+  `Serveurperso/pocket-tts-GGUF` o conversión reproducible de Castilian 24L / Spanish 6L).
+- Evaluación de **cuantización offline** previa al arranque del worker.
+- **Eliminación o reducción de copias temporales** de pesos durante la carga.
+- Carga mediante **`mmap`**, cuando resulte compatible con el runtime/cuantización.
+- Comparativa experimental de cuantizaciones **`Q4`, `Q5`, `Q6` y `Q8`**.
+- Evaluación de **precisiones mixtas** por componente o capa (flow/embeddings/decoder).
+- **Optimización del consumo de RAM en arranque (`VmHWM`) e inferencia sostenida**
+  con objetivo `VmHWM ≤ 600 MB` en perfil Eco (`Spanish 6L`).
+- Exportación ONNX/sherpa-onnx si procede; evolución de diccionario/casos de `text_norm`
+  v1.x detectados tras M2.
 
 ### 3. Exclusiones
 Entrenamiento fine-tuning propio (salvo decisión futura), GPU, UI, clonación M6,
@@ -257,19 +293,23 @@ calidad dual; código de adaptador opcional detrás de `Synthesizer`; `text_norm
 + golden tests + documentación de reglas y glosario.
 
 ### 6. Criterios de aceptación verificables
-- Informe reproducible de conversión GGUF/ONNX con comandos, hashes y resultado
-  (aunque el resultado sea «no viable», documentado con evidencia).
-- Si se adopta un artefacto alternativo: no inferioridad o mejora declarada frente al
-  baseline Rust Q8_0 en RTFx/calidad (con IC/semilla) y sin regresiones de licencia.
-- `text_norm` v1 cubre y testea números/decimales/fechas/horas/moneda/siglas/IT/
-  code-switching/puntuación, con evaluación dual antes/después y ficha de versión.
+- Informe reproducible de conversión y optimización de memoria (GGUF precuantizados,
+  cuantización offline, copias temporales, `mmap`, Q4/Q5/Q6/Q8, precisiones mixtas,
+  RAM en arranque/inferencia) con comandos, hashes y comparación frente a `M1-E01`.
+- Objetivo de memoria para perfil Eco: verificar experimentalmente si `VmHWM ≤ 600 MB`
+  resulta viable sin regresiones significativas frente a `M1-E01` (`631,32 MB`
+  `VmHWM` / `506,00 MB` estable).
+- Cualquier artefacto/cuantización candidata debe validar no inferioridad de calidad
+  (Voxmancer + escucha humana obligatoria ante cambio de modelo/cuantización) y sin
+  regresiones de licencia.
 - Sin binarios en Git; licencias revisadas.
 
 ### 7. Plan de pruebas
-Conversión y ejecución real del artefacto (si existe) con `ffprobe`/RMS; benchmark
-5 repeticiones con fingerprint; battery de 20+ frases técnicas y golden tests de
-`text_norm`; escucha humana de los casos técnicos antes/después; test de import
-aislado del adaptador.
+Conversión/carga y ejecución real con `ffprobe`/RMS y medición continua de `/proc`
+(`VmHWM`/`VmRSS` arranque e inferencia); benchmark `5` repeticiones con fingerprint y
+comparación estadística contra `M1-E01`; evaluación dual con Voxmancer y escucha humana
+obligatoria sobre variantes candidatas (Q4/Q5/Q6/Q8, mixtas, `mmap`/GGUF); test de
+import aislado del adaptador.
 
 ### 8. Riesgos
 Convertir el fine-tune puede no ser mecánicamente trivial (24 capas, BOS, tokenizer,

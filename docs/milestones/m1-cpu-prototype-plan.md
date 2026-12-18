@@ -1,13 +1,12 @@
 # Hito M1 — Plan del prototipo CPU de síntesis castellana
 
-Estado: **EN CURSO — autorizado el 2026-12-18 (ver
-[ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md)); M1-T1, M1-T2,
-M1-T3a, auditoría independiente M1-T3 (GLM 5.3 Flash, `PASS_WITH_MINOR_NOTES`),
-remediación M1-T4 y re-verificación independiente M1-T5 (GLM 5.3 Flash, `PASS` sobre
-`3d9f2b1`) completadas, con aprobación técnica condicionada de Orchestrator (Neon);
-M1 permanece ABIERTO únicamente a la espera de escucha humana `M1-AC-10`, decisión
-del propietario sobre `M1-AC-11` y cierre formal por Javier.** M0 quedó formalmente
-cerrado (`M0-T6 PASS`, `Q-001`..`Q-008` resueltas) y
+Estado: **CERRADO Y APROBADO (2026-12-18; ver
+[ADR 0005](../decisions/0005-m1-approval-baseline-and-m2-authorization.md) y
+[m1-closure-report.md](m1-closure-report.md)) — M1-T1, M1-T2, M1-T3a, auditoría
+independiente M1-T3 (GLM 5.3 Flash, `PASS_WITH_MINOR_NOTES`), remediación M1-T4,
+re-verificación independiente M1-T5 (GLM 5.3 Flash, `PASS` sobre `3d9f2b1`),
+aprobación técnica de Orchestrator (Neon) y cierre formal del Product Owner
+(Javier).** M0 quedó formalmente cerrado (`M0-T6 PASS`, `Q-001`..`Q-008` resueltas) y
 M1 se ejecuta en la rama `m1/cpu-prototype`. Duración orientativa: 5–8 jornadas
 efectivas (estimación, no compromiso). Ver resultados exactos de M1-T2 en
 [§11](#11-estado-de-ejecución-m1-t2-2026-12-18), de M1-T3a en
@@ -350,6 +349,32 @@ Registro completo y tabla `M1-AC-01..M1-AC-12`:
 independiente `M1-T5` (GLM 5.3 Flash sobre `3d9f2b1`) cerró con veredicto **`PASS`**
 (`0` hallazgos abiertos) y Orchestrator (Neon) registró su aprobación técnica
 condicionada en [docs/reviews/m1-audit.md §4.1](../reviews/m1-audit.md#41-aprobación-técnica-condicionada--orchestrator-neon-2026-12-18).
-M1 sigue ABIERTO únicamente a la espera de `M1-AC-10` (`pendiente_escucha_humana`),
-decisión del propietario sobre `M1-AC-11` (`VmHWM` 6L `631,32 MB` vs RSS estable
-`506,00 MB`, umbral `600 MB` sin cambios) y cierre formal de M1 por Javier.
+
+## 14. Cierre formal de M1 y resoluciones del Product Owner (2026-12-18)
+
+El 2026-12-18, el Product Owner (Javier) aceptó la aprobación técnica de M1, la
+línea base reproducible `M1-E01` y el veredicto **`PASS`** de `M1-T5` (GLM 5.3
+Flash), resolviendo formalmente las dos puertas abiertas y cerrando M1
+([ADR 0005](../decisions/0005-m1-approval-baseline-and-m2-authorization.md),
+[informe de cierre M1](m1-closure-report.md)):
+
+- **`M1-AC-10` — Evaluación auditiva humana:** cerrada mediante **aprobación
+  cualitativa del Product Owner** tras escuchar las muestras del pack ciego, sin
+  inventar puntuaciones individuales, MOS ni preferencias. Muestras originales,
+  [`human_listening_sheet.md`](../benchmarks/m1/human_listening_sheet.md) y
+  `blind_key.json` conservados intactos. La evaluación auditiva humana volverá a ser
+  obligatoria ante cambios significativos de modelos, cuantizaciones, normalización o
+  runtime.
+- **`M1-AC-11` — Presupuesto de memoria del perfil Eco (`Spanish 6L Q8_0`,
+  combinación B+C):** se preserva el criterio original (`≤ 600 MB`), la desviación
+  observada (`VmHWM` pico de cuantización en arranque `631,32 MB`) y el RSS estable
+  máximo (`506,00 MB`). Se fija límite provisional de `VmHWM` al arranque **`≤ 700 MB`**,
+  RSS estable **`≤ 600 MB`**, y objetivo de optimización para **M3** **`VmHWM ≤ 600 MB`**
+  (incorporando a M3 GGUF precuantizados, cuantización offline, reducción de copias
+  temporales, `mmap`, cuantizaciones Q4/Q5/Q6/Q8, precisiones mixtas y optimización de
+  RAM en arranque/inferencia frente a `M1-E01`). Ningún otro criterio se relaja.
+- **Línea base `M1-E01` e inicio de M2:** se preservan intactos los artefactos y
+  cifras brutos de `M1-E01` como primera línea base reproducible de Voxforge y se
+  autoriza el inicio inmediato de **M2** en la rama `m2/text-norm-and-api`, manteniendo
+  `main` intacto (`a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`) y las restricciones sobre
+  `push`/`merge`/tags/releases.
