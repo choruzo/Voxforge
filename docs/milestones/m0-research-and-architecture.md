@@ -1,8 +1,10 @@
 # Hito M0 — Investigación, viabilidad, arquitectura y planificación
 
-Estado: **M0-T1, M0-T2 y M0-T3 completadas; M0-T4 (auditoría independiente) pendiente.
-M0 NO está cerrado ni aceptado.** La aprobación corresponde al Orchestrator Neon tras
-la auditoría de Gemini 4 Carbon.
+Estado: **M0-T1, M0-T2, M0-T3, M0-T4 y M0-T5 completadas; M0-T6 (re-verificación)
+pendiente. M0 NO está cerrado ni aceptado.** M0-T4 (auditoría independiente de
+Gemini 4 Carbon) devolvió `PASS_WITH_MINOR_NOTES` y M0-T5 aplicó la remediación de
+F-01..F-09. La aprobación corresponde al Orchestrator Neon tras la re-verificación
+M0-T6.
 
 ## 1. Objetivo
 
@@ -52,7 +54,9 @@ producción:
 | Auditoría M0-T2 | Disponible | Gemini 4 Hydrogen, verificada 2026-12-18 |
 | Voxmancer repo | Solo lectura | `/home/ai/Documentos/Voxmancer` @ `217bc2f4…` |
 | Red / HF / GitHub | Usada solo en M0-T1 para descargas/inspección | Sin token HF; pesos gated fallan 401 |
-| Auditoría M0-T4 | Pendiente | Gemini 4 Carbon (`gemini-4-carbon`) |
+| Auditoría M0-T4 | Completada | Gemini 4 Carbon (`gemini-4-carbon`): `PASS_WITH_MINOR_NOTES` (0 CRITICAL, 0 HIGH, 3 MEDIUM, 6 LOW; F-01..F-09) |
+| Remediación M0-T5 | Completada | DeepSeek V4 Flash (`nan/deepseek-v4-flash`): F-01..F-09 corregidos y trazados en `docs/reviews/m0-audit.md` |
+| Re-verificación M0-T6 | Pendiente | Gemini 4 Carbon (`gemini-4-carbon`) con `thought_level: "medium"` |
 | Aprobación | Pendiente | Orchestrator Neon (`gemini-4-neon`) |
 
 ## 5. Entregables
@@ -69,8 +73,12 @@ producción:
   `docs/milestones/m1-cpu-prototype-plan.md`, `docs/open_questions.md`.
 - [x] Evidencias M0: `docs/benchmarks/m0/{host_fingerprint,probe_results,runtime_compat,voxmancer_probe}.json`
   y `docs/benchmarks/m0/m0_probe_report.md`.
-- [x] Marcador `docs/reviews/.gitkeep` (la auditoría `m0-audit.md` la añade M0-T4).
-- [ ] Auditoría independiente M0-T4 (`docs/reviews/m0-audit.md`).
+- [x] Auditoría independiente M0-T4 (`docs/reviews/m0-audit.md`) con veredicto
+  `PASS_WITH_MINOR_NOTES` y hallazgos F-01..F-09.
+- [x] Remediación M0-T5 de F-01..F-09 y sección de trazabilidad en
+  `docs/reviews/m0-audit.md`; `docs/reviews/.gitkeep` eliminado.
+- [ ] Re-verificación independiente M0-T6 (`thought_level: "medium"`) registrada en
+  el bloque reservado de `docs/reviews/m0-audit.md`.
 - [ ] Aprobación y cierre registrados por Neon.
 
 ## 6. Criterios de aceptación verificables
@@ -83,7 +91,7 @@ producción:
 | M0-AC-04 | Q-001..Q-008 con Contexto, Opciones, Consecuencias, Qué bloquea y Recomendación | `docs/open_questions.md` | Cumplido |
 | M0-AC-05 | Roadmap M0–M10 con las 10 secciones obligatorias en cada hito | `docs/roadmap.md` | Cumplido |
 | M0-AC-06 | Plan M1 con AC ejecutables (M1-AC-01..AC-12) alineados a Rust `--quantize`, `text_norm`, CLI/servicio, benchmark y Voxmancer | `docs/milestones/m1-cpu-prototype-plan.md` | Cumplido |
-| M0-AC-07 | Auditoría independiente M0-T4 y aprobación registradas | `docs/reviews/m0-audit.md`, `docs/project_status.md` | **Pendiente** |
+| M0-AC-07 | Auditoría independiente M0-T4, remediación M0-T5, re-verificación M0-T6 y aprobación registradas | `docs/reviews/m0-audit.md`, `docs/project_status.md` | **Parcial**: M0-T4/M0-T5 hechos; M0-T6 y aprobación pendientes |
 
 ## 7. Plan de pruebas
 
@@ -100,6 +108,11 @@ producción:
 6. `git status` limpio y revisión de `git log --oneline --stat main..HEAD`.
 7. Auditoría independiente M0-T4: revisión adversarial de coherencia, licencias,
    afirmaciones no soportadas y reproducibilidad.
+8. Verificaciones M0-T5 tras la remediación: JSON/JSONC válidos (con denylist
+   reforzada), 100 % de enlaces relativos válidos, `git ls-files` sin
+   binarios/secretos, consistencia numérica Markdown vs JSON M0, roadmap con 10
+   secciones por hito y `git status` limpio.
+9. Re-verificación M0-T6 por Gemini 4 Carbon (`thought_level: "medium"`).
 
 ## 8. Riesgos
 
@@ -120,15 +133,17 @@ producción:
 - `docs/benchmarks/m0/m0_probe_report.md` con comandos, hashes y limitaciones.
 - Hashes SHA-256 de pesos, config, tokenizer, voz y binario Rust.
 - Salidas de las verificaciones automáticas M0-T3 (JSON, enlaces, Git, Rust, roadmap).
-- `docs/reviews/m0-audit.md` elaborado por M0-T4 (aún no existe).
+- `docs/reviews/m0-audit.md` con veredicto M0-T4, remediación M0-T5 trazada por
+  hallazgo y bloque de re-verificación M0-T6 completado.
 - Registro de aprobación/resolución de Q-001..Q-008 en `docs/project_status.md`.
 
 ## 10. Condiciones de cierre
 
 M0 se considerará cerrado solo cuando:
 
-1. La auditoría independiente M0-T4 (`docs/reviews/m0-audit.md`) esté realizada y sin
-   bloqueos críticos abiertos (o con hallazgos corregidos y re-verificados).
+1. La auditoría independiente M0-T4 (`docs/reviews/m0-audit.md`) esté realizada y la
+   remediación M0-T5 de sus hallazgos esté re-verificada en M0-T6, sin bloqueos
+   críticos abiertos.
 2. El propietario/Neon haya resuelto Q-001..Q-008 (al menos Q-001..Q-005 y Q-008)
    con decisión registrada.
 3. Los criterios M0-AC-01..M0-AC-07 estén cumplidos.

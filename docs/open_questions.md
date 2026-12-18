@@ -1,9 +1,10 @@
 # Preguntas abiertas y decisiones pendientes
 
-Estado: **M0 en auditoría (2026-12-18)**. Q-001 a Q-008 están abiertas hasta que el
-propietario/Orchestrator Neon las resuelva tras la auditoría M0-T4 de Gemini 4
-Carbon. Cada pregunta conserva contexto, opciones, consecuencias, qué bloquea y una
-recomendación fundamentada en la evidencia M0.
+Estado: **M0 pendiente de re-verificación M0-T6 (2026-12-18)**. Q-001 a Q-008 están
+abiertas hasta que el propietario/Orchestrator Neon las resuelva tras la auditoría
+M0-T4 de Gemini 4 Carbon y su re-verificación M0-T6. Cada pregunta conserva
+contexto, opciones, consecuencias, qué bloquea y una recomendación fundamentada en
+la evidencia M0.
 
 ## Resumen
 
@@ -286,18 +287,20 @@ Q-001.
 
 ## Q-008 — Aprobación de cierre de M0, autorización de M1 y política de commits locales
 
-**Contexto.** M0-T1 (sondas), M0-T2 (auditoría Voxmancer/licencias) y M0-T3
-(documentación viva) están completadas en la rama `m0/research-architecture`, pero
-falta la auditoría independiente M0-T4 (Gemini 4 Carbon) y la aprobación de Neon.
-El propietario prohibió `git push`, merge y escritura en `main`; se autorizaron
-commits locales pequeños en la rama del hito.
+**Contexto.** M0-T1 (sondas), M0-T2 (auditoría Voxmancer/licencias), M0-T3
+(documentación viva), M0-T4 (auditoría independiente de Gemini 4 Carbon,
+`PASS_WITH_MINOR_NOTES`) y M0-T5 (remediación de F-01..F-09) están completadas en la
+rama `m0/research-architecture`, pero falta la re-verificación M0-T6 (Gemini 4
+Carbon, `thought_level: "medium"`) y la aprobación de Neon. El propietario prohibió
+`git push`, merge y escritura en `main`; se autorizaron commits locales pequeños en
+la rama del hito.
 
 **Opciones.**
 
-- **A (recomendada):** tras la auditoría M0-T4 sin bloqueos críticos, el propietario
-  resuelve Q-001..Q-007 (al menos Q-001..Q-005) y Neon aprueba el cierre de M0 y
-  autoriza M1. Se mantienen commits locales en `m0/research-architecture` (y ramas
-  `m1/...` en M1) sin merge/push a `main` hasta autorización explícita.
+- **A (recomendada):** tras la re-verificación M0-T6 sin bloqueos críticos, el
+  propietario resuelve Q-001..Q-007 (al menos Q-001..Q-005) y Neon aprueba el cierre
+  de M0 y autoriza M1. Se mantienen commits locales en `m0/research-architecture`
+  (y ramas `m1/...` en M1) sin merge/push a `main` hasta autorización explícita.
 - **B:** declarar M0 cerrado sin auditoría/enmiendas. Contradice AGENTS.md y la
   Constitución §7/§8.
 - **C:** permitir push/merge a `main` ahora. Prohibido actualmente; además no hay
@@ -310,6 +313,7 @@ adicionales en la rama). B/C violan el proceso y el mandato vigente.
 **Qué bloquea.** Paso a M1, apertura de código de producción y cualquier
 distribución posterior.
 
-**Recomendación fundamentada.** **A**: cerrar M0 solo después de M0-T4 y de las
+**Recomendación fundamentada.** **A**: cerrar M0 solo después de M0-T4, M0-T6 y las
 decisiones del propietario; mantener la política de commits locales en ramas de
-hito. M0-T3 **no** declara M0 cerrado ni aceptado; esa decisión corresponde a Neon.
+hito. M0-T3/M0-T5 **no** declaran M0 cerrado ni aceptado; esa decisión corresponde a
+Neon.

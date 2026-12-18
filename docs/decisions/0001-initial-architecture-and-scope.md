@@ -38,10 +38,13 @@ MVP antes de escribir código. La evidencia M0-T1 muestra que:
    *code-switching* es/en y puntuación española `¿¡`, preservando prosodia y
    trazabilidad.
 5. **Alcance del MVP (M1–M2):** síntesis de texto a WAV/PCM 24 kHz mono en CPU,
-   streaming de chunks, cancelación por desconexión, voz `lola` (catálogo permitido),
-   normalización de texto, `POST /v1/audio/speech` estricto, CLI mínima, servicio
-   local con `/health`, `/ready`, `/metrics`, auth por API key, cola persistente en
-   SQLite/WAL y retención de temporales.
+   streaming de chunks, cancelación por desconexión, voz del catálogo permitido
+   (`alba-mackenna/casual.wav` CC-BY-4.0 o clip público CC0 de Common Voice
+   `common_voice_es_19762977` si está disponible, con estado `.safetensors`
+   específico para Castilian 24L; ver nota de voz), normalización de texto,
+   `POST /v1/audio/speech` estricto, CLI mínima, servicio local con `/health`,
+   `/ready`, `/metrics`, auth por API key, cola persistente en SQLite/WAL y retención
+   de temporales.
 6. **Fuera del MVP inicial:** clonación de voz (hasta M6 con consentimiento, Q-007),
    UI web (M5), GGUF/ONNX castilian (exploración M3), GPU (no requerida), diarización,
    VAD de micrófono, transcripción de ficheros, búsqueda, subtítulos, análisis LLM,
@@ -49,6 +52,19 @@ MVP antes de escribir código. La evidencia M0-T1 muestra que:
 7. **Idiomas:** documentación interna en español; README público, código e
    identificadores de API en inglés, sujeto a Q-002.
 8. **Licencia de código:** propuesta sujeta a Q-001; ningún peso/audio en Git.
+9. **Gestión de voz en M1 (corrección F-01):** con el fine-tune Castilian 24L
+   cargado vía `--config` (`Origin::Custom`), el worker Rust rechaza nombres
+   predefinidos como `lola` (`model.rs:242`, `defaults.rs:173`) y el MP3 de `lola`
+   apunta al repo gated `kyutai/pocket-tts` (401 sin token). Por tanto, el estado
+   `.safetensors` de la voz seleccionada debe exportarse **específicamente** con
+   `pocket-tts export-voice --config <castilian>` (nunca reutilizando el embedding
+   precomputado del modelo base `spanish_24l`, cuyo hash de pesos es incompatible).
+   En M1 ese `.safetensors` local se inyecta mediante
+   `--default-voice /ruta/local.safetensors` al arrancar `serve`; para selección
+   multi-voz en tiempo de ejecución la API sirve los `.safetensors` locales por un
+   endpoint interno `http://127.0.0.1:...` pasado en `voice_url` (aprovechando
+   `voice_cache` y evitando re-codificar el encoder Mimi con `voice_wav` en cada
+   petición).
 
 ## Consecuencias
 
@@ -91,4 +107,4 @@ MVP antes de escribir código. La evidencia M0-T1 muestra que:
 - Ningún módulo de `src/voxforge` importa motores (test de imports en M1).
 - `docs/roadmap.md` y `docs/milestones/m1-cpu-prototype-plan.md` no incluyen
   capacidades fuera del alcance marcadas como MVP.
-- M0 no se cierra hasta auditoría M0-T4 y aprobación registrada.
+- M0 no se cierra hasta auditoría M0-T4, re-verificación M0-T6 y aprobación registrada.

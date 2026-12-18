@@ -101,6 +101,22 @@ aprobación explícita. `ffmpeg`/`espeak-ng`/`piper1-gpl` quedan fuera del runti
 `CC-BY-NC-4.0` o sin licencia compatible/consentimiento. Se excluyen también en tests
 y benchmarks.
 
+### 4.1. Matriz de datasets y corpus
+
+| Dataset / corpus | Licencia | Uso previsto en Voxforge | Estado / observaciones |
+|---|---|---|---|
+| Mozilla Common Voice (es) | CC0 | Origen de voces permitidas (p. ej. el clip `common_voice_es_19762977` de `lola` si se obtiene de origen público) y corpus propio de evaluación | Permitido; conservar procedencia y versión; el audio de origen debe estar públicamente disponible |
+| VCTK | CC-BY-4.0 | Voces de catálogo con atribución (`vctk/`) | Permitido con atribución |
+| MLS (Multilingual LibriSpeech) | CC-BY-4.0 | Voces con atribución (p. ej. `mls_10246` en Piper, solo si se evalúa) | Permitido con atribución; no en catálogo M1 |
+| Sharvard | CC-BY-3.0 | Voz `sharvard` de Piper (solo si se evalúa) | Permitido con atribución; no en catálogo M1 |
+| LibriVox / Voice-Zero | CC0 | Voces de catálogo (`voice-zero/` y similares) con registro de procedencia | Permitido |
+| Expresso (`kyutai/tts-voices/expresso/`) | **CC-BY-NC-4.0** | — | **EXCLUIDO** de catálogo, entrenamiento, tests y evaluación publicada |
+| EARS (`kyutai/tts-voices/ears/`) | **CC-BY-NC-4.0** | — | **EXCLUIDO** igual que Expresso |
+| Sets de Voxmancer | Según manifiestos internos; no verificados para TTS | — | **EXCLUIDOS como corpus TTS**: no se copian, publican, entrenan ni usan como set de evaluación TTS independiente; solo referencia auxiliar interna de M0 con sus propias reglas |
+
+Cualquier otro dataset/corpus debe verificarse a nivel de fichero y licencia antes de
+incorporarse; los audios y pesos nunca se commitean al repositorio.
+
 ## 5. Análisis jurídico de `CC-BY-4.0 + Prohibited use` y OpenRAIL-M
 
 ### 5.1. `cc-by-4.0` con cláusula adicional *Prohibited use*

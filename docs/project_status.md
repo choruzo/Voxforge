@@ -2,9 +2,12 @@
 
 **Última actualización:** 2026-12-18
 **Hito activo:** M0 — Investigación, viabilidad, arquitectura y planificación.
-**Estado de M0:** **abierto / en auditoría**. M0-T1, M0-T2 y M0-T3 completadas;
-M0-T4 (auditoría independiente con Gemini 4 Carbon) y aprobación de Neon pendientes.
-No hay prototipo, código de producción ni release. **M0 no está cerrado ni aceptado.**
+**Estado de M0:** **abierto / pendiente de re-verificación**. M0-T1, M0-T2 y
+M0-T3 completadas; M0-T4 (auditoría independiente con Gemini 4 Carbon) completada
+con `PASS_WITH_MINOR_NOTES` (0 CRITICAL, 0 HIGH, 3 MEDIUM, 6 LOW); M0-T5 aplicó la
+remediación de F-01..F-09. M0-T6 (re-verificación con Gemini 4 Carbon,
+`thought_level: "medium"`) y la aprobación de Neon siguen pendientes. No hay
+prototipo, código de producción ni release. **M0 no está cerrado ni aceptado.**
 
 **Rama de trabajo:** `m0/research-architecture`, partiendo de `main` en
 `a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`. `main` intacto; sin `git push`, sin merge.
@@ -21,8 +24,11 @@ credenciales.
 | Investigación y matriz M0-T2 | Gemini 4 Hydrogen | Antigravity | `gemini-4-hydrogen` | `/home/ai/.t3/caches/antigravity.json` (`slug: gemini-4-hydrogen`) |
 | Implementación M0-T3 | DeepSeek V4 Flash | OpenCode / NaN | `nan/deepseek-v4-flash` | `docs/benchmarks/m0/probe_results.json` → `channel_verification.agent_model_reported_by_runtime` |
 
-Regla operativa: M0-T3 no se autoconcede el cierre; la auditoría M0-T4 la hace
-Carbon y la aprobación corresponde a Neon.
+Regla operativa: el implementador no se autoconcede el cierre; la auditoría M0-T4
+y la re-verificación M0-T6 las hace Carbon y la aprobación corresponde a Neon.
+Directiva del propietario (2026-12-18): en auditorías documentales y
+re-verificaciones rutinarias usar `thought_level: "medium"` (o Gemini 4 Hydrogen
+cuando proceda), reservando `high` para alto riesgo o seguridad crítica.
 
 ## 2. Host de referencia verificado
 
@@ -54,7 +60,9 @@ Fuente: [benchmarks/m0/host_fingerprint.json](benchmarks/m0/host_fingerprint.jso
 | M0-T1 | Completada | Sondas desechables: Python `pocket-tts 4.0.1` (6 configs × 1T/4T + warm/offline), Rust oficial (12 casos), Voxmancer (12 WAV), 45 WAV verificados, compatibilidad de runtimes | Bruto (solo lectura): `/tmp/voxforge-m0-probe/evidence/`; copias sanitizadas: [benchmarks/m0/probe_results.json](benchmarks/m0/probe_results.json), [host_fingerprint.json](benchmarks/m0/host_fingerprint.json), [runtime_compat.json](benchmarks/m0/runtime_compat.json), [voxmancer_probe.json](benchmarks/m0/voxmancer_probe.json); informe: [benchmarks/m0/m0_probe_report.md](benchmarks/m0/m0_probe_report.md) |
 | M0-T2 | Completada | Auditoría de Voxmancer (reutilizar/descartar/añadir) y matrices de licencias/pesos/voces/dependencias verificadas a 2026-12-18 | [research/voxmancer_analysis.md](research/voxmancer_analysis.md), [security/licenses_and_privacy.md](security/licenses_and_privacy.md) |
 | M0-T3 | Completada | Fundación documental: `.gitignore`, `.opencode/opencode.jsonc`, `AGENTS.md`, `README.md`, arquitectura, research, seguridad, validación, ADRs 0001–0003, roadmap M0–M10, hitos M0/M1, Q-001..Q-008, informe M0. **Corrección del parser Rust multi-chunk y de campos intercambiados** aplicada a `probe_results.json` y al informe | Todo el árbol `docs/` de esta rama; commit(s) de `m0/research-architecture` |
-| M0-T4 | **Pendiente** | Auditoría independiente de toda la documentación y evidencias | Debe crear `docs/reviews/m0-audit.md` (marcador actual: `docs/reviews/.gitkeep`) |
+| M0-T4 | Completada | Auditoría independiente de Gemini 4 Carbon: `PASS_WITH_MINOR_NOTES` (0 CRITICAL, 0 HIGH, 3 MEDIUM, 6 LOW; hallazgos F-01..F-09) | [reviews/m0-audit.md](reviews/m0-audit.md) |
+| M0-T5 | Completada | Remediación de F-01..F-09, directiva de recursos en `AGENTS.md`, registro de auditoría/trazabilidad y eliminación de `docs/reviews/.gitkeep` | [reviews/m0-audit.md](reviews/m0-audit.md); commits locales en `m0/research-architecture` |
+| M0-T6 | **Pendiente** | Re-verificación de M0-T5 por Gemini 4 Carbon (`thought_level: "medium"`) | Bloque reservado en [reviews/m0-audit.md](reviews/m0-audit.md) |
 
 ### 3.1. Corrección de parser Rust (M0-T3)
 
@@ -124,7 +132,7 @@ FP32 1T = 3.02 s, torchao 1T = 22.22 s (no repetido, primera cuantización).
 - `S_CAST`: WER 0.00 / CER 0.0000 en las 6 variantes medidas (`py_es6l_int8`,
   `py_es24l_base_int8`, `py_es24l_castilian_fp32/int8`,
   `rust_es24l_castilian_fp32/int8`).
-- `S_TECH`: WER 0.60–0.85 / CER 0.67–0.77 en las 8 variantes medidas
+- `S_TECH`: WER 0.60–0.85 / CER 0.67–0.77 en las 6 variantes medidas
   (`py_es6l_int8` 0.70, `py_es24l_base_int8` 0.60, `py_es24l_castilian_fp32` 0.70,
   `py_es24l_castilian_int8` 0.85, `rust_es24l_castilian_fp32` 0.70,
   `rust_es24l_castilian_int8` 0.85).
@@ -165,13 +173,13 @@ Detalle completo con opciones, consecuencias, bloqueos y recomendación en
 | Q-005 | Obligatoriedad de `text_norm` desde M1/M2 | Obligatorio: prototipo M1, completo M2/M3 | AC M1/M2 |
 | Q-006 | Política estricta `POST /v1/audio/speech` | 422 honesto para parámetros no soportados + tests OpenAI/LiteLLM | Contrato M2 |
 | Q-007 | Catálogo de voces y clonación opt-in con consentimiento | Excluir CC-BY-NC; `lola` por defecto; clonación desactivada M1–M5, opt-in M6 | Catálogo M1, clonación M6 |
-| Q-008 | Aprobación cierre M0, autorización M1 y commits locales | Cerrar tras M0-T4; resolver Q-001..Q-007; commits locales en ramas de hito sin merge/push a `main` | Paso a M1 |
+| Q-008 | Aprobación cierre M0, autorización M1 y commits locales | Cerrar tras M0-T6; resolver Q-001..Q-007; commits locales en ramas de hito sin merge/push a `main` | Paso a M1 |
 
 ## 6. Bloqueos y riesgos actuales
 
 | ID | Bloqueo/riesgo | Impacto | Mitigación / siguiente acción |
 |---|---|---|---|
-| B-01 | M0-T4 sin realizar | M0 no puede cerrarse | Auditoría independiente Gemini 4 Carbon → `docs/reviews/m0-audit.md` |
+| B-01 | M0-T6 (re-verificación) sin realizar | M0 no puede cerrarse | Re-verificación de M0-T5 por Gemini 4 Carbon (`thought_level: "medium"`) → bloque M0-T6 en [reviews/m0-audit.md](reviews/m0-audit.md) |
 | B-02 | Q-001..Q-008 sin resolver | Bloquea cierre M0/M1 | Decisión de Neon/propietario |
 | R-01 | Evidencia M0 con `n=1` y 2 frases | Conclusión preliminar | No usarla como benchmark M1; M1 exige 5 reps, set mínimo, IC |
 | R-02 | Causa de `S_TECH` no aislada | Diagnóstico incierto | Evaluación dual (escucha humana + ASR auxiliar + segundo ASR si posible) |
@@ -183,22 +191,21 @@ Detalle completo con opciones, consecuencias, bloqueos y recomendación en
 
 ## 7. Próximos pasos exactos
 
-1. **M0-T4 (Gemini 4 Carbon):** auditar `AGENTS.md`, `README.md`, `docs/**`,
-   `docs/benchmarks/m0/*.json`, el cumplimiento de M0-AC-01..M0-AC-06, coherencia
-   de cifras con stderr, licencias y afirmaciones no soportadas; escribir
-   `docs/reviews/m0-audit.md` con hallazgos y veredicto.
-2. **M0-T3b (si M0-T4 encuentra defectos):** corregir en la misma rama
-   `m0/research-architecture` con commits locales y re-verificar
-   (JSON/JSONC, enlaces, Git sin binarios, re-parseo Rust, roadmap 10 secciones).
-3. **Neon/propietario:** resolver Q-001..Q-008 (mínimo Q-001, Q-002, Q-003, Q-004,
+1. **M0-T6 (Gemini 4 Carbon, `thought_level: "medium"`):** re-verificar la
+   remediación M0-T5 de F-01..F-09 en `docs/reviews/m0-audit.md`, las
+   comprobaciones automáticas (JSON/JSONC, enlaces, Git sin binarios/secretos,
+   cifras vs JSON M0, roadmap 10 secciones) y completar el bloque reservado de
+   re-verificación.
+2. **Neon/propietario:** resolver Q-001..Q-008 (mínimo Q-001, Q-002, Q-003, Q-004,
    Q-005, Q-008) y registrar las decisiones en `docs/open_questions.md`,
    `docs/project_status.md` y ADRs (pasar de `Propuesto` a `Aceptado` los que
    correspondan) sin `git push` ni merge a `main` sin autorización.
-4. **Aprobación de cierre de M0 y autorización de M1** por Neon.
-5. **M1:** ejecutar [milestones/m1-cpu-prototype-plan.md](milestones/m1-cpu-prototype-plan.md),
+3. **Aprobación de cierre de M0 y autorización de M1** por Neon.
+4. **M1:** ejecutar [milestones/m1-cpu-prototype-plan.md](milestones/m1-cpu-prototype-plan.md),
    empezando por: (a) fijar SHA del binario Rust y probar `serve --quantize` real
-   (`/health`, `/tts`, streaming, cancelación, offline), (b) prototipo `text_norm`,
-   (c) CLI/servicio mínimo, (d) benchmark reproducible y evaluación dual.
+   (`/health`, `/tts`, streaming, cancelación, offline) con voz exportada
+   específicamente para Castilian 24L, (b) prototipo `text_norm`, (c) CLI/servicio
+   mínimo, (d) benchmark reproducible y evaluación dual.
 
 ## 8. Mapa de documentación viva
 
@@ -223,4 +230,5 @@ Detalle completo con opciones, consecuencias, bloqueos y recomendación en
   hitos M0 y M1.
 - [benchmarks/m0/m0_probe_report.md](benchmarks/m0/m0_probe_report.md) — informe de
   sondas M0.
-- `docs/reviews/.gitkeep` — pendiente de `docs/reviews/m0-audit.md`.
+- [reviews/m0-audit.md](reviews/m0-audit.md) — auditoría M0-T4, remediación M0-T5 y
+  re-verificación M0-T6 pendiente.

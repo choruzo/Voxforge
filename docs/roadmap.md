@@ -1,6 +1,6 @@
 # Roadmap M0–M10
 
-Estado: **M0 en auditoría (2026-12-18)**. Los hitos se cierran con evidencias, no con
+Estado: **M0 pendiente de re-verificación M0-T6 (2026-12-18)**. Los hitos se cierran con evidencias, no con
 fechas. Un hito no se abre hasta que el anterior está auditado y aprobado. Cada hito
 incluye las 10 secciones obligatorias de la Constitución §7: Objetivo, Alcance,
 Exclusiones, Dependencias, Entregables, Criterios de aceptación verificables, Plan de
@@ -89,9 +89,10 @@ pesos/binario, resultado de validaciones automáticas, `docs/reviews/m0-audit.md
 registro de aprobación en `docs/project_status.md`.
 
 ### 10. Condiciones de cierre
-M0-T4 sin bloqueos críticos, Q-001..Q-008 resueltas o explícitamente diferidas con
-decisión del propietario (al menos Q-001..Q-005), aprobación escrita de Neon y estado
-actualizado. **M0 no se declara cerrado por el implementador.**
+M0-T4 y re-verificación M0-T6 sin bloqueos críticos, Q-001..Q-008 resueltas o
+explícitamente diferidas con decisión del propietario (al menos Q-001..Q-005),
+aprobación escrita de Neon y estado actualizado. **M0 no se declara cerrado por el
+implementador.**
 
 ---
 

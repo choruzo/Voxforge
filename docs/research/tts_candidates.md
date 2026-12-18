@@ -75,7 +75,7 @@ Q4_K, 4 hilos, normalización sin tildes ni puntuación):
 
 - `S_CAST`: WER `0.00`, CER `0.0000` en las 6 variantes medidas (WAV 24 kHz mono;
   solo cambia la mayúscula de «Plaza del Centro»).
-- `S_TECH`: WER `0.60–0.85`, CER `0.6667–0.7733` en las 8 variantes Python/Rust
+- `S_TECH`: WER `0.60–0.85`, CER `0.6667–0.7733` en las 6 variantes Python/Rust
   medidas; aparecen salidas como `"El servidor Tep devuelve código vano visa visa…"`.
   El fragmento `"usando Docker y JSON"` sí aparece en algunas variantes, lo que sugiere
   que parte del fallo puede ser del ASR, pero **la causa no está aislada** entre

@@ -17,8 +17,8 @@ RAM, sin token HF):
   identificado como 3.3.0) soporta `--language spanish_24l`, `--config hf://…`,
   tokenizer JSON y `--quantize`; los 12 casos terminaron con exit 0.
 - Castilian 24L con Rust Q8_0 (`--quantize`): `internal_rtfx = 2.69–2.92`,
-  `internal_rtf = 0.342–0.372`, RSS pico `~1.75 GB`; FP32: `internal_rtfx =
-  1.15–1.19`, RSS `~2.58 GB`.
+  `internal_rtf = 0.342–0.372`, RSS pico `~1.75 GB`; FP32: `internal_rtfx = ~1.17`
+  (`1.1737–1.1740`), RSS `~2.58 GB`.
 - 6L base `spanish` con Rust Q8_0: `internal_rtfx = 6.51–7.12`, RSS pico
   `~441 MB`.
 - Python `pocket-tts 4.0.1` FP32 castilian 24L: `internal_rtfx = 0.87–0.90`

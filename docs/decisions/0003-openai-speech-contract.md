@@ -49,10 +49,22 @@ transcripción con HTTP 422 y pruebas de contrato; Voxforge adopta el mismo crit
    `engine_timeout`, `overloaded`, `internal_error`. Sin stack traces.
    Se usa **422** para parámetros no soportados (diferencia documentada respecto a
    OpenAI, que a menudo usa 400) y 503/504 para indisponibilidad/timeout del motor.
-6. **Streaming y cancelación:** la respuesta se envía conforme llegan chunks del
-   worker; si el cliente desconecta, se cancela la generación. Cabeceras
+   Si el fallo o timeout ocurre a mitad de generación después de enviar `200 OK`
+   chunked, ya no se puede devolver este cuerpo JSON: la API cierra abruptamente el
+   stream chunked e incrementa la métrica de error Prometheus
+   (`voxforge_engine_errors_total{code}`).
+6. **Streaming, TTFA y cancelación:** la respuesta se envía conforme llegan chunks
+   del worker; si el cliente desconecta, se cancela la generación. Cabeceras
    `X-Voxforge-Engine`, `X-Voxforge-Model`, `X-Voxforge-TTFA-Ms` (cuando esté
-   disponible) sin datos personales.
+   disponible) sin datos personales. `ttfa_s` se mide al recibir el primer byte de
+   muestra PCM (`byte > 44` en WAV —descontando la cabecera WAV de 44 B con
+   placeholder `0xFFFFFFFF` que el worker emite antes de sintetizar— y `byte > 0` en
+   `pcm`), y la API retiene el flush de cabeceras HTTP (incluida
+   `X-Voxforge-TTFA-Ms`) hasta recibir del worker ese primer chunk PCM.
+   El proxy streaming de la API aplica un timeout de escritura/drenaje hacia
+   lectores lentos; al vencer, cierra la conexión upstream para disparar el
+   `AtomicBool stop` del worker y evitar que `tx.blocking_send` (canal de 64 frames,
+   ~5,12 s a 80 ms/frame) bloquee `app.generation: Mutex<()>`.
 7. **LiteLLM y cliente oficial:** pruebas de contrato con el cliente oficial `openai`
    y un proxy LiteLLM local (`provider: openai`, `api_base` a Voxforge) contra un
    motor falso en loopback. Verificar que:
@@ -96,7 +108,9 @@ transcripción con HTTP 422 y pruebas de contrato; Voxforge adopta el mismo crit
 
 - Tests de contrato por cada fila de la tabla (unidad + integración con motor falso).
 - Test con cliente `openai` y con LiteLLM local.
-- Test de streaming y cancelación por desconexión con worker falso y con worker Rust
-  real en M1.
+- Test de streaming, TTFA al primer byte PCM (`byte > 44` en WAV / `byte > 0` en
+  `pcm`), cancelación por desconexión, cliente lento (timeout de drenaje) y fallo
+  intra-stream tras `200 OK` (cierre abrupto + métrica) con worker falso y con worker
+  Rust real en M1.
 - `openapi.json` documenta parámetros, códigos y esquema de error.
 - `docs/architecture.md` y README reflejan las diferencias con OpenAI.

@@ -34,7 +34,7 @@ entorno, no es un resultado.** Una métrica no medida se registra como `null` co
 | `internal_rtfx` | `internal_audio_s / internal_gen_time_s` (mayor es mejor) | × | En M0: `audio_ms / gen_ms` |
 | `RTF` / `wall_rtf` | `gen_time_s / audio_duration_s` de pared (menor es mejor) | ratio | Incluye serialización/streaming de la API si aplica |
 | `RTFx` / `wall_rtfx` | `audio_duration_s / gen_time_s` | × | — |
-| `TTFA` / `ttfa_s` | Tiempo desde el inicio de la petición hasta el primer chunk de audio recibido | s | En API incluye cola + preprocesado + primer chunk del motor |
+| `TTFA` / `ttfa_s` | Tiempo desde el inicio de la petición hasta el primer chunk de audio PCM real recibido | s | En API incluye cola + preprocesado + primer chunk del motor; en WAV el primer byte PCM es `byte > 44` (cabecera WAV de 44 B) y en `pcm` es `byte > 0` |
 | `load_time_s` | Tiempo de carga de pesos y preparación del motor en frío | s | Solo si el motor lo separa de verdad; nunca estimar |
 | `voice_state_time_s` | Tiempo de construir/recuperar el estado de voz (clonación o carga `.safetensors`) | s | Separado de `gen_time_s`; `lola` precargada es ~ms; clonación es mayor |
 | `peak_rss_mb` | RSS pico del proceso del motor medido con `VmHWM` (`/proc/<pid>/status`) en MB (`kB/1024`) | MB | Para árboles, muestreo agregado; `RUSAGE_CHILDREN` no se atribuye a una ejecución individual |
@@ -56,8 +56,15 @@ Definiciones clave:
 - `RTF` y `RTFx` se reportan con su frontera: **motor** (`internal_*`, sin carga) y
   **pared** (`gen_time_s`, con streaming y overhead). No se mezclan.
 - `TTFA` se mide desde que el cliente envía la petición (o desde que empieza la
-  llamada al motor, declarándolo) hasta el primer byte/chunk de audio; en benchmarks
-  de API se incluye cola y preprocesado y se declara.
+  llamada al motor, declarándolo) hasta el primer byte de muestra PCM real: en WAV
+  `byte > 44` (la cabecera WAV de 44 B con placeholder `0xFFFFFFFF` que el worker
+  escribe antes de sintetizar no cuenta) y en `pcm` `byte > 0`; en benchmarks de API
+  se incluye cola y preprocesado y se declara. La API retiene el flush de cabeceras
+  HTTP (incluida `X-Voxforge-TTFA-Ms`) hasta recibir ese primer chunk PCM del worker.
+- Un fallo o timeout a mitad de generación después de enviar `200 OK` chunked se
+  registra con `status: "error"` y `error_code`; la API cierra abruptamente el stream
+  chunked e incrementa la métrica de error Prometheus correspondiente, ya que no
+  puede emitir el cuerpo JSON de error.
 - `weighted_rtf` y media aritmética se reportan juntos, etiquetados; el ponderado se
   usa para capacidad/throughput.
 - Un dato no medido: `null` + `reason` de enum acotado (`no_device`, `not_supported`,
@@ -76,6 +83,7 @@ Definiciones clave:
 | `warm` | Peticiones tras warmup en el mismo proceso residente | TTFA/RTF calientes, RSS estacionaria |
 | `concurrency` | 1, 2 (y 4 si se autoriza) peticiones simultáneas y cola | throughput, p95 de TTFA, errores, RSS agregado, `MemAvailable` |
 | `cancel` | Cliente desconecta a mitad de generación | tiempo hasta parada del worker, bytes emitidos, procesos huérfanos |
+| `slow-reader` | Cliente deja de leer sin cerrar el socket; el proxy aplica timeout de escritura/drenaje y cierra upstream | tiempo hasta timeout/cierre, parada del worker, siguiente petición servida sin bloqueo del `Mutex` |
 | `offline` | Red bloqueada tras cachear modelos | éxito, TTFA/RTF, intentos de red (strace/logs) |
 | `soak` | Sesión/servicio continuo ≥ 2 h (o mínimo declarado) con peticiones repetidas | deriva RSS, errores, fugas de hilos/fds, latencia por ventana |
 | `lm-eval` (comparativa) | Otros modelos/runtimes (Piper/Kokoro/Qwen/Supertonic) | mismas métricas + calidad; etiquetar `n` y versión |
@@ -98,14 +106,18 @@ Definiciones clave:
    `MemAvailable`; abortar y registrar si baja de 1 GiB.
 8. Concurrencia segura: fijar presupuesto de RAM antes; si aparece OOM/swap
    intenso/degradación, bajar nivel y registrar.
-9. Cancelación: desconectar cliente a mitad; verificar con `/proc` y logs que el
-   worker deja de generar y no quedan huérfanos; medir tiempo de parada.
+9. Cancelación y backpressure: desconectar cliente a mitad; verificar con `/proc` y
+   logs que el worker deja de generar y no quedan huérfanos; medir tiempo de parada.
+   Repetir con un cliente lento que deja de leer sin cerrar: el proxy debe vencer por
+   timeout de drenaje, cerrar la conexión upstream y liberar el worker para la
+   siguiente petición. Probar también un fallo intra-stream tras `200 OK` (cierre
+   abrupto + incremento de métrica de error).
 10. Congelar resultados: `results.jsonl` + `summary.json` + fingerprint; no editar a
     mano las cifras del informe.
 
 ### 3.3. Formato de resultados
 
-`benchmarks/m1/<experiment_id>/<run_id>/results.jsonl` (una línea por ejecución):
+`docs/benchmarks/m1/<experiment_id>/<run_id>/results.jsonl` (una línea por ejecución):
 
 ```json
 {
@@ -256,7 +268,7 @@ puntúa/registra por escrito, con muestra ciega cuando se comparen sistemas:
 
 ### 4.4. Conjuntos de frases de evaluación
 
-- `S_CAST` y `S_TECH` (definidas en `docs/benchmarks/m0/probe_report.md`) como
+- `S_CAST` y `S_TECH` (definidas en `docs/benchmarks/m0/m0_probe_report.md`) como
   referencia de regresión.
 - Set mínimo M1 (5–20 frases) con: pregunta con `¿?`, exclamación `¡!`, números
   enteros/decimales, fechas, horas, moneda, siglas IT, `Ryzen 7 7730U`, *code-switching*
