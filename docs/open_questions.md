@@ -1,22 +1,23 @@
 # Preguntas abiertas y decisiones pendientes
 
-Estado: **M0 auditado (`M0-T6 PASS`) y aceptado técnicamente por Orchestrator Neon
-(2026-12-18); pendiente aprobación estratégica del propietario sobre Q-001..Q-008
-para cerrar M0 y autorizar M1.** Cada pregunta conserva contexto, opciones,
-consecuencias, qué bloquea y una recomendación fundamentada en la evidencia M0.
+Estado: **M0 cerrado y aprobado (2026-12-18; ver
+[ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md)).** Todas las preguntas
+`Q-001`..`Q-008` han sido resueltas por el propietario (Javier) junto con 8 directivas
+adicionales. Cada sección conserva el contexto, las opciones y consecuencias originales
+para trazabilidad histórica, más la resolución aprobada al final.
 
 ## Resumen
 
-| ID | Tema | Estado | Bloquea |
+| ID | Tema | Estado | Registro |
 |---|---|---|---|
-| Q-001 | Licencia de código Voxforge y aceptación de pesos `CC-BY-4.0 + Prohibited use` | Abierta | Cierre M0, distribución M7 |
-| Q-002 | Idioma de documentación técnica vs README/código/API | Abierta | Cierre M0 (convención documental) |
-| Q-003 | Motor y modelo por defecto de M1 | Abierta | Inicio M1 |
-| Q-004 | Flujo operativo sin token HF vs descarga gated opcional | Abierta | Inicio M1 / onboarding |
-| Q-005 | Obligatoriedad de `text_norm` desde M1/M2 | Abierta | AC de M1/M2 |
-| Q-006 | Política estricta del endpoint `POST /v1/audio/speech` | Abierta | Contrato API M2 |
-| Q-007 | Catálogo inicial de voces y clonación opt-in con consentimiento | Abierta | Catálogo M1/M6 |
-| Q-008 | Aprobación de cierre de M0, autorización de M1 y política de commits locales | Abierta | Cierre M0 / paso a M1 |
+| Q-001 | Licencia de código Voxforge y aceptación de pesos `CC-BY-4.0 + Prohibited use` | Resuelta (2026-12-18) | ADR 0004, ADR 0001 |
+| Q-002 | Idioma de documentación técnica vs README/código/API | Resuelta (2026-12-18) | ADR 0004, ADR 0001 |
+| Q-003 | Motor y modelo por defecto de M1 | Resuelta (2026-12-18) | ADR 0004, ADR 0002 |
+| Q-004 | Flujo operativo sin token HF vs descarga gated opcional | Resuelta (2026-12-18) | ADR 0004, ADR 0002 |
+| Q-005 | Obligatoriedad de `text_norm` desde M1/M2 | Resuelta (2026-12-18) | ADR 0004, ADR 0001 |
+| Q-006 | Política estricta del endpoint `POST /v1/audio/speech` | Resuelta (2026-12-18) | ADR 0004, ADR 0003 |
+| Q-007 | Catálogo inicial de voces y clonación opt-in con consentimiento | Resuelta (2026-12-18) | ADR 0004, ADR 0001 |
+| Q-008 | Aprobación de cierre de M0, autorización de M1 y política de commits locales | Resuelta (2026-12-18) | ADR 0004 |
 
 ---
 
@@ -63,6 +64,12 @@ vía verificada en CPU que cumple rendimiento y castellano; descartarlo por una
 cláusula de pesos sin revisión legal sería prematuro, pero mantenerlo silenciado
 sería peor. La decisión final es del propietario.
 
+**Resuelta (2026-12-18):** Aprobada **Apache-2.0** (`LICENSE`) para el código propio
+de Voxforge, con separación estricta entre código, dependencias, pesos, voces y
+artefactos derivados, sin redistribuir pesos ni voces, documentando condiciones de uso
+y exigiendo una revisión de licencias obligatoria antes de cualquier distribución
+pública o explotación comercial. Ver [ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md).
+
 ---
 
 ## Q-002 — Idioma de documentación técnica vs README/código/API
@@ -92,6 +99,10 @@ la investigación M0.
 repositorio y coherente con Voxmancer (`docs/open_questions.md` Q-01 de Voxmancer).
 Se documenta como convención explícita y se revisa si aparece contribución
 internacional sostenida.
+
+**Resuelta (2026-12-18):** Aprobada la política de idiomas propuesta (documentación
+interna en español; README público, código, identificadores, logs y API en inglés).
+Ver [ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md).
 
 ---
 
@@ -136,6 +147,13 @@ diferencia de rendimiento Rust Q8_0 (~2,7–2,9× tiempo real) frente a Python F
 (~0,9×) y el RSS (~1,75 GB vs ~2,9 GB) es lo bastante grande para decidir la
 dirección; el perfil `eco` 6L Q8_0 (~441 MB, >6×) cubre memoria limitada.
 
+**Resuelta (2026-12-18):** Aprobado **Rust** como runtime principal de M1, con
+**Castilian 24L Q8_0** como candidato por defecto y **Spanish 6L Q8_0** como perfil
+`eco`, manteniendo **Python FP32** exclusivamente como referencia experimental y
+herramienta auxiliar. La selección definitiva de backend y cuantización deberá quedar
+respaldada por los resultados de M2/M3 (y en M1 se comparará calidad acústica FP32
+vs Q8_0). Ver [ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md).
+
 ---
 
 ## Q-004 — Flujo operativo por defecto sin token HF frente a descarga gated opcional
@@ -171,6 +189,11 @@ modelos y pruebas offline.
 sin token; mantener `HF_TOKEN` como opción explícita del operador (nunca guardado en
 Git) y documentar claramente que el modelo gated se intenta primero en Rust/Python y
 cae al público.
+
+**Resuelta (2026-12-18):** Aprobado el funcionamiento sin `HF_TOKEN` por defecto, con
+descargas explícitas, verificables por SHA-256 y reproducibles, y operación
+completamente offline una vez instalados los artefactos. Ver
+[ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md).
 
 ---
 
@@ -208,6 +231,13 @@ alcance controlado y medir antes/después con la evaluación dual (CrispASR auxi
 afirma que solo sea TTS), pero eso refuerza —no debilita— la necesidad de normalizar
 el texto de entrada y de escuchar las muestras.
 
+**Resuelta (2026-12-18):** Aprobada `text_norm` española como componente de primera
+clase desacoplada del motor de inferencia para permitir evaluación y evolución
+independientes; debe contemplar números, fechas, unidades, direcciones IP,
+versiones de software, siglas, acrónimos, terminología informática, textos bilingües
+y diccionarios de pronunciación configurables. Ver
+[ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md).
+
 ---
 
 ## Q-006 — Política estricta del endpoint OpenAI `POST /v1/audio/speech`
@@ -239,6 +269,11 @@ esquema de error y OpenAPI.
 **Recomendación fundamentada.** **A**, igual que el patrón probado en Voxmancer ADR
 0005. Documentar las diferencias con OpenAI (422 vs 400) y ofrecer ampliaciones
 futuras solo con ADR y evidencia (p. ej. codificador MP3 con licencia compatible).
+
+**Resuelta (2026-12-18):** Aprobado el contrato estricto (HTTP 422 sin ignorar
+silenciosamente parámetros no soportados), validando la interoperabilidad efectiva
+con el SDK de OpenAI y LiteLLM. Ver
+[ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md).
 
 ---
 
@@ -282,6 +317,10 @@ principios de AGENTS.md. Excluir `expresso/`, `ears/` y el fichero NC de
 motor y flujo de consentimiento. La aceptación de pesos/embeddings `lola` depende de
 Q-001.
 
+**Resuelta (2026-12-18):** Aprobada la política de voces: mantener la clonación
+desactivada por defecto y excluir voces con licencias incompatibles (`CC-BY-NC`).
+Ver [ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md).
+
 ---
 
 ## Q-008 — Aprobación de cierre de M0, autorización de M1 y política de commits locales
@@ -316,3 +355,9 @@ distribución posterior.
 decisiones del propietario; mantener la política de commits locales en ramas de
 hito. M0-T3/M0-T5 **no** declaran M0 cerrado ni aceptado; esa decisión corresponde a
 Neon.
+
+**Resuelta (2026-12-18):** Autorizado el cierre formal de M0 y el inicio inmediato de
+M1 en la rama `m1/cpu-prototype` creada desde el estado aceptado de M0. Se autorizan
+commits locales en ramas de trabajo; `main`, `push`, `merge`, tags y releases
+permanecen restringidos hasta autorización explícita. Ver
+[ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md).

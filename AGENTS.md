@@ -4,13 +4,13 @@ Este documento define cómo trabajan los agentes (humanos o IA) en Voxforge. Si 
 instrucción puntual del propietario entra en conflicto con este documento, prevalece
 la del propietario, pero debe quedar registrada y este documento debe actualizarse.
 
-**Estado del proyecto:** M0 (investigación, viabilidad, arquitectura y planificación).
-No hay código de producción ni prototipo operativo todavía. M0 **auditado (`M0-T6 PASS`)
-y aceptado técnicamente por Orchestrator (Neon)** el 2026-12-18: la auditoría
-independiente M0-T4 (Gemini 4 Carbon) devolvió `PASS_WITH_MINOR_NOTES`, M0-T5 aplicó
-la remediación de F-01..F-09 y la re-verificación M0-T6 (Gemini 4 Carbon,
-`thought_level: "medium"`) cerró con `PASS`. El cierre formal de M0 y la apertura de M1
-quedan pendientes únicamente de la decisión del propietario sobre `Q-001`..`Q-008`.
+**Estado del proyecto:** **M0 CERRADO Y APROBADO (2026-12-18; ver
+[ADR 0004](docs/decisions/0004-m0-approval-and-m1-authorization.md)); M1 EN CURSO en
+la rama `m1/cpu-prototype`.** La auditoría independiente M0-T4 (Gemini 4 Carbon)
+devolvió `PASS_WITH_MINOR_NOTES`, M0-T5 aplicó la remediación de F-01..F-09, M0-T6
+cerró con `PASS`, Orchestrator (Neon) aprobó técnicamente M0 y el propietario (Javier)
+resolvió `Q-001`..`Q-008` cerrando formalmente M0 y autorizando M1. Los resultados de
+M0 son exploratorios y no sustituyen benchmarks definitivos de M1+.
 
 ## 1. Principios no negociables
 
@@ -61,10 +61,10 @@ documentales y re-verificaciones rutinarias en Gemini 4 Carbon usar
 
 ## 3. Idiomas y documentación
 
-- **Documentación interna (`docs/`, `AGENTS.md`): español** (decisión provisional,
-  sujeta a Q-002).
+- **Documentación interna (`docs/`, `AGENTS.md`): español** (aprobado en Q-002 /
+  ADR 0004).
 - **README público, código, nombres de ficheros, identificadores, logs y mensajes de
-  API: inglés** salvo que Q-002 lo cambie.
+  API: inglés** (aprobado en Q-002 / ADR 0004).
 - Cada decisión arquitectónica relevante se registra como ADR en
   [docs/decisions/](docs/decisions/) con estado `Propuesto`, `Aceptado`, `Rechazado` o
   `Reemplazado por ADR-XXXX`.
@@ -118,8 +118,9 @@ documentales y re-verificaciones rutinarias en Gemini 4 Carbon usar
 Permitido **solo** previa autorización de la tarea:
 
 - `git status`, `git diff`, `git log`, `git ls-files`.
-- `git add` y `git commit` en la rama del hito (`m0/research-architecture`), en
-  commits pequeños y auditables, mensajes en inglés imperativo.
+- `git add` y `git commit` en la rama del hito activo (`m0/research-architecture` en
+  M0; `m1/cpu-prototype` en M1), en commits pequeños y auditables, mensajes en inglés
+  imperativo.
 
 Prohibido sin autorización explícita:
 

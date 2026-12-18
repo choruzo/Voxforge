@@ -1,10 +1,11 @@
 # Hito M0 — Investigación, viabilidad, arquitectura y planificación
 
-Estado: **M0 auditado (`M0-T6 PASS`) y aceptado técnicamente por Orchestrator (Neon)
-el 2026-12-18; cierre formal y apertura de M1 pendientes únicamente de la decisión
-estratégica del propietario sobre `Q-001`..`Q-008`.** M0-T4 devolvió
-`PASS_WITH_MINOR_NOTES`, M0-T5 aplicó la remediación de F-01..F-09 y M0-T6 verificó
-`PASS` (`9/9` hallazgos resueltos).
+Estado: **CERRADO Y APROBADO (2026-12-18; ver
+[ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md)).** M0-T4 devolvió
+`PASS_WITH_MINOR_NOTES`, M0-T5 aplicó la remediación de F-01..F-09, M0-T6 verificó
+`PASS` (`9/9` hallazgos resueltos), Orchestrator (Neon) concedió aprobación técnica
+y el propietario (Javier) resolvió `Q-001`..`Q-008` autorizando el cierre formal de
+M0 y el inicio inmediato de M1 en la rama `m1/cpu-prototype`.
 
 ## 1. Objetivo
 
@@ -58,7 +59,7 @@ producción:
 | Remediación M0-T5 | Completada | DeepSeek V4 Flash (`nan/deepseek-v4-flash`): F-01..F-09 corregidos y trazados en `docs/reviews/m0-audit.md` |
 | Re-verificación M0-T6 | Completada (`PASS`) | Gemini 4 Carbon (`gemini-4-carbon`) con `thought_level: "medium"` |
 | Aprobación técnica | Completada | Orchestrator Neon (`gemini-4-neon`), 2026-12-18 |
-| Decisión estratégica propietario | Pendiente | Javier: resolución de `Q-001`..`Q-008` y autorización para cerrar M0 / abrir M1 |
+| Decisión estratégica propietario | **Completada (Aprobada)** | Javier: `Q-001`..`Q-008` y 8 directivas registradas en `ADR 0004`; cierre de M0 y apertura de M1 autorizados |
 
 ## 5. Entregables
 
@@ -81,8 +82,8 @@ producción:
 - [x] Re-verificación independiente M0-T6 (`thought_level: "medium"`) completada con
   `PASS` y registrada en `docs/reviews/m0-audit.md`.
 - [x] Aprobación técnica registrada por Orchestrator (Neon).
-- [ ] Decisión estratégica del propietario (Javier) sobre `Q-001`..`Q-008` para el
-  cierre formal de M0 y apertura de M1.
+- [x] Decisión estratégica del propietario (Javier) sobre `Q-001`..`Q-008` y cierre
+  formal de M0 con apertura de M1 (`ADR 0004`, `LICENSE` Apache-2.0).
 
 ## 6. Criterios de aceptación verificables
 
@@ -94,7 +95,7 @@ producción:
 | M0-AC-04 | Q-001..Q-008 con Contexto, Opciones, Consecuencias, Qué bloquea y Recomendación | `docs/open_questions.md` | Cumplido |
 | M0-AC-05 | Roadmap M0–M10 con las 10 secciones obligatorias en cada hito | `docs/roadmap.md` | Cumplido |
 | M0-AC-06 | Plan M1 con AC ejecutables (M1-AC-01..AC-12) alineados a Rust `--quantize`, `text_norm`, CLI/servicio, benchmark y Voxmancer | `docs/milestones/m1-cpu-prototype-plan.md` | Cumplido |
-| M0-AC-07 | Auditoría independiente M0-T4, remediación M0-T5, re-verificación M0-T6 y aprobación registradas | `docs/reviews/m0-audit.md`, `docs/project_status.md` | **Cumplido técnicamente** (`M0-T6 PASS` + aceptación técnica Neon); cierre formal sujeto a `Q-001`..`Q-008` por Javier |
+| M0-AC-07 | Auditoría independiente M0-T4, remediación M0-T5, re-verificación M0-T6 y aprobación registradas | `docs/reviews/m0-audit.md`, `docs/project_status.md`, `docs/decisions/0004-m0-approval-and-m1-authorization.md` | **Cumplido** (`M0-T6 PASS`, aceptación técnica Neon y cierre formal aprobado por Javier) |
 
 ## 7. Plan de pruebas
 

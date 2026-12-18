@@ -1,8 +1,9 @@
 # Hito M1 — Plan del prototipo CPU de síntesis castellana
 
-Estado: **planificado; no iniciado.** M1 no comienza hasta que M0 esté auditado
-(M0-T4) y re-verificado (M0-T6) y aprobado por Neon, y se resuelvan al menos Q-001,
-Q-003, Q-004 y Q-005. Duración orientativa: 5–8 jornadas efectivas (estimación, no
+Estado: **EN CURSO — autorizado el 2026-12-18 (ver
+[ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md)).** M0 quedó
+formalmente cerrado (`M0-T6 PASS`, `Q-001`..`Q-008` resueltas) y M1 se ejecuta en la
+rama `m1/cpu-prototype`. Duración orientativa: 5–8 jornadas efectivas (estimación, no
 compromiso).
 
 ## 1. Objetivo
@@ -37,16 +38,22 @@ Dentro:
   `--default-voice /ruta/local.safetensors` al arrancar `serve` y servir los
   `.safetensors` locales por un endpoint interno `http://127.0.0.1:...` en
   `voice_url` para selección multi-voz vía `voice_cache`.
-- Prototipo `text_norm` para español: números enteros/decimales, horas, siglas IT
-  principales (`HTTP`, `RTF`, `CPU`, `JSON`, `Docker`), `Ryzen 7 7730U`, glosario IT
-  mínimo, preservación de puntuación/entonación; API con trazabilidad y tests.
+- Prototipo `text_norm` para español **desacoplado del motor de inferencia** (Q-005):
+  números enteros/decimales, fechas, unidades, direcciones IP, versiones de software,
+  horas, moneda, siglas/acrónimos, terminología informática (`HTTP`, `RTF`, `CPU`,
+  `JSON`, `Docker`, `Ryzen 7 7730U`), textos bilingües es/en, **diccionarios de
+  pronunciación configurables** y preservación de puntuación/entonación; API con
+  trazabilidad y tests independientes.
 - CLI `voxforge synth` (salida WAV) y servicio HTTP mínimo: `/health`, `/ready`,
   `/v1/audio/speech` (subconjunto de ADR 0003: `wav`/`pcm`, `voice`, `model`,
-  `input`), streaming y cancelación por desconexión.
-- Arnés de benchmark y evaluación: manifiesto, fingerprint, 5 repeticiones,
-  frío/caliente, `internal_*` vs pared, RSS, CPU, hilos reales, `voice_state_time_s`,
-  offline; roster de frases; retro-transcripción Voxmancer; formulario de escucha
-  humana.
+  `input`), streaming y cancelación por desconexión, con pruebas de contrato SDK
+  OpenAI / LiteLLM.
+- Arnés de benchmark y evaluación: manifiesto, fingerprint, calentamiento, 5
+  repeticiones, semillas, hilos y dispersión (mediana/IQR/p50/p95), frío/caliente,
+  separación estricta de `internal_*`, RTF extremo a extremo y TTFA, RSS, CPU,
+  `voice_state_time_s`, offline; roster de frases; comparativa de rendimiento y
+  **calidad acústica entre FP32 y Q8_0** (directiva #4 ADR 0004);
+  retro-transcripción Voxmancer y formulario de escucha humana ciega.
 - Verificación offline con red bloqueada tras cachear modelos.
 - Informe de M1 y actualización de `docs/project_status.md`.
 
@@ -75,7 +82,7 @@ Fuera:
 
 | Dependencia | Requisito | Estado |
 |---|---|---|
-| M0 aprobado | M0-T4 + M0-T6 + decisiones Q-001..Q-005 | Pendiente |
+| M0 aprobado | M0-T4 + M0-T6 + decisiones Q-001..Q-008 | **Completado** ([ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md)) |
 | Binario Rust | `pocket-tts` release v4.0.1 (asset 3.3.0), SHA-256 del tarball/binario | Verificado en M0 (`generate`); `serve` pendiente M1 |
 | Pesos Castilian 24L | `inferencekey/pocket-tts-spanish-24l-castilian` (`model.safetensors` SHA-256 `c40496bf…`, `config.yaml` `4a750e2…`), `gated=false` | Cacheado en M0 sin token; redescarga explícita en M1 |
 | Tokenizer | `kyutai/pocket-tts-without-voice-cloning` `languages/spanish_24l/tokenizer.json@4e1e0a3e…` | Cacheado y verificado |
@@ -111,12 +118,12 @@ Fuera:
 | M1-AC-02 | Carga del modelo Castilian 24L (o alternativa aprobada) sin token HF y con hashes fijados; binario y config/pesos registrados por SHA-256; estado de voz `.safetensors` exportado específicamente con `pocket-tts export-voice --config <castilian>` (hash de pesos compatible, sin reutilizar `spanish_24l`), inyectado con `--default-voice` o servido por endpoint interno en `voice_url`; sin binarios en Git | `fingerprint.json` con SHA-256; `git ls-files` limpio; ejecución desde caché/descarga pública sin `HF_TOKEN`; verificación de hash de modelo en el estado de voz y de carga vía `voice_cache` |
 | M1-AC-03 | Streaming real en `POST /v1/audio/speech` (WAV `audio/wav` chunked) con TTFA medido al primer byte PCM (`byte > 44` en WAV; `byte > 0` en `pcm`), cabeceras HTTP retenidas hasta ese chunk, timeout de drenaje ante lector lento y cierre abrupto + métrica de error si falla tras `200 OK` | Test de contrato + medición M1: primer chunk PCM antes de terminar la generación; `ttfa_s` reportado por frase con `n=5`; p50 TTFA ≤ 2,0 s en `S_CAST` con 24L Q8_0 (si no se cumple, se reporta y se investiga, no se oculta); test de cliente lento que dispara cierre upstream y libera el worker; test de fallo intra-stream con cierre de stream e incremento de `voxforge_engine_errors_total` |
 | M1-AC-04 | Cancelación por desconexión del cliente: el worker deja de generar en ≤ 500 ms y no quedan procesos huérfanos | Test integración: cliente cierra a mitad; medir tiempo hasta parada con logs/`/proc`; verificar siguiente petición funciona |
-| M1-AC-05 | Prototipo `text_norm` funcional con números, decimales, horas, siglas IT, glosario mínimo y preservación de `¿¡`/puntuación; ≥20 golden tests | `pytest tests/unit/test_text_norm.py` en verde; `normalize(S_TECH)` produce texto hablable esperado; validación humana de reglas |
+| M1-AC-05 | Prototipo `text_norm` desacoplado funcional con números, fechas, unidades, direcciones IP, versiones de software, horas, siglas/IT, textos bilingües, diccionarios de pronunciación configurables y preservación de `¿¡`/puntuación; ≥20 golden tests | `pytest tests/unit/test_text_norm.py` en verde (sin importar motores); `normalize(S_TECH)` y diccionario configurable verificados; validación humana de reglas |
 | M1-AC-06 | Mejora medible en `S_TECH`: retro-transcripción auxiliar antes/después de `text_norm` con misma semilla/modelo, reportada por clip y agregada | WER/CER auxiliares con CrispASR+Nano; objetivo de trabajo WER ≤ 0,30 o reducción relativa ≥ 50 % frente al baseline M0 (0,60–0,85); si no se alcanza, se documenta y se revisa `text_norm`/causa ASR. La mejora se confirma con escucha humana |
 | M1-AC-07 | CLI mínima `voxforge synth` y servicio mínimo (`/health`, `/ready`, `/v1/audio/speech`) operativos con WAV 24 kHz mono PCM s16le, 1 canal, RMS no nulo | Tests CLI/HTTP; `ffprobe` y `ffmpeg volumedetect`/RMS sobre todos los WAV; `/ready` 200 con worker y modelo disponibles |
 | M1-AC-08 | Benchmark reproducible con manifiesto, fingerprint, 5 repeticiones, frío/caliente, métricas `internal_rtf`/`internal_rtfx` y de pared, `weighted_rtf`, RSS (`VmHWM`), hilos reales, `voice_state_time_s`, `load_time_s`; energía `null`+`reason` | `results.jsonl` + `summary.json` + `fingerprint.json`; repetir genera resultados comparables (±10 % RTF); informe generado desde JSON; sin cifras copiadas a mano |
 | M1-AC-09 | Funcionamiento offline verificado con red bloqueada tras cachear modelos, incluido el worker Rust (`HF_HUB_OFFLINE=1` o equivalente) | Prueba con red bloqueada/monkeypatch/sin proxy: `/v1/audio/speech` exitoso; WAV equivalente o documentado; intentos de red registrados en log/strace; resultado documentado |
-| M1-AC-10 | Evaluación dual completa: retro-transcripción Voxmancer de todas las muestras + escucha humana obligatoria (inteligibilidad, naturalidad, *distinción* `/θ/` vs `/s/`, prosodia, números/siglas/IT/code-switching) | Salidas WER/CER por clip; formularios humanos firmados/fechados con taxonomía de defectos; mención explícita de que ASR no prueba distinción |
+| M1-AC-10 | Evaluación dual completa y comparativa FP32 vs Q8_0: retro-transcripción Voxmancer de todas las muestras + evaluación auditiva humana comparando explícitamente FP32 vs Q8_0 (inteligibilidad, naturalidad, *distinción* `/θ/` vs `/s/`, prosodia, números/IPs/versiones/siglas/IT/bilingüe) | Salidas WER/CER por clip (sin sustituir la escucha); formularios/guía de escucha ciega comparativa FP32 vs Q8_0 con taxonomía de defectos y verificación de que Q8_0 no introduce regresiones acústicas |
 | M1-AC-11 | Presupuesto de recursos: pico RSS del worker 24L Q8_0 ≤ 2,0 GB (objetivo observado ~1,75 GB); perfil eco 6L Q8_0 ≤ 600 MB (~441 MB); API < 200 MB; `MemAvailable` ≥ 1 GiB durante los benchmarks | Medición `VmHWM`/RSS en `results.jsonl` y muestreo de `MemAvailable`; si se excede, falla el criterio y se documenta |
 | M1-AC-12 | Documentación y evidencias: informe M1, fingerprint, tabla de frases, límites y decisiones; `text_norm` documentado; estado actualizado; sin binarios/secretos en Git; revisión QA y auditoría | Revisión de `docs/benchmarks/m1/`, `docs/project_status.md`, `git ls-files`, salida de tests/lint/tipado; aprobación de Neon |
 

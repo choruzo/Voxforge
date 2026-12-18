@@ -1,17 +1,18 @@
 # Estado del proyecto
 
 **Última actualización:** 2026-12-18
-**Hito activo:** M0 — Investigación, viabilidad, arquitectura y planificación.
-**Estado de M0:** **auditado (`M0-T6 PASS`) y aceptado técnicamente por Orchestrator
-(Neon) el 2026-12-18; cierre formal y apertura de M1 pendientes únicamente de la
-decisión del propietario sobre `Q-001`..`Q-008`**. M0-T1..M0-T3 completadas; M0-T4
-(auditoría independiente con Gemini 4 Carbon) completada con `PASS_WITH_MINOR_NOTES`
-(0 CRITICAL, 0 HIGH, 3 MEDIUM, 6 LOW); M0-T5 aplicó la remediación de F-01..F-09;
-M0-T6 (re-verificación con Gemini 4 Carbon, `thought_level: "medium"`) completada con
-**`PASS`**. No hay prototipo, código de producción ni release.
+**Hito activo:** **M1 — Prototipo CPU de síntesis castellana** (autorizado el 2026-12-18).
+**Estado de M0:** **CERRADO Y APROBADO (2026-12-18; ver
+[ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md)).** M0-T1..M0-T6
+completadas (`M0-T4 PASS_WITH_MINOR_NOTES`, `M0-T5` remediación F-01..F-09,
+`M0-T6 PASS`), aprobación técnica de Neon concedida y resolución formal de
+`Q-001`..`Q-008` por Javier con 8 directivas adicionales (`LICENSE` Apache-2.0, ADRs
+`0001`..`0004` en estado `Aceptado`). Resultados M0 clasificados como exploratorios.
 
-**Rama de trabajo:** `m0/research-architecture`, partiendo de `main` en
-`a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`. `main` intacto; sin `git push`, sin merge.
+**Rama de trabajo activa:** `m1/cpu-prototype` (creada desde el estado final aceptado
+de `m0/research-architecture`). `main` intacto en
+`a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`; sin `git push`, sin merge, sin tags ni
+releases hasta autorización explícita.
 
 ## 1. Agentes verificados del entorno
 
@@ -160,28 +161,30 @@ FP32 1T = 3.02 s, torchao 1T = 22.22 s (no repetido, primera cuantización).
    OSI/CC-BY; `piper1-gpl`, `espeak-ng` y `ffmpeg --enable-gpl` son fronteras GPL;
    voces `CC-BY-NC` excluidas.
 
-## 5. Preguntas abiertas
+## 5. Preguntas abiertas (M0 resueltas en ADR 0004)
 
-Detalle completo con opciones, consecuencias, bloqueos y recomendación en
-[open_questions.md](open_questions.md). Ninguna está resuelta aún.
+Todas las preguntas `Q-001`..`Q-008` de M0 fueron aprobadas con precisiones por el
+propietario el 2026-12-18. Ver detalle completo en
+[open_questions.md](open_questions.md) y
+[ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md).
 
-| ID | Pregunta | Recomendación M0 | Bloquea |
-|---|---|---|---|
-| Q-001 | Licencia del código (Apache-2.0 vs MIT) y aceptación de pesos `CC-BY-4.0 + Prohibited use` | Apache-2.0 + no redistribuir pesos + aceptación explícita | Cierre M0, M7 |
-| Q-002 | Idioma documentación interna vs README/código/API | Docs español; README/código/API inglés | Convención M0/M1 |
-| Q-003 | Motor y modelo por defecto M1 | Rust `pocket-tts serve --quantize` + Castilian 24L; eco 6L Q8_0; Python FP32 referencia | Inicio M1 |
-| Q-004 | Flujo sin token HF vs descarga gated opcional | Público por defecto (`inferencekey` + `without-voice-cloning`); `kyutai/pocket-tts` gated opcional con token | Onboarding M1 |
-| Q-005 | Obligatoriedad de `text_norm` desde M1/M2 | Obligatorio: prototipo M1, completo M2/M3 | AC M1/M2 |
-| Q-006 | Política estricta `POST /v1/audio/speech` | 422 honesto para parámetros no soportados + tests OpenAI/LiteLLM | Contrato M2 |
-| Q-007 | Catálogo de voces y clonación opt-in con consentimiento | Excluir CC-BY-NC; `lola` por defecto; clonación desactivada M1–M5, opt-in M6 | Catálogo M1, clonación M6 |
-| Q-008 | Aprobación cierre M0, autorización M1 y commits locales | Cerrar tras M0-T6; resolver Q-001..Q-007; commits locales en ramas de hito sin merge/push a `main` | Paso a M1 |
+| ID | Decisión aprobada (2026-12-18) | Registro |
+|---|---|---|
+| Q-001 | Apache-2.0 para código propio; separación estricta; no redistribuir pesos/voces; revisión legal obligatoria pre-distribución | ADR 0004, ADR 0001 |
+| Q-002 | Docs internos en español; README/código/logs/API en inglés | ADR 0004, ADR 0001 |
+| Q-003 | Rust principal M1 (Castilian 24L Q8_0 default, Spanish 6L Q8_0 eco); Python FP32 solo referencia/auxiliar; selección final en M2/M3 | ADR 0004, ADR 0002 |
+| Q-004 | Sin `HF_TOKEN` por defecto; descargas explícitas con SHA-256; operación completamente offline tras instalar | ADR 0004, ADR 0002 |
+| Q-005 | `text_norm` español de primera clase desacoplado del motor, con diccionarios configurables, IPs, versiones, fechas, unidades y bilingüe | ADR 0004, ADR 0001 |
+| Q-006 | Contrato OpenAI estricto (HTTP 422); validar SDK OpenAI y LiteLLM | ADR 0004, ADR 0003 |
+| Q-007 | Clonación desactivada por defecto; excluir voces incompatibles (`CC-BY-NC`) | ADR 0004, ADR 0001 |
+| Q-008 | Cierre formal M0 e inicio M1 en `m1/cpu-prototype`; commits locales autorizados; `main`/push/merge/tags/releases restringidos | ADR 0004 |
 
 ## 6. Bloqueos y riesgos actuales
 
 | ID | Bloqueo/riesgo | Impacto | Mitigación / siguiente acción |
 |---|---|---|---|
-| B-01 | ~~M0-T6 (re-verificación) sin realizar~~ | **Resuelto (`M0-T6 PASS`)** | Verificado por Gemini 4 Carbon (`thought_level: "medium"`) y aceptado técnicamente por Neon → [reviews/m0-audit.md](reviews/m0-audit.md) |
-| B-02 | Q-001..Q-008 sin resolver | Bloquea cierre formal de M0 y apertura de M1 | Decisión estratégica y legal del propietario (Javier) sobre [open_questions.md](open_questions.md) |
+| B-01 | ~~M0-T6 (re-verificación) sin realizar~~ | **Resuelto (`M0-T6 PASS`)** | Verificado por Gemini 4 Carbon (`thought_level: "medium"`) → [reviews/m0-audit.md](reviews/m0-audit.md) |
+| B-02 | ~~Q-001..Q-008 sin resolver~~ | **Resuelto (2026-12-18)** | Aprobado por Javier con 8 directivas adicionales → [ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md) |
 | R-01 | Evidencia M0 con `n=1` y 2 frases | Conclusión preliminar | No usarla como benchmark M1; M1 exige 5 reps, set mínimo, IC |
 | R-02 | Causa de `S_TECH` no aislada | Diagnóstico incierto | Evaluación dual (escucha humana + ASR auxiliar + segundo ASR si posible) |
 | R-03 | `serve`/offline Rust no probados | Riesgo en M1 | AC M1 específicos (streaming, cancelación, offline, RSS) |
@@ -192,16 +195,19 @@ Detalle completo con opciones, consecuencias, bloqueos y recomendación en
 
 ## 7. Próximos pasos exactos
 
-1. **Propietario (Javier):** resolver `Q-001`..`Q-008` (mínimo `Q-001`..`Q-005` y
-   `Q-008`) en [open_questions.md](open_questions.md), pasar de `Propuesto` a
-   `Aceptado` los ADRs correspondientes y autorizar el cierre formal de M0 y el inicio
-   de M1 (sin `git push` ni merge a `main` sin autorización).
-2. **Cierre formal de M0 y apertura de M1** tras la confirmación del propietario.
-3. **M1:** ejecutar [milestones/m1-cpu-prototype-plan.md](milestones/m1-cpu-prototype-plan.md),
-   empezando por: (a) fijar SHA del binario Rust y probar `serve --quantize` real
-   (`/health`, `/tts`, streaming, cancelación, offline) con voz exportada
-   específicamente para Castilian 24L, (b) prototipo `text_norm`, (c) CLI/servicio
-   mínimo, (d) benchmark reproducible y evaluación dual.
+1. **M1-T1 (`m1/cpu-prototype`, DeepSeek V4 Flash):** implementar `pyproject.toml`
+   (Apache-2.0, sin torch), manifiestos SHA-256 + `tools/fetch_artifacts.py`,
+   `text_norm` desacoplado con diccionarios configurables, adaptador `RustPocketEngine`
+   (`--quantize` Q8_0 + FP32 comparativo), servicio `/health`/`/ready`/`/metrics`/
+   `/v1/audio/speech` estricto + CLI y tests unitarios/de contrato (OpenAI SDK).
+2. **M1-T2 (`m1/cpu-prototype`, DeepSeek V4 Flash):** ejecutar pruebas reales en CPU
+   (`serve` streaming, TTFA `byte > 44`, cancelación, `slow-reader`, offline),
+   protocolo reproducible (warmup, 5 reps, semillas, hilos, dispersión), comparativa
+   **FP32 vs Q8_0** (rendimiento y calidad acústica con Voxmancer + pack de escucha
+   humana ciega).
+3. **M1-T3 / M1-T4:** auditoría independiente de M1 por Gemini 4 Carbon
+   (`thought_level: "medium"` para revisión documental o según riesgo), remediación si
+   aplica y revisión final de Neon.
 
 ## 8. Mapa de documentación viva
 
@@ -217,8 +223,9 @@ Detalle completo con opciones, consecuencias, bloqueos y recomendación en
 - [validation.md](validation.md) — protocolo de benchmarks y calidad.
 - [decisions/0001-initial-architecture-and-scope.md](decisions/0001-initial-architecture-and-scope.md),
   [decisions/0002-primary-tts-candidate-and-runtimes.md](decisions/0002-primary-tts-candidate-and-runtimes.md),
-  [decisions/0003-openai-speech-contract.md](decisions/0003-openai-speech-contract.md)
-  — ADRs propuestos.
+  [decisions/0003-openai-speech-contract.md](decisions/0003-openai-speech-contract.md),
+  [decisions/0004-m0-approval-and-m1-authorization.md](decisions/0004-m0-approval-and-m1-authorization.md)
+  — ADRs aceptados.
 - [open_questions.md](open_questions.md) — Q-001..Q-008.
 - [roadmap.md](roadmap.md) — M0–M10.
 - [milestones/m0-research-and-architecture.md](milestones/m0-research-and-architecture.md),

@@ -1,12 +1,12 @@
 # ADR 0002 — Candidato TTS principal y runtimes para CPU
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (2026-12-18; ver ADR 0004)
 - **Fecha:** 2026-12-18
-- **Decisores:** propietario del proyecto (pendiente de aprobación); auditoría M0-T4
+- **Decisores:** propietario del proyecto (Javier) y Orchestrator (Neon); auditoría M0-T4/M0-T6 por Gemini 4 Carbon
 - **Relacionado:** `docs/research/tts_candidates.md`,
   `docs/research/inference_and_quantization.md`,
   `docs/benchmarks/m0/m0_probe_report.md`, `docs/open_questions.md` (Q-001, Q-003,
-  Q-004), ADR 0001
+  Q-004), ADR 0001, ADR 0004
 
 ## Contexto
 
@@ -45,18 +45,23 @@ RAM, sin token HF):
    exportación de estado de voz y diagnóstico**, nunca como motor runtime de la API ni
    como dependencia importada por ella. `torchao` INT8 en Python no se activa por
    defecto.
-5. **GGUF/ONNX/castilian:** exploración en M3; no bloquea M1 y no se promete como
-   ruta lista. Se prefiere `ServeurpersoCom/pockettts.cpp` + GGUF (MIT/CC-BY-4.0) para
-   la pista GGUF si la conversión del fine-tune se valida.
-6. **Sin dependencia de token HF por defecto** (Q-004): el flujo estándar usa
-   `inferencekey/pocket-tts-spanish-24l-castilian` (`gated=false`, HTTP 200 público) y
-   `kyutai/pocket-tts-without-voice-cloning` (`gated=false`) para tokenizer y voz; la
-   descarga de `kyutai/pocket-tts` (`gated=auto`) es opcional con token del usuario.
+5. **GGUF/ONNX/castilian:** exploración en M3 (viabilidad GGUF Q8_0 y Q4_K_M para
+   Castilian 24L sin comprometer prematuramente el runtime de producción); la selección
+   definitiva de backend y cuantización queda respaldada por los resultados de M2/M3
+   (Q-003 y directiva #6 de ADR 0004).
+6. **Sin dependencia de token HF por defecto** (Q-004): descargas explícitas,
+   verificables por SHA-256 y reproducibles usando
+   `inferencekey/pocket-tts-spanish-24l-castilian` (`gated=false`) y
+   `kyutai/pocket-tts-without-voice-cloning` (`gated=false`); tras instalar los
+   artefactos, operación completamente offline. La descarga de `kyutai/pocket-tts`
+   (`gated=auto`) queda opcional con token del usuario.
 7. **Validación en M1:** medir `serve` real por HTTP (health, streaming, TTFA,
-   cancelación al desconectar, parada de generación, RSS, hilos, offline) antes de
-   congelar el default. Si el servidor Rust no conserva cancelación/estabilidad, se
-   documenta y se activa el plan de contingencia (proceso por petición o adaptador
-   que mate el worker) sin cambiar silenciosamente de modelo.
+   cancelación al desconectar, parada de generación, RSS, hilos, offline) y ejecutar
+   **pruebas comparativas de rendimiento y calidad acústica entre FP32 y Q8_0**
+   (directiva #4 de ADR 0004) antes de consolidar el prototipo. Si el servidor Rust
+   no conserva cancelación/estabilidad, se documenta y se activa el plan de
+   contingencia (proceso por petición o adaptador que mate el worker) sin cambiar
+   silenciosamente de modelo.
 
 ## Consecuencias
 

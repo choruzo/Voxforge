@@ -6,9 +6,10 @@
 **Fecha:** 2026-12-18.
 **Rama de trabajo:** `m0/research-architecture` (`main` intacto; sin `git push` ni
 merge).
-**Estado de M0:** **auditado (`M0-T6 PASS`) y aceptado técnicamente por Orchestrator
-(Neon) el 2026-12-18; cierre formal y apertura de M1 pendientes únicamente de la
-decisión estratégica del propietario sobre `Q-001`..`Q-008`**.
+**Estado de M0:** **CERRADO Y APROBADO (2026-12-18; ver
+[ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md)).** Auditado
+(`M0-T6 PASS`), aceptado técnicamente por Orchestrator Neon y cerrado formalmente tras
+la aprobación de `Q-001`..`Q-008` por Javier.
 
 ---
 
@@ -162,16 +163,16 @@ Se re-ejecutaron tras las ediciones:
 
 ---
 
-## 4. Aprobación técnica de Orchestrator (Neon)
+## 4. Aprobación técnica de Orchestrator (Neon) y cierre formal de M0
 
 - **Fecha:** 2026-12-18.
-- **Decisión:** **Aceptación técnica de M0 concedida** tras inspección directa de las
-  evidencias brutas de M0-T1, la auditoría de Voxmancer y licencias M0-T2, la
-  corrección del parser multi-chunk de Rust en `docs/benchmarks/m0/probe_results.json`,
-  la auditoría independiente M0-T4 (`PASS_WITH_MINOR_NOTES`) y la re-verificación
-  independiente M0-T6 (`PASS`).
-- **Condición restante para el cierre formal y apertura de M1:** resolución explícita
-  por parte del propietario (Javier) de las preguntas abiertas y decisiones
-  estratégicas/legales `Q-001`..`Q-008` en [open_questions.md](../open_questions.md).
-  No se escribe código en `src/` ni se realiza `git push` o merge en `main` hasta
-  autorización.
+- **Decisión técnica (Neon):** **Aceptación técnica de M0 concedida** tras inspección
+  directa de las evidencias brutas de M0-T1, la auditoría de Voxmancer y licencias
+  M0-T2, la corrección del parser multi-chunk de Rust en
+  `docs/benchmarks/m0/probe_results.json`, la auditoría independiente M0-T4
+  (`PASS_WITH_MINOR_NOTES`) y la re-verificación independiente M0-T6 (`PASS`).
+- **Cierre formal y apertura de M1 (Javier, 2026-12-18):** El propietario aprobó
+  `Q-001`..`Q-008` junto con 8 directivas adicionales en
+  [ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md), declarando M0
+  formalmente cerrado y autorizando el inicio inmediato de M1 en la rama
+  `m1/cpu-prototype` (`main`, `push`, `merge`, tags y releases siguen restringidos).

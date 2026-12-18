@@ -1,17 +1,16 @@
 # Roadmap M0–M10
 
-Estado: **M0 auditado (`M0-T6 PASS`) y aceptado técnicamente por Orchestrator Neon
-(2026-12-18); pendiente aprobación del propietario sobre `Q-001`..`Q-008` para cerrar
-M0 y autorizar M1.** Los hitos se cierran con evidencias, no con fechas. Un hito no se
+Estado: **M0 cerrado y aprobado (`ADR 0004`, 2026-12-18); M1 autorizado y en curso en
+`m1/cpu-prototype`.** Los hitos se cierran con evidencias, no con fechas. Un hito no se
 abre hasta que el anterior está auditado y aprobado. Cada hito incluye las 10 secciones
 obligatorias de la Constitución §7: Objetivo, Alcance, Exclusiones, Dependencias,
 Entregables, Criterios de aceptación verificables, Plan de pruebas, Riesgos, Evidencias
 requeridas y Condiciones de cierre.
 
-| Hito | Tema | Salida principal |
+| Hito | Tema | Estado / Salida principal |
 |---|---|---|
-| M0 | Investigación, viabilidad, arquitectura y planificación | Documentación viva, sondas, ADRs, Q-001..Q-008, roadmap |
-| M1 | Prototipo CPU de síntesis castellana | Rust Pocket TTS Q8_0 + `text_norm` prototipo + benchmark reproducible + evaluación dual |
+| **M0** | Investigación, viabilidad, arquitectura y planificación | **Cerrado y aprobado (`ADR 0004`)**: documentación viva, sondas exploratorias, ADRs, Q-001..Q-008 |
+| **M1** | Prototipo CPU de síntesis castellana | **En curso (`m1/cpu-prototype`)**: Rust Pocket TTS Q8_0 + `text_norm` + comparativa FP32 vs Q8_0 + benchmark |
 | M2 | Backend modular, API y contrato OpenAI | Monolito modular, cola/storage, auth, `/v1/audio/speech`, tests de contrato |
 | M3 | Cuantización alternativa (GGUF/ONNX) y `text_norm` v1 | Informe de conversión castilian GGUF/ONNX y normalizador español completo |
 | M4 | Observabilidad, rendimiento y perfiles CPU | `/metrics`, dashboard, perfiles, concurrencia, soak, energía `null` |
@@ -24,7 +23,10 @@ requeridas y Condiciones de cierre.
 
 ---
 
-## M0 — Investigación, viabilidad, arquitectura y planificación
+## M0 — Investigación, viabilidad, arquitectura y planificación (CERRADO)
+
+> **Estado: Cerrado y aprobado (2026-12-18; ver [ADR 0004](decisions/0004-m0-approval-and-m1-authorization.md)).**
+> Resultados M0 etiquetados como exploratorios (no benchmarks definitivos).
 
 ### 1. Objetivo
 Reducir la incertidumbre técnica, legal y de producto antes de escribir código:

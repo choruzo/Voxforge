@@ -23,6 +23,8 @@ __pycache__/
 
 # Runtime data and build output
 data/
+artifacts/
+.voxforge/
 tmp/
 dist/
 build/

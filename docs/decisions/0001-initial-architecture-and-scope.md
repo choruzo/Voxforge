@@ -1,11 +1,10 @@
 # ADR 0001 — Arquitectura inicial y alcance del MVP
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (2026-12-18; ver ADR 0004)
 - **Fecha:** 2026-12-18
-- **Decisores:** propietario del proyecto (pendiente de aprobación); auditoría M0-T4
-  por Gemini 4 Carbon
+- **Decisores:** propietario del proyecto (Javier) y Orchestrator (Neon); auditoría M0-T4/M0-T6 por Gemini 4 Carbon
 - **Relacionado:** `docs/architecture.md`, `docs/roadmap.md`, `docs/open_questions.md`
-  (Q-001, Q-005, Q-007), ADR 0002, ADR 0003
+  (Q-001, Q-005, Q-007), ADR 0002, ADR 0003, ADR 0004
 
 ## Contexto
 
@@ -33,10 +32,11 @@ MVP antes de escribir código. La evidencia M0-T1 muestra que:
    `pocket-tts serve --quantize` (ver ADR 0002).
 3. **Interfaz adaptadora:** protocolo `Synthesizer` con capacidades declaradas y
    validadas en `/ready`; prohibido `if engine == ...` fuera de `engines/`.
-4. **`text_norm` español es módulo de primera clase desde M1/M2** (Q-005):
-   normaliza números, decimales, fechas, horas, moneda, siglas, glosario IT,
-   *code-switching* es/en y puntuación española `¿¡`, preservando prosodia y
-   trazabilidad.
+4. **`text_norm` español es módulo de primera clase desacoplado del motor desde M1/M2**
+   (Q-005): normaliza números, decimales, fechas, unidades, direcciones IP,
+   versiones de software, siglas, acrónimos, glosario IT, textos bilingües es/en,
+   puntuación española `¿¡` y **diccionarios de pronunciación configurables**,
+   permitiendo evaluación y evolución independientes del motor de inferencia.
 5. **Alcance del MVP (M1–M2):** síntesis de texto a WAV/PCM 24 kHz mono en CPU,
    streaming de chunks, cancelación por desconexión, voz del catálogo permitido
    (`alba-mackenna/casual.wav` CC-BY-4.0 o clip público CC0 de Common Voice
@@ -49,9 +49,13 @@ MVP antes de escribir código. La evidencia M0-T1 muestra que:
    UI web (M5), GGUF/ONNX castilian (exploración M3), GPU (no requerida), diarización,
    VAD de micrófono, transcripción de ficheros, búsqueda, subtítulos, análisis LLM,
    Docker/release (M7).
-7. **Idiomas:** documentación interna en español; README público, código e
-   identificadores de API en inglés, sujeto a Q-002.
-8. **Licencia de código:** propuesta sujeta a Q-001; ningún peso/audio en Git.
+7. **Idiomas:** documentación interna (`docs/`, `AGENTS.md`) en español; README
+   público, código, identificadores, logs y mensajes de API en inglés (aprobado en
+   Q-002 / ADR 0004).
+8. **Licencia de código:** **Apache-2.0** para el código propio de Voxforge (`LICENSE`);
+   separación estricta de pesos, voces y artefactos derivados, sin redistribución, y
+   revisión legal obligatoria antes de distribución pública o explotación comercial
+   (aprobado en Q-001 / ADR 0004).
 9. **Gestión de voz en M1 (corrección F-01):** con el fine-tune Castilian 24L
    cargado vía `--config` (`Origin::Custom`), el worker Rust rechaza nombres
    predefinidos como `lola` (`model.rs:242`, `defaults.rs:173`) y el MP3 de `lola`

@@ -1,10 +1,10 @@
 # ADR 0003 — Contrato estricto de `POST /v1/audio/speech`
 
-- **Estado:** Propuesto
+- **Estado:** Aceptado (2026-12-18; ver ADR 0004)
 - **Fecha:** 2026-12-18
-- **Decisores:** propietario del proyecto (pendiente de aprobación); auditoría M0-T4
+- **Decisores:** propietario del proyecto (Javier) y Orchestrator (Neon); auditoría M0-T4/M0-T6 por Gemini 4 Carbon
 - **Relacionado:** `docs/architecture.md` §9, `docs/open_questions.md` (Q-006),
-  `docs/validation.md`; patrón de `docs/adr/0005-openai-compatibility.md` de Voxmancer
+  `docs/validation.md`, ADR 0004; patrón de `docs/adr/0005-openai-compatibility.md` de Voxmancer
 
 ## Contexto
 
