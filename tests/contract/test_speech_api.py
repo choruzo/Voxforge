@@ -200,6 +200,14 @@ def _metric_value(metrics_text: str, name: str, labels: str) -> float:
 def test_health_ready_metrics_and_normalize_endpoint(tmp_path: Path) -> None:
     with _speech_server(tmp_path) as (base_url, config, _engine, _settings):
         with httpx.Client(base_url=base_url, timeout=5.0) as client:
+            long_number = client.post(
+                "/api/v1/text/normalize",
+                json={"text": "123456789012"},
+            )
+            assert long_number.status_code == 200, long_number.text
+            assert long_number.json()["normalized_text"] == (
+                "uno dos tres cuatro cinco seis siete ocho nueve cero uno dos"
+            )
             health = client.get("/health")
             assert health.status_code == 200
             assert health.json() == {"status": "ok"}
@@ -233,7 +241,7 @@ def test_health_ready_metrics_and_normalize_endpoint(tmp_path: Path) -> None:
             assert "las siete y cuarto" in payload["normalized_text"]
             assert "doce euros con cincuenta céntimos" in payload["normalized_text"]
             assert "veintiún euros" in payload["normalized_text"]
-            assert payload["version"] == "0.1"
+            assert payload["version"] == "0.1.1"
             assert payload["chunks"]
             assert "currency" in payload["applied_rules"]
 
@@ -380,6 +388,49 @@ def test_strict_adr0003_rejections(
         assert str(payload.get("input", ""))[:10] not in error["message"] or not payload.get(
             "input"
         )
+
+
+def test_malicious_host_header_cannot_inject_voice_url(tmp_path: Path) -> None:
+    from voxforge.voices.catalog import VoiceEntry
+
+    settings, engine, config = _make_engine(
+        tmp_path,
+        config_overrides={"pcm_delay_s": 0.0, "chunks": 1, "chunk_size": 1200},
+    )
+    catalog = VoiceCatalog(
+        artifacts_dir=settings.artifacts_dir,
+        enable_cloning=settings.enable_voice_cloning,
+    )
+    catalog.add(
+        VoiceEntry(
+            voice_id="roberto",
+            model_id="castilian-24l",
+            model_weights_sha256=CASTILIAN_24L_WEIGHTS_SHA256,
+            license="CC-BY-4.0",
+            source="test/second-voice.wav",
+            voice_state_path=tmp_path / "roberto.safetensors",
+        )
+    )
+    registry = EngineRegistry()
+    registry.register(engine, models=MODELS)
+    registry.set_default_model("castilian-24l")
+    app = create_app(settings, registry=registry, catalog=catalog)
+    with _run_app(app) as base_url:
+        app_port = int(base_url.rsplit(":", 1)[1])
+        response = httpx.post(
+            f"{base_url}/v1/audio/speech",
+            json=_speech_payload(voice="roberto"),
+            headers={"Host": "evil.attacker.com:9999"},
+            timeout=10.0,
+        )
+        assert response.status_code == 200, response.text
+        assert response.content[:4] == b"RIFF"
+    events = _events(config)
+    request_lines = [line for line in events if line.startswith("request_start")]
+    assert len(request_lines) == 1
+    expected = f"voice_url=http://127.0.0.1:{app_port}/internal/voices/roberto.safetensors"
+    assert expected in request_lines[0]
+    assert "evil.attacker.com" not in request_lines[0]
 
 
 @pytest.mark.parametrize("response_format", ["wav", "pcm"])

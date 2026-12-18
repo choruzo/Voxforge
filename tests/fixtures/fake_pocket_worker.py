@@ -116,7 +116,8 @@ async def _handle_client(
             config = _load_config(config_path)
             params = parse_qs(body.decode("utf-8", errors="replace"))
             _ = params.get("text", [""])[0]
-            _log(config_path, "request_start")
+            voice_url = params.get("voice_url", [""])[0]
+            _log(config_path, f"request_start voice_url={voice_url}")
             writer.write(
                 b"HTTP/1.1 200 OK\r\nContent-Type: audio/wav\r\n"
                 b"Transfer-Encoding: chunked\r\nConnection: close\r\n\r\n"

@@ -48,6 +48,24 @@ S_CAST = (
         ("24000", "veinticuatro mil"),
         ("1000000", "un millón"),
         ("2000000", "dos millones"),
+        (
+            "123456789012",
+            "uno dos tres cuatro cinco seis siete ocho nueve cero uno dos",
+        ),
+        (
+            "1000000000",
+            "uno cero cero cero cero cero cero cero cero cero",
+        ),
+        (
+            "0,1234567890123",
+            "cero coma uno dos tres cuatro cinco seis siete ocho nueve cero uno dos tres",
+        ),
+        ("ID1234567890", "ID1234567890"),
+        ("/datos/Voxforge", "barra datos barra vóxforch"),
+        (
+            "Guarda los datos en /datos/Voxforge.",
+            "Guarda los datos en barra datos barra vóxforch.",
+        ),
         ("21 euros", "veintiún euros"),
         ("21 páginas", "veintiuna páginas"),
         ("1 euro", "un euro"),

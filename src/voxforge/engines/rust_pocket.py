@@ -13,6 +13,7 @@ import time
 from collections.abc import AsyncIterator, Sequence
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import httpx
 
@@ -37,6 +38,49 @@ from voxforge.voices.catalog import (
 
 GENERATED_RE = re.compile(r"Generated:\s*(\d+)\s*ms of audio in\s*(\d+)\s*ms")
 WAV_HEADER_SIZE = 44
+LOOPBACK_HOSTS = frozenset({"127.0.0.1", "localhost", "::1"})
+
+
+def validate_internal_voice_url(voice_url: str) -> None:
+    """Fail closed unless ``voice_url`` targets our own loopback voice endpoint."""
+
+    try:
+        parsed = urlsplit(voice_url)
+    except ValueError as exc:
+        raise ValidationError(
+            "voice_url must be a local /internal/voices/*.safetensors URL",
+            code="invalid_voice_url",
+            param="voice",
+        ) from exc
+    path = parsed.path
+    prefix = "/internal/voices/"
+    invalid = (
+        parsed.scheme != "http"
+        or parsed.hostname not in LOOPBACK_HOSTS
+        or parsed.username is not None
+        or parsed.password is not None
+        or parsed.query != ""
+        or parsed.fragment != ""
+        or ".." in voice_url
+        or "\\" in voice_url
+        or not path.startswith(prefix)
+        or not path.endswith(".safetensors")
+        or path.count("/") != 3
+    )
+    filename = path[len(prefix) :] if path.startswith(prefix) else ""
+    if (
+        invalid
+        or not filename
+        or filename in {".safetensors"}
+        or "/" in filename
+        or "\\" in filename
+        or ".." in filename
+    ):
+        raise ValidationError(
+            "voice_url must be a local /internal/voices/*.safetensors URL",
+            code="invalid_voice_url",
+            param="voice",
+        )
 
 
 def _find_free_port() -> int:
@@ -290,7 +334,8 @@ class RustPocketEngine:
         health_url = f"http://127.0.0.1:{port}/health"
         try:
             async with httpx.AsyncClient(
-                timeout=httpx.Timeout(connect=0.5, read=0.5, write=0.5, pool=0.5)
+                timeout=httpx.Timeout(connect=0.5, read=0.5, write=0.5, pool=0.5),
+                trust_env=False,
             ) as client:
                 while time.monotonic() < deadline:
                     if proc.returncode is not None:
@@ -393,7 +438,8 @@ class RustPocketEngine:
             return False
         try:
             async with httpx.AsyncClient(
-                timeout=httpx.Timeout(connect=0.5, read=1.0, write=0.5, pool=0.5)
+                timeout=httpx.Timeout(connect=0.5, read=1.0, write=0.5, pool=0.5),
+                trust_env=False,
             ) as client:
                 response = await client.get(f"http://127.0.0.1:{self._port}/health")
             return response.status_code == 200
@@ -451,6 +497,8 @@ class RustPocketEngine:
                 code="unsupported_response_format",
                 param="response_format",
             )
+        if request.voice_url:
+            validate_internal_voice_url(request.voice_url)
         async with self._generation_lock:
             await self._ensure_started_locked()
             if self._idle_task is not None and not self._idle_task.done():
@@ -507,9 +555,11 @@ class RustPocketEngine:
         url = f"http://127.0.0.1:{self._port}/tts"
         form: dict[str, str] = {"text": request.text}
         if request.voice_url:
+            validate_internal_voice_url(request.voice_url)
             form["voice_url"] = request.voice_url
         client = httpx.AsyncClient(
-            timeout=httpx.Timeout(connect=5.0, read=None, write=10.0, pool=5.0)
+            timeout=httpx.Timeout(connect=5.0, read=None, write=10.0, pool=5.0),
+            trust_env=False,
         )
         self._active_client = client
         response: httpx.Response | None = None

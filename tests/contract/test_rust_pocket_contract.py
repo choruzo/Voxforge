@@ -25,6 +25,7 @@ from voxforge.engines.base import (
     EngineUnavailableError,
     SynthesisChunk,
     SynthesisRequest,
+    ValidationError,
 )
 from voxforge.engines.rust_pocket import RustPocketEngine
 from voxforge.voices.catalog import (
@@ -240,6 +241,54 @@ def test_idle_timeout_stops_worker_cleanly(tmp_path: Path) -> None:
 
     asyncio.run(_run())
     _ = settings
+
+
+@pytest.mark.parametrize(
+    "voice_url",
+    [
+        "https://evil.example/a.safetensors",
+        "http://169.254.169.254/internal/voices/a.safetensors",
+        "http://127.0.0.1:1234/internal/voices/../evil.safetensors",
+        "http://127.0.0.1:1234/internal/voices/sub/a.safetensors",
+        "http://127.0.0.1:1234/internal/voices/a.txt",
+        "http://127.0.0.1:1234/other/a.safetensors",
+    ],
+)
+def test_engine_rejects_untrusted_voice_url(tmp_path: Path, voice_url: str) -> None:
+    _settings, engine, config = _make_engine(tmp_path)
+
+    async def _run() -> None:
+        with pytest.raises(ValidationError) as exc_info:
+            await _collect(engine, _request(voice_url=voice_url))
+        assert exc_info.value.code == "invalid_voice_url"
+        assert exc_info.value.param == "voice"
+        await engine.close()
+
+    asyncio.run(_run())
+    assert not _events(config), "invalid voice_url must be rejected before requesting the worker"
+
+
+def test_engine_clients_ignore_environment_proxy(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("HTTP_PROXY", "http://127.0.0.1:9")
+    monkeypatch.setenv("HTTPS_PROXY", "http://127.0.0.1:9")
+    monkeypatch.setenv("ALL_PROXY", "http://127.0.0.1:9")
+    monkeypatch.setenv("NO_PROXY", "")
+    _settings, engine, _config = _make_engine(
+        tmp_path,
+        config_overrides={"pcm_delay_s": 0.0, "chunks": 1, "chunk_size": 1200},
+    )
+
+    async def _run() -> None:
+        await engine.ensure_ready()
+        assert await engine.health() is True
+        chunks = await _collect(engine, _request())
+        assert chunks and chunks[0].data[:4] == b"RIFF"
+        await engine.close()
+
+    asyncio.run(_run())
 
 
 def test_voice_manifest_missing_fails_start(tmp_path: Path) -> None:

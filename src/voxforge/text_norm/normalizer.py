@@ -7,7 +7,7 @@ from dataclasses import dataclass, field
 from voxforge.text_norm.dictionary import PronunciationDictionary, default_dictionary
 from voxforge.text_norm.rules import apply_rules, chunk_text
 
-NORMALIZER_VERSION = "0.1"
+NORMALIZER_VERSION = "0.1.1"
 MAX_TOKEN_PER_CHUNK = 50
 
 

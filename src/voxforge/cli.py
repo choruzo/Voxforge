@@ -202,6 +202,13 @@ def main(argv: list[str] | None = None) -> int:
                 **({"port": args.port} if args.port is not None else {}),
             }
         )
+        if not cfg.is_loopback:
+            print(
+                "error: refusing to expose the API outside loopback without authentication "
+                "(M1 supports only 127.0.0.1, localhost or ::1)",
+                file=sys.stderr,
+            )
+            return 2
         app = create_app(cfg)
         uvicorn.run(app, host=cfg.host, port=cfg.port, log_level="info")
         return 0

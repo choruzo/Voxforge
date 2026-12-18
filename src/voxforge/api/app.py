@@ -388,7 +388,16 @@ def create_app(
             response_format="wav" if payload.response_format == "wav" else "pcm",
             started_at=started,
         )
-        voice_url_base = str(request.base_url).rstrip("/")
+        # Never derive the internal voice URL from the client-supplied Host header:
+        # that would allow SSRF against an arbitrary host. Always use local loopback
+        # and the bound server port when the server is listening on loopback.
+        server = request.scope.get("server")
+        server_port = cfg.port
+        if server is not None and len(server) >= 2:
+            server_host = str(server[0]).strip("[]")
+            if server_host in {"127.0.0.1", "localhost", "::1"} and isinstance(server[1], int):
+                server_port = int(server[1])
+        voice_url_base = f"http://127.0.0.1:{server_port}"
         stream = service.stream(synthesis_request, voice_url_base=voice_url_base)
         try:
             first_chunk = await anext(stream)

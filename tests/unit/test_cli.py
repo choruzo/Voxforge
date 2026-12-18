@@ -12,6 +12,7 @@ import wave
 from pathlib import Path
 
 from voxforge.cli import _finalize_wav_header, main
+from voxforge.text_norm import NORMALIZER_VERSION
 
 FIXTURE_WORKER = Path(__file__).resolve().parents[1] / "fixtures" / "fake_pocket_worker.py"
 
@@ -24,7 +25,14 @@ def test_normalize_cli_emits_json(capsys: object) -> None:
         "El dieciocho de diciembre de dos mil veintiséis a las siete y cuarto"
     )
     assert "dates" in payload["applied_rules"]
-    assert payload["version"] == "0.1"
+    assert payload["version"] == NORMALIZER_VERSION
+
+
+def test_serve_refuses_non_loopback_host_fail_closed(capsys: object) -> None:
+    assert main(["serve", "--host", "0.0.0.0"]) == 2
+    captured = capsys.readouterr()  # type: ignore[attr-defined]
+    assert "refusing to expose the API outside loopback" in captured.err
+    assert captured.out == ""
 
 
 def test_finalize_wav_header_patches_streaming_placeholder() -> None:

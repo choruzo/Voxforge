@@ -51,6 +51,7 @@ DEFAULT_PRONUNCIATIONS: dict[str, str] = {
     "UUID": "u u i de",
     "FFmpeg": "efe efe eme peg",
     "Docker": "dóker",
+    "Voxforge": "vóxforch",
     "Ryzen": "raizen",
     "Linux": "linucs",
     "Python": "paiton",

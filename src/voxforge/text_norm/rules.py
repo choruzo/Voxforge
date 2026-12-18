@@ -398,6 +398,14 @@ NUMBER_TOKEN_RE = re.compile(
     r"(?<![\w.,])([+-]?)(?:(\d{1,3}(?:\.\d{3})+)|(\d+))(?:,(\d+))?(?![\w])"
 )
 
+# Absolute POSIX paths with at least one segment, e.g. /datos/Voxforge.
+# Anchored at start or after whitespace so it never matches dates (18/12/2026),
+# units (km/h, MB/s) or URLs (https://host/path).
+POSIX_PATH_RE = re.compile(
+    r"(?:(?<=\s)|^)/(?:[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*)"
+    r"(?:/[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*)*"
+)
+
 
 def _apply_hundreds(n: int, gender: str) -> str:
     hundreds = n // 100
@@ -430,12 +438,17 @@ def number_to_words(
     gender: str | None = None,
     apocopate: bool = False,
 ) -> str:
-    """Convert a non-negative integer to Spanish cardinal words (``0..999_999_999``)."""
+    """Convert a non-negative integer to Spanish cardinal words.
+
+    Ranges ``0..999_999_999`` use full Spanish cardinals. Larger integers (for
+    example long identifiers or codes) are read digit by digit rather than
+    raising, keeping API input total.
+    """
 
     if number < 0:
         return "menos " + number_to_words(-number, gender=gender, apocopate=apocopate)
     if number >= 1_000_000_000:
-        raise ValueError("number too large for Spanish cardinal conversion")
+        return " ".join(UNITS[int(digit)] for digit in str(number))
     if number == 0:
         return "cero"
     if number >= 1_000_000:
@@ -648,7 +661,25 @@ def apply_rules(
         work = re.sub(pattern, replacement, work, flags=re.IGNORECASE)
     record("abbreviations", before)
 
-    # 3. Configurable pronunciation dictionary (terms, acronyms, IT terms).
+    # 3. Configurable pronunciation dictionary (terms, acronyms, IT terms),
+    # preceded by POSIX paths so dictionary terms inside path segments are safely
+    # expanded per segment without breaking the slash structure.
+    before = work
+
+    def _replace_posix_path(match: re.Match[str]) -> str:
+        segments = [segment for segment in match.group(0).split("/") if segment]
+        rendered: list[str] = []
+        for segment in segments:
+            if segment.isalnum():
+                spoken_segment, _hits = dictionary.apply(segment)
+                rendered.append(spoken_segment)
+            else:
+                rendered.append(segment)
+        return " ".join(part for segment in rendered for part in ("barra", segment))
+
+    work = POSIX_PATH_RE.sub(_replace_posix_path, work)
+    record("paths", before)
+
     before = work
     work, dictionary_hits = dictionary.apply(work)
     if dictionary_hits:

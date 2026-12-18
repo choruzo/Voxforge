@@ -11,8 +11,10 @@ import yaml
 
 from voxforge import artifacts
 from voxforge.artifacts import (
+    ArtifactError,
     ArtifactIntegrityError,
     ArtifactNotFoundError,
+    _download_to_temp,
     install_hf_file,
     render_castilian_local_config,
     render_spanish_6l_local_config,
@@ -112,6 +114,7 @@ def test_install_hf_file_reuses_verified_cache_and_fails_closed(
     destination, changed = install_hf_file(spec, artifacts_dir, offline=True)
     assert changed is True
     assert destination.read_bytes() == payload
+    assert destination.stat().st_ino != blob.stat().st_ino
 
     # Second install verifies existing destination without copying again.
     destination_again, changed_again = install_hf_file(spec, artifacts_dir, offline=True)
@@ -136,6 +139,39 @@ def test_offline_missing_artifact_fails_closed(tmp_path: Path) -> None:
     }
     with pytest.raises(ArtifactNotFoundError):
         install_hf_file(spec, tmp_path / "artifacts", offline=True)
+
+
+def test_download_rejects_non_https_and_oversized_streams(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    destination = tmp_path / "artifacts" / "file.bin"
+    with pytest.raises(ArtifactError):
+        _download_to_temp("http://example.invalid/file.bin", destination, max_bytes=10)
+    with pytest.raises(ArtifactError):
+        _download_to_temp("file:///etc/passwd", destination, max_bytes=10)
+
+    class _FakeResponse:
+        def __init__(self, chunks: list[bytes]) -> None:
+            self._chunks = chunks
+
+        def __enter__(self) -> _FakeResponse:
+            return self
+
+        def __exit__(self, *args: object) -> None:
+            return None
+
+        def read(self, _size: int = -1) -> bytes:
+            return self._chunks.pop(0) if self._chunks else b""
+
+    monkeypatch.setattr(
+        "urllib.request.urlopen",
+        lambda *_args, **_kwargs: _FakeResponse([b"1234", b"5678", b""]),
+    )
+    with pytest.raises(ArtifactIntegrityError):
+        _download_to_temp("https://example.invalid/file.bin", destination, max_bytes=5)
+    assert not destination.exists()
+    assert not list(destination.parent.glob("*.download"))
 
 
 def test_fetch_artifacts_manifest_schema_helpers_reject_path_traversal(

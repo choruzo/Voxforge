@@ -19,6 +19,7 @@ import subprocess
 import sys
 import tarfile
 import urllib.error
+import urllib.parse
 import urllib.request
 import uuid
 from collections.abc import Iterable, Mapping
@@ -156,10 +157,9 @@ def _copy_verified(
     temp = destination.with_name(f".{destination.name}.{uuid.uuid4().hex}.part")
     try:
         resolved_source = source.resolve()
-        try:
-            os.link(resolved_source, temp)
-        except OSError:
-            shutil.copyfile(resolved_source, temp)
+        # Always make an independent copy: never hard-link cached artifacts, which
+        # would share inodes with read-only caches and leak permission changes.
+        shutil.copyfile(resolved_source, temp)
         verify_file(temp, sha256=sha256, size_bytes=size_bytes, label=label)
         os.replace(temp, destination)
     finally:
@@ -185,7 +185,10 @@ def _install_from_source(
     return True
 
 
-def _download_to_temp(url: str, destination: Path) -> Path:
+def _download_to_temp(url: str, destination: Path, *, max_bytes: int) -> Path:
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme != "https":
+        raise ArtifactError(f"refusing to download non-https artifact URL: {url}")
     destination.parent.mkdir(parents=True, exist_ok=True)
     temp = destination.with_name(f".{destination.name}.{uuid.uuid4().hex}.download")
     request = urllib.request.Request(
@@ -193,9 +196,23 @@ def _download_to_temp(url: str, destination: Path) -> Path:
         headers={"User-Agent": "voxforge/0.1.0a0"},
         method="GET",
     )
+    written = 0
+    read_limit = max_bytes + 1
     try:
         with urllib.request.urlopen(request, timeout=120) as response, temp.open("wb") as out:
-            shutil.copyfileobj(response, out, length=1024 * 1024)
+            while written < read_limit:
+                block = response.read(min(1024 * 1024, read_limit - written))
+                if not block:
+                    break
+                written += len(block)
+                if written > max_bytes:
+                    raise ArtifactIntegrityError(
+                        f"download exceeded expected size of {max_bytes} bytes for {url}"
+                    )
+                out.write(block)
+    except ArtifactIntegrityError:
+        temp.unlink(missing_ok=True)
+        raise
     except (urllib.error.URLError, OSError) as exc:
         temp.unlink(missing_ok=True)
         raise ArtifactError(f"download failed for {url}: {exc}") from exc
@@ -234,7 +251,7 @@ def install_hf_file(
             f"{label}: not found in verified local cache and --offline was requested"
         )
 
-    temp = _download_to_temp(str(spec["url"]), destination)
+    temp = _download_to_temp(str(spec["url"]), destination, max_bytes=size_bytes)
     try:
         verify_file(temp, sha256=sha256, size_bytes=size_bytes, label=label)
         os.replace(temp, destination)
@@ -357,7 +374,11 @@ def install_binary(
                     "--offline was requested"
                 )
             else:
-                temp = _download_to_temp(str(manifest["url"]), archive_destination)
+                temp = _download_to_temp(
+                    str(manifest["url"]),
+                    archive_destination,
+                    max_bytes=int(manifest["size_bytes"]),
+                )
                 try:
                     verify_file(
                         temp,
