@@ -1,8 +1,8 @@
 # Informe M1 — Prototipo CPU de síntesis castellana (M1-E01)
 
 - **Run:** `2026-12-18T13-43-40Z`
-- **Generado automáticamente:** `2026-12-18T14:16:34Z` desde `fingerprint.json`, `summary.json` y `quality_summary.json` (sin cifras escritas a mano).
-- **Estado del hito:** **M1 ABIERTO** — pendiente de evaluación auditiva humana (`M1-AC-10`) y auditoría independiente `M1-T3`; el implementador no concede el cierre.
+- **Generado automáticamente:** `2026-12-18T17:11:00Z` desde `fingerprint.json`, `summary.json` y `quality_summary.json` (sin cifras escritas a mano).
+- **Estado del hito:** **M1 ABIERTO** — correcciones `M1-T3a` aplicadas; pendiente de evaluación auditiva humana (`M1-AC-10`) y auditoría independiente de Gemini 4 Carbon (`M1-T3`); el implementador no concede el cierre.
 
 ## 1. Huella de entorno y reproducibilidad
 
@@ -143,9 +143,11 @@ Agregado Python FP32 (n=6): wall_rtf mediana 1.1463, ttfa_s mediana 0.7840, peak
 ### 3.6. Presupuesto de recursos observado (M1-AC-11)
 
 - Pico RSS worker Castilian 24L Q8_0: `1748.31 MB` (objetivo ≤ 2048 MB): `cumple`.
-- Pico RSS perfil eco Spanish 6L Q8_0: `631.32 MB` (objetivo ≤ 600 MB): `no cumple`.
+- Pico RSS perfil eco Spanish 6L Q8_0 (`VmHWM`): `631.32 MB` (objetivo ≤ 600 MB): `no cumple`; RSS estable máximo en `spanish-6l` (`VmRSS`): `506.00 MB`.
 - RSS máximo del proceso API/arnés: `83.21 MB` (objetivo < 200 MB): `cumple`.
 - `MemAvailable` mínimo muestreado: `2821.39 MB` (suelo ≥ 1024 MB): `cumple`.
+
+Nota `M1-AC-11`: el umbral de `600 MB` no se modifica. El `VmHWM` de `631.32 MB` incluye el pico transitorio de cuantización al arranque del worker; el RSS estable medido en `spanish-6l` es `506.00 MB`. El criterio se reporta honestamente con el `VmHWM` tal como exige el protocolo.
 
 ## 4. Verificación de runtime y offline
 
@@ -167,123 +169,199 @@ Agregado Python FP32 (n=6): wall_rtf mediana 1.1463, ttfa_s mediana 0.7840, peak
 - **Estado de escucha humana:** `pendiente_escucha_humana`. No se han inventado ni rellenado puntuaciones; la retro-transcripción es auxiliar.
 - **ASR auxiliar:** `CrispASR 0.8.57` + `Cohere Transcribe 2.0 Nano Q4_K`; muestras transcritas=212; ejecuciones CrispASR únicas=0; caché=212; no disponibles=0.
 - **Salvedad:** Auxiliary ASR only; never replaces human listening and cannot verify Castilian /θ/ vs /s/ distinction.
+- **Métrica principal no circular (`orthographic`):** Primary non-circular metric: CrispASR transcript vs corpus raw_text, both in orthographic space (numbers/acronyms preserved); text_norm is not used in this scoring path.
+- **Métrica complementaria simétrica (`spoken_canonical`):** Complementary symmetric metric: normalize_spanish(..., dictionary=custom dictionary) applied to BOTH raw_text and transcript before WER/CER, resolving spoken/orthographic equivalences such as 21 <-> veintiún or 99,5% <-> noventa y nueve coma cinco por ciento. (normalizer `0.1.1`).
+- **Diagnóstico legado (`asymmetric_vs_spoken_ref`):** Legacy diagnostic retained only for transparency with the previous M1-E01 scoring: raw transcript vs expanded spoken_reference; it penalised orthographic ITN output from CrispASR and is not used for acceptance.
+- **Trazabilidad de normalizer:** M1-E01 WAVs were generated with normalizer 0.1; the POSIX path rule (paths: /datos/Voxforge -> barra datos barra vóxforch) was added in 0.1.1 after the benchmark run without regenerating WAVs, results or fingerprint.
 
-### 5.1. WER/CER auxiliares por sistema
+### 5.1. WER/CER auxiliares por sistema (métricas limpias)
 
-| Sistema | n | WER corpus | CER corpus | WER macro | CER macro | WER mediana | tasa coincidencia exacta |
-|---|---|---|---|---|---|---|---|
-| `python-castilian24l-fp32-aux` | 6 | 0.4833 | 0.4082 | 0.3816 | 0.3125 | 0.7632 | 0.5000 |
-| `rust-castilian24l-fp32` | 30 | 0.3921 | 0.3246 | 0.3339 | 0.2624 | 0.3409 | 0.1667 |
-| `rust-castilian24l-q8` | 60 | 0.3980 | 0.3442 | 0.3597 | 0.2983 | 0.3409 | 0.1667 |
-| `rust-castilian24l-q8-raw` | 35 | 0.6181 | 0.5030 | 0.5435 | 0.4366 | 0.6829 | 0.1429 |
-| `rust-castilian24l-q8-t1` | 15 | 0.4095 | 0.3207 | 0.3761 | 0.2994 | 0.3409 | 0.3333 |
-| `rust-castilian24l-q8-t2` | 15 | 0.4216 | 0.3299 | 0.3839 | 0.3050 | 0.3523 | 0.3333 |
-| `rust-castilian24l-q8-t4` | 15 | 0.4324 | 0.3399 | 0.3909 | 0.3111 | 0.4091 | 0.3333 |
-| `rust-spanish6l-q8` | 30 | 0.3868 | 0.3210 | 0.3307 | 0.2576 | 0.3409 | 0.1667 |
+| Sistema | n | WER corpus ortográfica | CER corpus ortográfica | WER macro ortográfica | WER corpus canónica | CER corpus canónica | WER mediana canónica | coincidencia exacta canónica |
+|---|---|---|---|---|---|---|---|---|
+| `python-castilian24l-fp32-aux` | 6 | 0.0476 | 0.0063 | 0.0500 | 0.0500 | 0.0245 | 0.0789 | 0.5000 |
+| `rust-castilian24l-fp32` | 30 | 0.1138 | 0.0758 | 0.1305 | 0.0952 | 0.0531 | 0.1111 | 0.2000 |
+| `rust-castilian24l-q8` | 60 | 0.1829 | 0.1512 | 0.2216 | 0.0965 | 0.0559 | 0.0278 | 0.4000 |
+| `rust-castilian24l-q8-raw` | 35 | 0.5138 | 0.6108 | 0.5058 | 0.6135 | 0.5007 | 0.6744 | 0.1429 |
+| `rust-castilian24l-q8-t1` | 15 | 0.0643 | 0.0441 | 0.0628 | 0.0459 | 0.0268 | 0.0227 | 0.3333 |
+| `rust-castilian24l-q8-t2` | 15 | 0.0730 | 0.0534 | 0.0674 | 0.0541 | 0.0314 | 0.0227 | 0.3333 |
+| `rust-castilian24l-q8-t4` | 15 | 0.0957 | 0.0672 | 0.0890 | 0.0770 | 0.0476 | 0.0341 | 0.3333 |
+| `rust-spanish6l-q8` | 30 | 0.1127 | 0.0710 | 0.1248 | 0.0908 | 0.0521 | 0.0789 | 0.1667 |
 
-Detección: minúsculas, NFD sin tildes, puntuación a espacios y colapso de espacios; WER sobre tokens y CER sobre caracteres sin espacios. Los resultados por clip completos están en `quality_summary.json` → `samples`.
+Detección: minúsculas, NFD sin tildes, puntuación a espacios y colapso de espacios; WER sobre tokens y CER sobre caracteres sin espacios. `orthographic` compara la transcripción frente a `raw_text` sin usar `text_norm` en el scoring; `spoken_canonical` normaliza ambos lados con `normalize_spanish` y el diccionario configurable. El diagnóstico asimétrico legado se conserva en `quality_summary.json` → `systems.<sistema>.asymmetric_vs_spoken_ref` y `samples.<i>.metrics.asymmetric_vs_spoken_ref`.
+
+#### Diagnóstico legado asimétrico (no usado para aceptación)
+
+| Sistema | n | WER corpus legado | CER corpus legado | WER macro legado |
+|---|---|---|---|---|
+| `python-castilian24l-fp32-aux` | 6 | 0.4833 | 0.4082 | 0.3816 |
+| `rust-castilian24l-fp32` | 30 | 0.3921 | 0.3246 | 0.3339 |
+| `rust-castilian24l-q8` | 60 | 0.3980 | 0.3442 | 0.3597 |
+| `rust-castilian24l-q8-raw` | 35 | 0.6181 | 0.5030 | 0.5435 |
+| `rust-castilian24l-q8-t1` | 15 | 0.4095 | 0.3207 | 0.3761 |
+| `rust-castilian24l-q8-t2` | 15 | 0.4216 | 0.3299 | 0.3839 |
+| `rust-castilian24l-q8-t4` | 15 | 0.4324 | 0.3399 | 0.3909 |
+| `rust-spanish6l-q8` | 30 | 0.3868 | 0.3210 | 0.3307 |
 
 #### WER/CER por frase — `rust-castilian24l-q8`
 
-| Frase | n | WER corpus frase | CER corpus frase | WER medio | coincidencia exacta |
-|---|---|---|---|---|---|
-| `P01_S_CAST` | 5 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
-| `P02_S_TECH` | 5 | 0.7842 | 0.6400 | 0.7842 | 0.0000 |
-| `P03_DISTINCION` | 5 | 0.2000 | 0.0656 | 0.2000 | 0.0000 |
-| `P04_PROSODIA` | 5 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
-| `P05_NUM_APOCOPE` | 5 | 0.1538 | 0.1786 | 0.1538 | 0.0000 |
-| `P06_FECHAS_HORAS_DIVISA` | 5 | 0.5167 | 0.6101 | 0.5167 | 0.0000 |
-| `P07_TECH_NET_VER` | 5 | 0.5512 | 0.5560 | 0.5512 | 0.0000 |
-| `P08_UNIDADES_SIGLAS` | 5 | 0.7250 | 0.5915 | 0.7250 | 0.0000 |
-| `P09_CODE_SWITCH` | 5 | 0.1333 | 0.0714 | 0.1333 | 0.0000 |
-| `P10_ROMAN_ABREV` | 5 | 0.1310 | 0.1735 | 0.1310 | 0.0000 |
-| `P11_CUSTOM_DICT` | 5 | 0.7667 | 0.4273 | 0.7667 | 0.0000 |
-| `P12_LONG_FORM` | 5 | 0.3545 | 0.2662 | 0.3545 | 0.0000 |
+| Frase | n | WER corpus ortográfica | CER corpus ortográfica | WER corpus canónica | CER corpus canónica | coincidencia exacta canónica |
+|---|---|---|---|---|---|---|
+| `P01_S_CAST` | 5 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| `P02_S_TECH` | 5 | 0.1600 | 0.0453 | 0.1474 | 0.0712 | 0.0000 |
+| `P03_DISTINCION` | 5 | 0.2000 | 0.0656 | 0.2000 | 0.0656 | 0.0000 |
+| `P04_PROSODIA` | 5 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| `P05_NUM_APOCOPE` | 5 | 0.1481 | 0.1556 | 0.0000 | 0.0000 | 1.0000 |
+| `P06_FECHAS_HORAS_DIVISA` | 5 | 0.4667 | 0.6577 | 0.0278 | 0.0264 | 0.4000 |
+| `P07_TECH_NET_VER` | 5 | 0.3143 | 0.3605 | 0.2372 | 0.1731 | 0.0000 |
+| `P08_UNIDADES_SIGLAS` | 5 | 0.2500 | 0.3333 | 0.1500 | 0.0854 | 0.0000 |
+| `P09_CODE_SWITCH` | 5 | 0.0778 | 0.0357 | 0.0778 | 0.0357 | 0.4000 |
+| `P10_ROMAN_ABREV` | 5 | 0.3071 | 0.3955 | 0.0000 | 0.0000 | 1.0000 |
+| `P11_CUSTOM_DICT` | 5 | 0.6727 | 0.2000 | 0.4444 | 0.2636 | 0.0000 |
+| `P12_LONG_FORM` | 5 | 0.0630 | 0.0551 | 0.0295 | 0.0200 | 0.0000 |
 
 #### WER/CER por frase — `rust-castilian24l-q8-raw`
 
-| Frase | n | WER corpus frase | CER corpus frase | WER medio | coincidencia exacta |
-|---|---|---|---|---|---|
-| `P01_S_CAST` | 5 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
-| `P02_S_TECH` | 5 | 0.8158 | 0.5913 | 0.8158 | 0.0000 |
-| `P05_NUM_APOCOPE` | 5 | 0.4538 | 0.4339 | 0.4538 | 0.0000 |
-| `P06_FECHAS_HORAS_DIVISA` | 5 | 0.7833 | 0.6755 | 0.7833 | 0.0000 |
-| `P07_TECH_NET_VER` | 5 | 0.6683 | 0.5592 | 0.6683 | 0.0000 |
-| `P08_UNIDADES_SIGLAS` | 5 | 0.8500 | 0.7012 | 0.8500 | 0.0000 |
-| `P09_CODE_SWITCH` | 5 | 0.2333 | 0.0952 | 0.2333 | 0.0000 |
+| Frase | n | WER corpus ortográfica | CER corpus ortográfica | WER corpus canónica | CER corpus canónica | coincidencia exacta canónica |
+|---|---|---|---|---|---|---|
+| `P01_S_CAST` | 5 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| `P02_S_TECH` | 5 | 0.7400 | 0.6747 | 0.8000 | 0.5875 | 0.0000 |
+| `P05_NUM_APOCOPE` | 5 | 0.4519 | 0.5733 | 0.4615 | 0.4554 | 0.0000 |
+| `P06_FECHAS_HORAS_DIVISA` | 5 | 0.7810 | 1.8231 | 0.7833 | 0.6755 | 0.0000 |
+| `P07_TECH_NET_VER` | 5 | 0.5929 | 0.8302 | 0.6651 | 0.5483 | 0.0000 |
+| `P08_UNIDADES_SIGLAS` | 5 | 0.7750 | 0.8242 | 0.8500 | 0.6976 | 0.0000 |
+| `P09_CODE_SWITCH` | 5 | 0.2000 | 0.0690 | 0.2000 | 0.0738 | 0.0000 |
 
 #### WER/CER por frase — `rust-castilian24l-fp32`
 
-| Frase | n | WER corpus frase | CER corpus frase | WER medio | coincidencia exacta |
-|---|---|---|---|---|---|
-| `P01_S_CAST` | 5 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
-| `P02_S_TECH` | 5 | 0.7842 | 0.6388 | 0.7842 | 0.0000 |
-| `P03_DISTINCION` | 5 | 0.2000 | 0.0656 | 0.2000 | 0.0000 |
-| `P07_TECH_NET_VER` | 5 | 0.5512 | 0.5560 | 0.5512 | 0.0000 |
-| `P09_CODE_SWITCH` | 5 | 0.1222 | 0.0595 | 0.1222 | 0.0000 |
-| `P12_LONG_FORM` | 5 | 0.3455 | 0.2545 | 0.3455 | 0.0000 |
+| Frase | n | WER corpus ortográfica | CER corpus ortográfica | WER corpus canónica | CER corpus canónica | coincidencia exacta canónica |
+|---|---|---|---|---|---|---|
+| `P01_S_CAST` | 5 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| `P02_S_TECH` | 5 | 0.1600 | 0.0427 | 0.1263 | 0.0650 | 0.0000 |
+| `P03_DISTINCION` | 5 | 0.2000 | 0.0656 | 0.2000 | 0.0656 | 0.0000 |
+| `P07_TECH_NET_VER` | 5 | 0.3071 | 0.3698 | 0.2372 | 0.1682 | 0.0000 |
+| `P09_CODE_SWITCH` | 5 | 0.0667 | 0.0238 | 0.0667 | 0.0238 | 0.2000 |
+| `P12_LONG_FORM` | 5 | 0.0493 | 0.0399 | 0.0182 | 0.0073 | 0.0000 |
 
 #### WER/CER por frase — `rust-spanish6l-q8`
 
-| Frase | n | WER corpus frase | CER corpus frase | WER medio | coincidencia exacta |
-|---|---|---|---|---|---|
-| `P01_S_CAST` | 5 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
-| `P02_S_TECH` | 5 | 0.7632 | 0.6250 | 0.7632 | 0.0000 |
-| `P03_DISTINCION` | 5 | 0.1700 | 0.0557 | 0.1700 | 0.0000 |
-| `P07_TECH_NET_VER` | 5 | 0.5415 | 0.5497 | 0.5415 | 0.0000 |
-| `P09_CODE_SWITCH` | 5 | 0.1667 | 0.0595 | 0.1667 | 0.0000 |
-| `P12_LONG_FORM` | 5 | 0.3432 | 0.2555 | 0.3432 | 0.0000 |
+| Frase | n | WER corpus ortográfica | CER corpus ortográfica | WER corpus canónica | CER corpus canónica | coincidencia exacta canónica |
+|---|---|---|---|---|---|---|
+| `P01_S_CAST` | 5 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 1.0000 |
+| `P02_S_TECH` | 5 | 0.1000 | 0.0133 | 0.0789 | 0.0375 | 0.0000 |
+| `P03_DISTINCION` | 5 | 0.1700 | 0.0557 | 0.1700 | 0.0557 | 0.0000 |
+| `P07_TECH_NET_VER` | 5 | 0.3071 | 0.3558 | 0.2326 | 0.1771 | 0.0000 |
+| `P09_CODE_SWITCH` | 5 | 0.1111 | 0.0238 | 0.1111 | 0.0238 | 0.0000 |
+| `P12_LONG_FORM` | 5 | 0.0603 | 0.0418 | 0.0273 | 0.0127 | 0.0000 |
 
 ### 5.2. `text_norm` OFF vs ON (Q-005)
 
 - `system_a=rust-castilian24l-q8-raw`, `system_b=rust-castilian24l-q8`. delta = error(system_a) - error(system_b); positive delta means text_norm ON reduces WER/CER.
-- Diferencia pareada por frase WER: media `0.1343` IC95 `[0.0617, 0.2119]` (n=7).
-- Diferencia pareada por frase CER: media `0.0584` IC95 `[-0.0014, 0.1327]`.
-- Diferencia a nivel de muestra WER: media `0.1343` IC95 `[0.0973, 0.1743]` (n=35).
+
+**Métrica ortográfica no circular (`orthographic`).**
+
+- Diferencia pareada por frase WER: media `0.3034` IC95 `[0.1579, 0.4453]` (n=7).
+- Diferencia pareada por frase CER: media `0.4581` IC95 `[0.2091, 0.7511]`.
+- Diferencia a nivel de muestra WER: media `0.3034` IC95 `[0.2386, 0.3661]` (n=35).
 
 | Frase | WER a | WER b | ΔWER (a−b) | CER a | CER b | ΔCER (a−b) |
 |---|---|---|---|---|---|---|
 | `P01_S_CAST` | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
-| `P02_S_TECH` | 0.8158 | 0.7842 | 0.0316 | 0.5913 | 0.6400 | -0.0488 |
-| `P05_NUM_APOCOPE` | 0.4538 | 0.1538 | 0.3000 | 0.4339 | 0.1786 | 0.2554 |
-| `P06_FECHAS_HORAS_DIVISA` | 0.7833 | 0.5167 | 0.2667 | 0.6755 | 0.6101 | 0.0654 |
-| `P07_TECH_NET_VER` | 0.6683 | 0.5512 | 0.1171 | 0.5592 | 0.5560 | 0.0031 |
-| `P08_UNIDADES_SIGLAS` | 0.8500 | 0.7250 | 0.1250 | 0.7012 | 0.5915 | 0.1098 |
-| `P09_CODE_SWITCH` | 0.2333 | 0.1333 | 0.1000 | 0.0952 | 0.0714 | 0.0238 |
+| `P02_S_TECH` | 0.7400 | 0.1600 | 0.5800 | 0.6747 | 0.0453 | 0.6293 |
+| `P05_NUM_APOCOPE` | 0.4519 | 0.1481 | 0.3037 | 0.5733 | 0.1556 | 0.4178 |
+| `P06_FECHAS_HORAS_DIVISA` | 0.7810 | 0.4667 | 0.3143 | 1.8231 | 0.6577 | 1.1654 |
+| `P07_TECH_NET_VER` | 0.5929 | 0.3143 | 0.2786 | 0.8302 | 0.3605 | 0.4698 |
+| `P08_UNIDADES_SIGLAS` | 0.7750 | 0.2500 | 0.5250 | 0.8242 | 0.3333 | 0.4909 |
+| `P09_CODE_SWITCH` | 0.2000 | 0.0778 | 0.1222 | 0.0690 | 0.0357 | 0.0333 |
+
+**Métrica canónica simétrica hablada (`spoken_canonical`).**
+
+- Diferencia pareada por frase WER: media `0.4457` IC95 `[0.2358, 0.6342]` (n=7).
+- Diferencia pareada por frase CER: media `0.3780` IC95 `[0.1795, 0.5505]`.
+- Diferencia a nivel de muestra WER: media `0.4457` IC95 `[0.3529, 0.5397]` (n=35).
+
+| Frase | WER a | WER b | ΔWER (a−b) | CER a | CER b | ΔCER (a−b) |
+|---|---|---|---|---|---|---|
+| `P01_S_CAST` | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| `P02_S_TECH` | 0.8000 | 0.1474 | 0.6526 | 0.5875 | 0.0712 | 0.5162 |
+| `P05_NUM_APOCOPE` | 0.4615 | 0.0000 | 0.4615 | 0.4554 | 0.0000 | 0.4554 |
+| `P06_FECHAS_HORAS_DIVISA` | 0.7833 | 0.0278 | 0.7556 | 0.6755 | 0.0264 | 0.6491 |
+| `P07_TECH_NET_VER` | 0.6651 | 0.2372 | 0.4279 | 0.5483 | 0.1731 | 0.3751 |
+| `P08_UNIDADES_SIGLAS` | 0.8500 | 0.1500 | 0.7000 | 0.6976 | 0.0854 | 0.6122 |
+| `P09_CODE_SWITCH` | 0.2000 | 0.0778 | 0.1222 | 0.0738 | 0.0357 | 0.0381 |
 
 ### 5.3. Castilian 24L Q8_0 vs FP32 (Directiva #4)
 
 - `system_a=rust-castilian24l-q8`, `system_b=rust-castilian24l-fp32`. delta = error(Q8_0) - error(FP32); positive delta means Q8_0 has higher WER/CER than FP32.
-- Diferencia pareada por frase WER: media `0.0034` IC95 `[0.0000, 0.0071]` (n=6).
-- Diferencia pareada por frase CER: media `0.0041` IC95 `[0.0002, 0.0081]`.
-- Diferencia a nivel de muestra WER: media `0.0034` IC95 `[-0.0085, 0.0171]` (n=30).
+
+**Métrica ortográfica no circular (`orthographic`).**
+
+- Diferencia pareada por frase WER: media `0.0053` IC95 `[0.0012, 0.0101]` (n=6).
+- Diferencia pareada por frase CER: media `0.0034` IC95 `[-0.0032, 0.0100]`.
+- Diferencia a nivel de muestra WER: media `0.0053` IC95 `[-0.0107, 0.0225]` (n=30).
 
 | Frase | WER a | WER b | ΔWER (a−b) | CER a | CER b | ΔCER (a−b) |
 |---|---|---|---|---|---|---|
 | `P01_S_CAST` | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
-| `P02_S_TECH` | 0.7842 | 0.7842 | 0.0000 | 0.6400 | 0.6388 | 0.0013 |
+| `P02_S_TECH` | 0.1600 | 0.1600 | 0.0000 | 0.0453 | 0.0427 | 0.0027 |
 | `P03_DISTINCION` | 0.2000 | 0.2000 | 0.0000 | 0.0656 | 0.0656 | 0.0000 |
-| `P07_TECH_NET_VER` | 0.5512 | 0.5512 | 0.0000 | 0.5560 | 0.5560 | 0.0000 |
-| `P09_CODE_SWITCH` | 0.1333 | 0.1222 | 0.0111 | 0.0714 | 0.0595 | 0.0119 |
-| `P12_LONG_FORM` | 0.3545 | 0.3455 | 0.0091 | 0.2662 | 0.2545 | 0.0117 |
+| `P07_TECH_NET_VER` | 0.3143 | 0.3071 | 0.0071 | 0.3605 | 0.3698 | -0.0093 |
+| `P09_CODE_SWITCH` | 0.0778 | 0.0667 | 0.0111 | 0.0357 | 0.0238 | 0.0119 |
+| `P12_LONG_FORM` | 0.0630 | 0.0493 | 0.0137 | 0.0551 | 0.0399 | 0.0152 |
+
+**Métrica canónica simétrica hablada (`spoken_canonical`).**
+
+- Diferencia pareada por frase WER: media `0.0073` IC95 `[0.0019, 0.0142]` (n=6).
+- Diferencia pareada por frase CER: media `0.0060` IC95 `[0.0019, 0.0102]`.
+- Diferencia a nivel de muestra WER: media `0.0073` IC95 `[-0.0088, 0.0253]` (n=30).
+
+| Frase | WER a | WER b | ΔWER (a−b) | CER a | CER b | ΔCER (a−b) |
+|---|---|---|---|---|---|---|
+| `P01_S_CAST` | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| `P02_S_TECH` | 0.1474 | 0.1263 | 0.0211 | 0.0712 | 0.0650 | 0.0063 |
+| `P03_DISTINCION` | 0.2000 | 0.2000 | 0.0000 | 0.0656 | 0.0656 | 0.0000 |
+| `P07_TECH_NET_VER` | 0.2372 | 0.2372 | 0.0000 | 0.1731 | 0.1682 | 0.0050 |
+| `P09_CODE_SWITCH` | 0.0778 | 0.0667 | 0.0111 | 0.0357 | 0.0238 | 0.0119 |
+| `P12_LONG_FORM` | 0.0295 | 0.0182 | 0.0114 | 0.0200 | 0.0073 | 0.0127 |
 
 ### 5.4. Spanish 6L Q8_0 vs Castilian 24L Q8_0
 
 - `system_a=rust-spanish6l-q8`, `system_b=rust-castilian24l-q8`. delta = error(Spanish 6L) - error(Castilian 24L Q8_0); positive delta means Spanish 6L has higher WER/CER.
-- Diferencia pareada por frase WER: media `-0.0065` IC95 `[-0.0203, 0.0115]` (n=6).
-- Diferencia pareada por frase CER: media `-0.0090` IC95 `[-0.0124, -0.0048]`.
-- Diferencia a nivel de muestra WER: media `-0.0065` IC95 `[-0.0207, 0.0096]` (n=30).
+
+**Métrica ortográfica no circular (`orthographic`).**
+
+- Diferencia pareada por frase WER: media `-0.0111` IC95 `[-0.0344, 0.0108]` (n=6).
+- Diferencia pareada por frase CER: media `-0.0119` IC95 `[-0.0204, -0.0050]`.
+- Diferencia a nivel de muestra WER: media `-0.0111` IC95 `[-0.0312, 0.0093]` (n=30).
 
 | Frase | WER a | WER b | ΔWER (a−b) | CER a | CER b | ΔCER (a−b) |
 |---|---|---|---|---|---|---|
 | `P01_S_CAST` | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
-| `P02_S_TECH` | 0.7632 | 0.7842 | -0.0211 | 0.6250 | 0.6400 | -0.0150 |
+| `P02_S_TECH` | 0.1000 | 0.1600 | -0.0600 | 0.0133 | 0.0453 | -0.0320 |
 | `P03_DISTINCION` | 0.1700 | 0.2000 | -0.0300 | 0.0557 | 0.0656 | -0.0098 |
-| `P07_TECH_NET_VER` | 0.5415 | 0.5512 | -0.0098 | 0.5497 | 0.5560 | -0.0063 |
-| `P09_CODE_SWITCH` | 0.1667 | 0.1333 | 0.0333 | 0.0595 | 0.0714 | -0.0119 |
-| `P12_LONG_FORM` | 0.3432 | 0.3545 | -0.0114 | 0.2555 | 0.2662 | -0.0107 |
+| `P07_TECH_NET_VER` | 0.3071 | 0.3143 | -0.0071 | 0.3558 | 0.3605 | -0.0047 |
+| `P09_CODE_SWITCH` | 0.1111 | 0.0778 | 0.0333 | 0.0238 | 0.0357 | -0.0119 |
+| `P12_LONG_FORM` | 0.0603 | 0.0630 | -0.0027 | 0.0418 | 0.0551 | -0.0133 |
 
-### 5.5. Diagnóstico acústico objetivo Q8_0 vs FP32
+**Métrica canónica simétrica hablada (`spoken_canonical`).**
+
+- Diferencia pareada por frase WER: media `-0.0120` IC95 `[-0.0378, 0.0109]` (n=6).
+- Diferencia pareada por frase CER: media `-0.0098` IC95 `[-0.0202, -0.0011]`.
+- Diferencia a nivel de muestra WER: media `-0.0120` IC95 `[-0.0317, 0.0075]` (n=30).
+
+| Frase | WER a | WER b | ΔWER (a−b) | CER a | CER b | ΔCER (a−b) |
+|---|---|---|---|---|---|---|
+| `P01_S_CAST` | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 | 0.0000 |
+| `P02_S_TECH` | 0.0789 | 0.1474 | -0.0684 | 0.0375 | 0.0712 | -0.0338 |
+| `P03_DISTINCION` | 0.1700 | 0.2000 | -0.0300 | 0.0557 | 0.0656 | -0.0098 |
+| `P07_TECH_NET_VER` | 0.2326 | 0.2372 | -0.0047 | 0.1771 | 0.1731 | 0.0040 |
+| `P09_CODE_SWITCH` | 0.1111 | 0.0778 | 0.0333 | 0.0238 | 0.0357 | -0.0119 |
+| `P12_LONG_FORM` | 0.0273 | 0.0295 | -0.0023 | 0.0127 | 0.0200 | -0.0073 |
+
+### 5.5. Diagnóstico legado asimétrico vs `spoken_reference`
+
+La cifra antigua comparaba la salida ortográfica con ITN del ASR (p. ej. `HTTP`, `422`, `0,35`, `99,5%`) contra la `spoken_reference` expandida, lo que penalizaba artificialmente a `text_norm ON`; se conserva solo como diagnóstico de transparencia con el run anterior y no se usa para `M1-AC-06`. En `P02_S_TECH` fue WER asimétrico OFF `0.8158` → ON `0.7842`.
+
+### 5.6. Diagnóstico acústico objetivo Q8_0 vs FP32
 
 | Frase | dur Q8 s | dur FP32 s | Δdur | mean_vol Q8 dB | mean_vol FP32 dB | Δmean_vol | max_vol Q8 dB | max_vol FP32 dB | Δmax_vol | clipping samples Q8/FP32 | silencio anómalo Q8/FP32 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -305,7 +383,8 @@ Detección: minúsculas, NFD sin tildes, puntuación a espacios y colapso de esp
 - **Muestras ciegas:** `18` en `artifacts/m1/listening_pack/` (`SAMPLE_01.wav`..); `9` pares (fp32_vs_q8_castilian24l, castilian24l_vs_spanish6l, text_norm_off_vs_on).
 - **Clave ciega:** `artifacts/m1/listening_pack/blind_key.json` (solo bajo `artifacts/`, nunca en `docs/`).
 - **Hoja de evaluación humana:** [`human_listening_sheet.md`](human_listening_sheet.md) (en `docs/benchmarks/m1/human_listening_sheet.md`).
-- `spoken_reference` normalizada coincide con el normalizador en `12/12` frases del corpus; normalizer `0.1`; diccionario configurable `tools/bench/m1_custom_dictionary.json` (`7cc65b39763def64685d25cd273635802a1a0500845d5a8aa6af7e1360bc99a9`).
+- `spoken_reference` normalizada coincide con el normalizador en `12/12` frases del corpus; normalizer del run `0.1`; diccionario configurable `tools/bench/m1_custom_dictionary.json` (`7cc65b39763def64685d25cd273635802a1a0500845d5a8aa6af7e1360bc99a9`).
+- **Nota de trazabilidad:** los WAV de `M1-E01` se generaron con el normalizer `0.1`; la regla de rutas POSIX (`/datos/Voxforge` → `barra datos barra vóxforch`) se incorporó en `0.1.1` después del run, sin regenerar los WAV ni alterar `results.jsonl`, `warmups.jsonl` ni `fingerprint.json`.
 
 ## 7. Criterios de aceptación M1 (M1-AC-01..M1-AC-12)
 
@@ -316,12 +395,12 @@ Detección: minúsculas, NFD sin tildes, puntuación a espacios y colapso de esp
 | M1-AC-03 | Streaming real, TTFA al primer PCM, cabeceras y backpressure | streaming_ok=True; slow_reader_ok=True; PCM_ok=True; p50 TTFA P01(S_CAST)=0.239 s (objetivo ≤ 2.0 s: sí) | verde_automático |
 | M1-AC-04 | Cancelación por desconexión y cero procesos huérfanos | cancel_latency=0.0320 s (≤ 500 ms=sí); huérfanos=[] | verde_automático |
 | M1-AC-05 | `text_norm` desacoplado, reglas y diccionarios; golden tests | spoken_reference=12/12; version=`0.1`; diccionario configurable=`tools/bench/m1_custom_dictionary.json`; golden tests unitarios en la puerta de entrega | verde_automático |
-| M1-AC-06 | Mejora medible en `S_TECH` con ASR auxiliar | P02 WER OFF=0.8158, ON=0.7842, reducción relativa=0.039; objetivo ≤0,30 o reducción ≥50 %: no; confirmación humana pendiente (AC-10) | objetivo no alcanzado (documentar) |
+| M1-AC-06 | Mejora medible en `S_TECH` con ASR auxiliar | P02 WER ortográfica OFF=0.7400, ON=0.1600, reducción=0.784 (≤0,30 y ≥50 %: sí); P02 WER canónica OFF=0.8000, ON=0.1474, reducción=0.816 (≤0,30 y ≥50 %: sí); objetivo auxiliar=sí; confirmación humana pendiente (AC-10) | verde_automático (auxiliar; confirmación humana pendiente) |
 | M1-AC-07 | CLI y servicio mínimos; WAV 24 kHz mono s16le con RMS no nulo | cli_ok=True; PCM_ok=True; WAVs válidos=True (233) | verde_automático |
 | M1-AC-08 | Benchmark reproducible con manifiesto, fingerprint, 5 reps, frío/caliente, energía null | warmups=3; reps=5; seed=1234; bootstrap_seed=20261218; energy=None/no_permission; errores=0 | verde_automático |
 | M1-AC-09 | Funcionamiento offline verificado con red bloqueada/`HF_HUB_OFFLINE=1` | offline_ok=True; strace=True; connects externos=[]; proxy=http://127.0.0.1:9 | verde_automático |
 | M1-AC-10 | Evaluación dual completa: ASR + escucha humana (FP32 vs Q8_0, distinción θ/s) | ASR auxiliar muestras=212; escucha humana=pendiente_escucha_humana; hoja=`docs/benchmarks/m1/human_listening_sheet.md` | pendiente_escucha_humana |
-| M1-AC-11 | Presupuesto de recursos: RSS 24L ≤2 GB, 6L ≤600 MB, API <200 MB, MemAvailable ≥1 GiB | peak 24L Q8=1748.3 MB; peak 6L Q8=631.3 MB; API RSS máx=83.2 MB; MemAvailable mín=2821.4 MB | no cumple (documentar) |
+| M1-AC-11 | Presupuesto de recursos: RSS 24L ≤2 GB, 6L ≤600 MB, API <200 MB, MemAvailable ≥1 GiB | peak 24L Q8=1748.3 MB; peak 6L Q8 (VmHWM)=631.3 MB; RSS estable 6L=506.0 MB; API RSS máx=83.2 MB; MemAvailable mín=2821.4 MB; umbral 600 MB sin cambios | no cumple (documentar) |
 | M1-AC-12 | Documentación, evidencias, higiene y revisión QA/auditoría independiente | informe, fingerprint, resultados, hoja humana y scripts generados; auditoría independiente M1-T3 pendiente | pendiente_auditoría_M1-T3 |
 
 ## 8. Límites, anomalías y trabajo pendiente
@@ -329,14 +408,16 @@ Detección: minúsculas, NFD sin tildes, puntuación a espacios y colapso de esp
 - **M1 sigue abierto:** `M1-AC-10` (`pendiente_escucha_humana`) y la auditoría independiente `M1-T3` están pendientes; el implementador no se autoconcede el cierre.
 - No se han inventado ni rellenado puntuaciones de escucha humana; la hoja queda vacía a la espera de una persona nativa.
 - El ASR auxiliar no verifica la *distinción* castellana `/θ/` vs `/s/`; esa comprobación requiere escucha humana.
-- Comparaciones con IC95 que cruzan 0 (no se declara ganador): `text_norm_off_vs_on.cer`, `q8_vs_fp32.wer`, `spanish6l_vs_castilian24l_q8.wer`
+- Comparaciones con IC95 que cruzan 0 (no se declara ganador): `q8_vs_fp32.orthographic.cer`, `spanish6l_vs_castilian24l_q8.orthographic.wer`, `spanish6l_vs_castilian24l_q8.spoken_canonical.wer`
 - El arranque frío se midió como `cold_uncontrolled` (caché del SO no controlada); `voice_state_time_s` en régimen `warm` es `null` porque el servidor no separa esa fase y no se estimó.
 - Energía CPU: `energy_j = null`, `energy_reason = no_permission` (RAPL no legible sin `sudo`); no se reporta 0 ni estimación.
 - La referencia Python FP32 es experimental/auxiliar (Q-003), no sustituye al runtime Rust y no debe compararse como candidato de producción.
 - Cualquier fallo registrado: errores en `results.jsonl`=0; fallos de validación WAV=0.
 - No se observaron procesos huérfanos tras el run: `[]`.
-- `M1-AC-11` no cumple el presupuesto del perfil eco Spanish 6L Q8_0: `631.32 MB` > 600 MB (24L Q8_0=1748.31 MB; API=83.21 MB). Se documenta sin ocultar; no se cambia el umbral.
-- `M1-AC-06` no alcanza el objetivo auxiliar en `P02_S_TECH`: WER OFF=0.8158 → ON=0.7842 sin reducir a ≤0,30; se documenta y requiere revisar `text_norm`/causa ASR y escucha humana.
+- `M1-AC-11` no cumple el presupuesto del perfil eco Spanish 6L Q8_0: `VmHWM = 631.32 MB` > 600 MB (pico de cuantización al arranque; RSS estable máximo en `spanish-6l` = `506.00 MB`; 24L Q8_0=1748.31 MB; API=83.21 MB). Se documenta sin ocultar; el umbral de 600 MB no se modifica.
+- `M1-AC-06` cumple el umbral auxiliar en `P02_S_TECH` tanto en métrica ortográfica no circular (OFF=0.7400 → ON=0.1600, reducción=0.784) como en canónica simétrica (OFF=0.8000 → ON=0.1474, reducción=0.816); confirmación humana pendiente (`M1-AC-10`).
+- Regla de rutas POSIX (normalizer `0.1.1`: `/datos/Voxforge` → `barra datos barra vóxforch`) incorporada después de `M1-E01`, cuyos WAV se generaron con el normalizer `0.1`; no se regeneraron WAV, `results.jsonl`, `warmups.jsonl` ni `fingerprint.json`.
+- Metodología de scoring de `M1-E01`: la métrica principal es `orthographic` (transcripción vs `raw_text`, no circular); la complementaria es `spoken_canonical` (normalización simétrica de ambos lados); la cifra antigua `asymmetric_vs_spoken_ref` queda solo como diagnóstico legado.
 - La salida JSON del `fingerprint.json` redacta cualquier UUID con forma UUID y en particular `root=UUID=<REDACTED>` en `kernel_cmdline`.
 - Nota de trazabilidad del run: slow-reader probe warmed before slow client; Python FP32 auxiliary reference rerun with 3 repetitions using final run_m1.py (2026-12-18T14:10:51Z).
 

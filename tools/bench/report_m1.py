@@ -100,8 +100,9 @@ def main(argv: list[str] | None = None) -> int:
         f"- **Generado automáticamente:** `{datetime.now(UTC).strftime('%Y-%m-%dT%H:%M:%SZ')}` "
         "desde `fingerprint.json`, `summary.json` y `quality_summary.json` "
         "(sin cifras escritas a mano).",
-        "- **Estado del hito:** **M1 ABIERTO** — pendiente de evaluación auditiva humana "
-        "(`M1-AC-10`) y auditoría independiente `M1-T3`; el implementador no concede el cierre.",
+        "- **Estado del hito:** **M1 ABIERTO** — correcciones `M1-T3a` aplicadas; "
+        "pendiente de evaluación auditiva humana (`M1-AC-10`) y auditoría independiente "
+        "de Gemini 4 Carbon (`M1-T3`); el implementador no concede el cierre.",
         "",
         "## 1. Huella de entorno y reproducibilidad",
         "",
@@ -513,6 +514,7 @@ def main(argv: list[str] | None = None) -> int:
 
     q8_peak = metric(summary, "rust-castilian24l-q8", "peak_rss_mb", "max")
     eco_peak = metric(summary, "rust-spanish6l-q8", "peak_rss_mb", "max")
+    eco_steady = metric(summary, "rust-spanish6l-q8", "rss_steady_mb", "max")
     api_rss_max = max(
         (
             data["metrics"]["api_rss_mb"]["max"]
@@ -539,12 +541,18 @@ def main(argv: list[str] | None = None) -> int:
             "",
             f"- Pico RSS worker Castilian 24L Q8_0: `{fmt(q8_peak, 2)} MB` "
             f"(objetivo ≤ 2048 MB): `{'cumple' if q8_ok else 'no cumple'}`.",
-            f"- Pico RSS perfil eco Spanish 6L Q8_0: `{fmt(eco_peak, 2)} MB` "
-            f"(objetivo ≤ 600 MB): `{'cumple' if eco_ok else 'no cumple'}`.",
+            f"- Pico RSS perfil eco Spanish 6L Q8_0 (`VmHWM`): `{fmt(eco_peak, 2)} MB` "
+            f"(objetivo ≤ 600 MB): `{'cumple' if eco_ok else 'no cumple'}`; RSS estable "
+            f"máximo en `spanish-6l` (`VmRSS`): `{fmt(eco_steady, 2)} MB`.",
             f"- RSS máximo del proceso API/arnés: `{fmt(api_rss_max, 2)} MB` "
             f"(objetivo < 200 MB): `{'cumple' if api_ok else 'no cumple'}`.",
             f"- `MemAvailable` mínimo muestreado: `{fmt(mem_available_min, 2)} MB` "
             f"(suelo ≥ 1024 MB): `{'cumple' if mem_ok else 'no cumple'}`.",
+            "",
+            "Nota `M1-AC-11`: el umbral de `600 MB` no se modifica. El `VmHWM` de "
+            f"`{fmt(eco_peak, 2)} MB` incluye el pico transitorio de cuantización al arranque "
+            f"del worker; el RSS estable medido en `spanish-6l` es `{fmt(eco_steady, 2)} MB`. "
+            "El criterio se reporta honestamente con el `VmHWM` tal como exige el protocolo.",
             "",
         ]
     )
@@ -651,6 +659,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     lines.append("")
 
+    methodology = quality.get("methodology", {})
     lines.extend(["## 5. Evaluación de calidad automática y acústica", ""])
     lines.extend(
         [
@@ -664,23 +673,34 @@ def main(argv: list[str] | None = None) -> int:
             f"{quality['asr'].get('cache_hits')}; no disponibles="
             f"{quality['asr'].get('asr_unavailable_samples')}.",
             f"- **Salvedad:** {quality['asr'].get('caveat')}",
+            f"- **Métrica principal no circular (`orthographic`):** "
+            f"{methodology.get('orthographic')}",
+            f"- **Métrica complementaria simétrica (`spoken_canonical`):** "
+            f"{methodology.get('spoken_canonical')} "
+            f"(normalizer `{methodology.get('spoken_canonical_normalizer_version')}`).",
+            f"- **Diagnóstico legado (`asymmetric_vs_spoken_ref`):** "
+            f"{methodology.get('asymmetric_vs_spoken_ref')}",
+            f"- **Trazabilidad de normalizer:** {methodology.get('normalizer_version_note')}",
             "",
-            "### 5.1. WER/CER auxiliares por sistema",
+            "### 5.1. WER/CER auxiliares por sistema (métricas limpias)",
             "",
         ]
     )
     wer_rows: list[list[str]] = []
     for system, data in sorted(quality["systems"].items()):
+        orth = data.get("orthographic", {})
+        canonical = data.get("spoken_canonical", {})
         wer_rows.append(
             [
                 f"`{system}`",
                 str(data.get("n_ok")),
-                fmt(data.get("corpus_wer"), 4),
-                fmt(data.get("corpus_cer"), 4),
-                fmt(data.get("macro_wer"), 4),
-                fmt(data.get("macro_cer"), 4),
-                fmt(data.get("median_wer"), 4),
-                fmt(data.get("exact_match_rate"), 4),
+                fmt(orth.get("corpus_wer"), 4),
+                fmt(orth.get("corpus_cer"), 4),
+                fmt(orth.get("macro_wer"), 4),
+                fmt(canonical.get("corpus_wer"), 4),
+                fmt(canonical.get("corpus_cer"), 4),
+                fmt(canonical.get("median_wer"), 4),
+                fmt(canonical.get("exact_match_rate"), 4),
             ]
         )
     lines.extend(
@@ -688,12 +708,13 @@ def main(argv: list[str] | None = None) -> int:
             [
                 "Sistema",
                 "n",
-                "WER corpus",
-                "CER corpus",
-                "WER macro",
-                "CER macro",
-                "WER mediana",
-                "tasa coincidencia exacta",
+                "WER corpus ortográfica",
+                "CER corpus ortográfica",
+                "WER macro ortográfica",
+                "WER corpus canónica",
+                "CER corpus canónica",
+                "WER mediana canónica",
+                "coincidencia exacta canónica",
             ],
             wer_rows,
         )
@@ -701,8 +722,44 @@ def main(argv: list[str] | None = None) -> int:
     lines.append("")
     lines.append(
         "Detección: minúsculas, NFD sin tildes, puntuación a espacios y colapso de espacios; "
-        "WER sobre tokens y CER sobre caracteres sin espacios. Los resultados por clip completos "
-        "están en `quality_summary.json` → `samples`."
+        "WER sobre tokens y CER sobre caracteres sin espacios. `orthographic` compara la "
+        "transcripción frente a `raw_text` sin usar `text_norm` en el scoring; "
+        "`spoken_canonical` normaliza ambos lados con `normalize_spanish` y el diccionario "
+        "configurable. El diagnóstico asimétrico legado se conserva en "
+        "`quality_summary.json` → `systems.<sistema>.asymmetric_vs_spoken_ref` y "
+        "`samples.<i>.metrics.asymmetric_vs_spoken_ref`."
+    )
+    lines.append("")
+
+    legacy_rows: list[list[str]] = []
+    for system, data in sorted(quality["systems"].items()):
+        legacy = data.get("asymmetric_vs_spoken_ref", {})
+        legacy_rows.append(
+            [
+                f"`{system}`",
+                str(data.get("n_ok")),
+                fmt(legacy.get("corpus_wer"), 4),
+                fmt(legacy.get("corpus_cer"), 4),
+                fmt(legacy.get("macro_wer"), 4),
+            ]
+        )
+    lines.extend(
+        [
+            "#### Diagnóstico legado asimétrico (no usado para aceptación)",
+            "",
+        ]
+    )
+    lines.extend(
+        table(
+            [
+                "Sistema",
+                "n",
+                "WER corpus legado",
+                "CER corpus legado",
+                "WER macro legado",
+            ],
+            legacy_rows,
+        )
     )
     lines.append("")
 
@@ -717,15 +774,20 @@ def main(argv: list[str] | None = None) -> int:
             continue
         lines.extend([f"#### WER/CER por frase — `{system}`", ""])
         rows: list[list[str]] = []
-        for phrase_id, stats in sorted(data.get("per_phrase", {}).items()):
+        orth_per_phrase = data.get("orthographic", {}).get("per_phrase", {})
+        canonical_per_phrase = data.get("spoken_canonical", {}).get("per_phrase", {})
+        for phrase_id in sorted(set(orth_per_phrase) | set(canonical_per_phrase)):
+            orth_stats = orth_per_phrase.get(phrase_id, {})
+            canonical_stats = canonical_per_phrase.get(phrase_id, {})
             rows.append(
                 [
                     f"`{phrase_id}`",
-                    str(stats.get("n")),
-                    fmt(stats.get("wer"), 4),
-                    fmt(stats.get("cer"), 4),
-                    fmt(stats.get("mean_wer"), 4),
-                    fmt(stats.get("exact_match_rate"), 4),
+                    str(orth_stats.get("n", canonical_stats.get("n"))),
+                    fmt(orth_stats.get("wer"), 4),
+                    fmt(orth_stats.get("cer"), 4),
+                    fmt(canonical_stats.get("wer"), 4),
+                    fmt(canonical_stats.get("cer"), 4),
+                    fmt(canonical_stats.get("exact_match_rate"), 4),
                 ]
             )
         lines.extend(
@@ -733,10 +795,11 @@ def main(argv: list[str] | None = None) -> int:
                 [
                     "Frase",
                     "n",
-                    "WER corpus frase",
-                    "CER corpus frase",
-                    "WER medio",
-                    "coincidencia exacta",
+                    "WER corpus ortográfica",
+                    "CER corpus ortográfica",
+                    "WER corpus canónica",
+                    "CER corpus canónica",
+                    "coincidencia exacta canónica",
                 ],
                 rows,
             )
@@ -753,48 +816,63 @@ def main(argv: list[str] | None = None) -> int:
                 "",
                 f"- `system_a={comparison['system_a']}`, `system_b={comparison['system_b']}`. "
                 f"{comparison['delta_definition']}.",
-                f"- Diferencia pareada por frase WER: media "
-                f"`{fmt(comparison['phrase_level']['wer'].get('mean_delta'), 4)}` "
-                f"IC95 `{fmt_ci(comparison['phrase_level']['wer'].get('ci95'), 4)}` "
-                f"(n={comparison['phrase_level']['wer'].get('n_pairs')}).",
-                f"- Diferencia pareada por frase CER: media "
-                f"`{fmt(comparison['phrase_level']['cer'].get('mean_delta'), 4)}` "
-                f"IC95 `{fmt_ci(comparison['phrase_level']['cer'].get('ci95'), 4)}`.",
-                f"- Diferencia a nivel de muestra WER: media "
-                f"`{fmt(comparison['sample_level']['wer'].get('mean_delta'), 4)}` "
-                f"IC95 `{fmt_ci(comparison['sample_level']['wer'].get('ci95'), 4)}` "
-                f"(n={comparison['sample_level']['wer'].get('n_pairs')}).",
                 "",
             ]
         )
-        rows: list[list[str]] = []
-        for item in comparison["per_phrase"]:
-            rows.append(
+        metrics = comparison.get("metrics", {})
+        for metric_name, metric_label in (
+            ("orthographic", "ortográfica no circular"),
+            ("spoken_canonical", "canónica simétrica hablada"),
+        ):
+            detail = metrics.get(metric_name)
+            if not detail:
+                continue
+            lines.extend(
                 [
-                    f"`{item['phrase_id']}`",
-                    fmt(item["wer_a"], 4),
-                    fmt(item["wer_b"], 4),
-                    fmt(item["delta_wer_a_minus_b"], 4),
-                    fmt(item["cer_a"], 4),
-                    fmt(item["cer_b"], 4),
-                    fmt(item["delta_cer_a_minus_b"], 4),
+                    f"**Métrica {metric_label} (`{metric_name}`).**",
+                    "",
+                    f"- Diferencia pareada por frase WER: media "
+                    f"`{fmt(detail['phrase_level']['wer'].get('mean_delta'), 4)}` "
+                    f"IC95 `{fmt_ci(detail['phrase_level']['wer'].get('ci95'), 4)}` "
+                    f"(n={detail['phrase_level']['wer'].get('n_pairs')}).",
+                    f"- Diferencia pareada por frase CER: media "
+                    f"`{fmt(detail['phrase_level']['cer'].get('mean_delta'), 4)}` "
+                    f"IC95 `{fmt_ci(detail['phrase_level']['cer'].get('ci95'), 4)}`.",
+                    f"- Diferencia a nivel de muestra WER: media "
+                    f"`{fmt(detail['sample_level']['wer'].get('mean_delta'), 4)}` "
+                    f"IC95 `{fmt_ci(detail['sample_level']['wer'].get('ci95'), 4)}` "
+                    f"(n={detail['sample_level']['wer'].get('n_pairs')}).",
+                    "",
                 ]
             )
-        lines.extend(
-            table(
-                [
-                    "Frase",
-                    "WER a",
-                    "WER b",
-                    "ΔWER (a−b)",
-                    "CER a",
-                    "CER b",
-                    "ΔCER (a−b)",
-                ],
-                rows,
+            rows: list[list[str]] = []
+            for item in detail["per_phrase"]:
+                rows.append(
+                    [
+                        f"`{item['phrase_id']}`",
+                        fmt(item["wer_a"], 4),
+                        fmt(item["wer_b"], 4),
+                        fmt(item["delta_wer_a_minus_b"], 4),
+                        fmt(item["cer_a"], 4),
+                        fmt(item["cer_b"], 4),
+                        fmt(item["delta_cer_a_minus_b"], 4),
+                    ]
+                )
+            lines.extend(
+                table(
+                    [
+                        "Frase",
+                        "WER a",
+                        "WER b",
+                        "ΔWER (a−b)",
+                        "CER a",
+                        "CER b",
+                        "ΔCER (a−b)",
+                    ],
+                    rows,
+                )
             )
-        )
-        lines.append("")
+            lines.append("")
 
     _comparison_section("text_norm_off_vs_on", "5.2. `text_norm` OFF vs ON (Q-005)")
     _comparison_section("q8_vs_fp32", "5.3. Castilian 24L Q8_0 vs FP32 (Directiva #4)")
@@ -802,8 +880,33 @@ def main(argv: list[str] | None = None) -> int:
         "spanish6l_vs_castilian24l_q8", "5.4. Spanish 6L Q8_0 vs Castilian 24L Q8_0"
     )
 
+    legacy_text_cmp = quality["comparisons"].get("text_norm_off_vs_on", {}).get("metrics", {})
+    legacy_detail = legacy_text_cmp.get("asymmetric_vs_spoken_ref", {})
+    legacy_p02 = next(
+        (item for item in legacy_detail.get("per_phrase", []) if item["phrase_id"] == "P02_S_TECH"),
+        None,
+    )
+    legacy_p02_text = (
+        f"OFF `{fmt(legacy_p02['wer_a'], 4)}` → ON `{fmt(legacy_p02['wer_b'], 4)}`"
+        if legacy_p02
+        else "no disponible"
+    )
+    lines.extend(
+        [
+            "### 5.5. Diagnóstico legado asimétrico vs `spoken_reference`",
+            "",
+            "La cifra antigua comparaba la salida ortográfica con ITN del ASR (p. ej. "
+            "`HTTP`, `422`, `0,35`, `99,5%`) contra la `spoken_reference` expandida, lo "
+            "que penalizaba artificialmente a `text_norm ON`; se conserva solo como "
+            "diagnóstico de transparencia con el run anterior y no se usa para "
+            "`M1-AC-06`. En `P02_S_TECH` fue WER asimétrico "
+            f"{legacy_p02_text}.",
+            "",
+        ]
+    )
+
     acoustic = quality.get("objective_audio_quality", {})
-    lines.extend(["### 5.5. Diagnóstico acústico objetivo Q8_0 vs FP32", ""])
+    lines.extend(["### 5.6. Diagnóstico acústico objetivo Q8_0 vs FP32", ""])
     acoustic_rows: list[list[str]] = []
     for item in acoustic.get("per_phrase", []):
         acoustic_rows.append(
@@ -883,10 +986,16 @@ def main(argv: list[str] | None = None) -> int:
             f"(en `{quality['listening_pack'].get('sheet_path')}`).",
             f"- `spoken_reference` normalizada coincide con el normalizador en "
             f"`{norm.get('spoken_reference_matches_normalizer')}/"
-            f"{norm.get('phrases_count')}` frases del corpus; normalizer "
+            f"{norm.get('phrases_count')}` frases del corpus; normalizer del run "
             f"`{norm.get('version')}`; diccionario configurable "
             f"`{norm.get('custom_dictionary_path')}` "
             f"(`{norm.get('custom_dictionary_sha256')}`).",
+            f"- **Nota de trazabilidad:** los WAV de `M1-E01` se generaron con el "
+            f"normalizer `{norm.get('version')}`; la regla de rutas POSIX "
+            f"(`/datos/Voxforge` → `barra datos barra vóxforch`) se incorporó en "
+            f"`{methodology.get('spoken_canonical_normalizer_version')}` después del run, "
+            "sin regenerar los WAV ni alterar `results.jsonl`, `warmups.jsonl` ni "
+            "`fingerprint.json`.",
             "",
         ]
     )
@@ -899,25 +1008,33 @@ def main(argv: list[str] | None = None) -> int:
         .get("ttfa_s", {})
         .get("p50")
     )
-    p02_comparison = next(
-        (
-            item
-            for item in quality["comparisons"].get("text_norm_off_vs_on", {}).get("per_phrase", [])
-            if item["phrase_id"] == "P02_S_TECH"
-        ),
-        None,
-    )
-    p02_on = p02_comparison["wer_b"] if p02_comparison else None
-    p02_off = p02_comparison["wer_a"] if p02_comparison else None
-    p02_relative_reduction = (
-        (p02_off - p02_on) / p02_off if p02_off and p02_on is not None else None
-    )
-    ac06_met = bool(
-        p02_on is not None
-        and (
-            p02_on <= 0.30 or (p02_relative_reduction is not None and p02_relative_reduction >= 0.5)
+
+    def _p02_metric(metric_name: str) -> dict[str, Any]:
+        detail = (
+            quality["comparisons"]
+            .get("text_norm_off_vs_on", {})
+            .get("metrics", {})
+            .get(metric_name, {})
         )
-    )
+        item = next(
+            (entry for entry in detail.get("per_phrase", []) if entry["phrase_id"] == "P02_S_TECH"),
+            None,
+        )
+        off = item["wer_a"] if item else None
+        on = item["wer_b"] if item else None
+        reduction = (off - on) / off if off and on is not None else None
+        met = bool(
+            off is not None
+            and on is not None
+            and on <= 0.30
+            and reduction is not None
+            and reduction >= 0.5
+        )
+        return {"off": off, "on": on, "reduction": reduction, "met": met}
+
+    p02_orth = _p02_metric("orthographic")
+    p02_canonical = _p02_metric("spoken_canonical")
+    ac06_met = bool(p02_orth["met"] and p02_canonical["met"])
     imports_ok = bool(verification.get("imports", {}).get("ok"))
     artifacts_ok = bool(
         all(
@@ -1024,9 +1141,15 @@ def main(argv: list[str] | None = None) -> int:
         [
             "M1-AC-06",
             "Mejora medible en `S_TECH` con ASR auxiliar",
-            f"P02 WER OFF={fmt(p02_off, 4)}, ON={fmt(p02_on, 4)}, reducción relativa="
-            f"{fmt(p02_relative_reduction, 3)}; objetivo ≤0,30 o reducción ≥50 %: "
-            f"{'sí' if ac06_met else 'no'}; confirmación humana pendiente (AC-10)",
+            "P02 WER ortográfica OFF="
+            f"{fmt(p02_orth['off'], 4)}, ON={fmt(p02_orth['on'], 4)}, reducción="
+            f"{fmt(p02_orth['reduction'], 3)} (≤0,30 y ≥50 %: "
+            f"{'sí' if p02_orth['met'] else 'no'}); P02 WER canónica OFF="
+            f"{fmt(p02_canonical['off'], 4)}, ON={fmt(p02_canonical['on'], 4)}, reducción="
+            f"{fmt(p02_canonical['reduction'], 3)} (≤0,30 y ≥50 %: "
+            f"{'sí' if p02_canonical['met'] else 'no'}); "
+            f"objetivo auxiliar={'sí' if ac06_met else 'no'}; "
+            "confirmación humana pendiente (AC-10)",
             (
                 "verde_automático (auxiliar; confirmación humana pendiente)"
                 if ac06_met
@@ -1072,9 +1195,10 @@ def main(argv: list[str] | None = None) -> int:
         [
             "M1-AC-11",
             "Presupuesto de recursos: RSS 24L ≤2 GB, 6L ≤600 MB, API <200 MB, MemAvailable ≥1 GiB",
-            f"peak 24L Q8={fmt(q8_peak, 1)} MB; peak 6L Q8={fmt(eco_peak, 1)} MB; "
-            f"API RSS máx={fmt(api_rss_max, 1)} MB; MemAvailable mín="
-            f"{fmt(mem_available_min, 1)} MB",
+            f"peak 24L Q8={fmt(q8_peak, 1)} MB; peak 6L Q8 (VmHWM)="
+            f"{fmt(eco_peak, 1)} MB; RSS estable 6L="
+            f"{fmt(eco_steady, 1)} MB; API RSS máx={fmt(api_rss_max, 1)} MB; "
+            f"MemAvailable mín={fmt(mem_available_min, 1)} MB; umbral 600 MB sin cambios",
             "verde_automático" if ac11_ok else "no cumple (documentar)",
         ],
         [
@@ -1091,10 +1215,12 @@ def main(argv: list[str] | None = None) -> int:
 
     ci_crosses_zero: list[str] = []
     for name, comparison in quality.get("comparisons", {}).items():
-        for metric_name in ("wer", "cer"):
-            ci = comparison.get("phrase_level", {}).get(metric_name, {}).get("ci95")
-            if ci and ci[0] <= 0 <= ci[1]:
-                ci_crosses_zero.append(f"{name}.{metric_name}")
+        for scoring_metric in ("orthographic", "spoken_canonical"):
+            detail = comparison.get("metrics", {}).get(scoring_metric, {})
+            for error_metric in ("wer", "cer"):
+                ci = detail.get("phrase_level", {}).get(error_metric, {}).get("ci95")
+                if ci and ci[0] <= 0 <= ci[1]:
+                    ci_crosses_zero.append(f"{name}.{scoring_metric}.{error_metric}")
     lines.extend(
         [
             "## 8. Límites, anomalías y trabajo pendiente",
@@ -1124,20 +1250,41 @@ def main(argv: list[str] | None = None) -> int:
             f"`{verification.get('orphan_processes_after_run')}`.",
             (
                 f"- `M1-AC-11` no cumple el presupuesto del perfil eco Spanish 6L Q8_0: "
-                f"`{fmt(eco_peak, 2)} MB` > 600 MB (24L Q8_0={fmt(q8_peak, 2)} MB; "
-                f"API={fmt(api_rss_max, 2)} MB). Se documenta sin ocultar; no se cambia "
-                "el umbral."
+                f"`VmHWM = {fmt(eco_peak, 2)} MB` > 600 MB (pico de cuantización al "
+                f"arranque; RSS estable máximo en `spanish-6l` = "
+                f"`{fmt(eco_steady, 2)} MB`; 24L Q8_0={fmt(q8_peak, 2)} MB; "
+                f"API={fmt(api_rss_max, 2)} MB). Se documenta sin ocultar; el umbral "
+                "de 600 MB no se modifica."
                 if not ac11_ok
                 else "- `M1-AC-11` cumple los umbrales medidos del presupuesto de recursos."
             ),
             (
-                f"- `M1-AC-06` no alcanza el objetivo auxiliar en `P02_S_TECH`: "
-                f"WER OFF={fmt(p02_off, 4)} → ON={fmt(p02_on, 4)} sin reducir a ≤0,30; "
-                "se documenta y requiere revisar `text_norm`/causa ASR y escucha humana."
+                f"- `M1-AC-06` no alcanza el objetivo auxiliar en `P02_S_TECH`: WER "
+                f"ortográfica OFF={fmt(p02_orth['off'], 4)} → ON={fmt(p02_orth['on'], 4)} "
+                f"(reducción={fmt(p02_orth['reduction'], 3)}), canónica OFF="
+                f"{fmt(p02_canonical['off'], 4)} → ON={fmt(p02_canonical['on'], 4)} "
+                f"(reducción={fmt(p02_canonical['reduction'], 3)}); se documenta y "
+                "requiere revisar `text_norm`/causa ASR y escucha humana."
                 if not ac06_met
-                else "- `M1-AC-06` cumple el objetivo auxiliar en `P02_S_TECH`; confirmación "
-                "humana pendiente."
+                else f"- `M1-AC-06` cumple el umbral auxiliar en `P02_S_TECH` tanto en "
+                f"métrica ortográfica no circular (OFF={fmt(p02_orth['off'], 4)} → "
+                f"ON={fmt(p02_orth['on'], 4)}, reducción="
+                f"{fmt(p02_orth['reduction'], 3)}) como en canónica simétrica "
+                f"(OFF={fmt(p02_canonical['off'], 4)} → "
+                f"ON={fmt(p02_canonical['on'], 4)}, reducción="
+                f"{fmt(p02_canonical['reduction'], 3)}); confirmación humana pendiente "
+                "(`M1-AC-10`)."
             ),
+            "- Regla de rutas POSIX (normalizer "
+            f"`{methodology.get('spoken_canonical_normalizer_version')}`: "
+            "`/datos/Voxforge` → `barra datos barra vóxforch`) incorporada después de "
+            "`M1-E01`, cuyos WAV se generaron con el normalizer "
+            f"`{norm.get('version')}`; no se regeneraron WAV, `results.jsonl`, "
+            "`warmups.jsonl` ni `fingerprint.json`.",
+            "- Metodología de scoring de `M1-E01`: la métrica principal es `orthographic` "
+            "(transcripción vs `raw_text`, no circular); la complementaria es "
+            "`spoken_canonical` (normalización simétrica de ambos lados); la cifra antigua "
+            "`asymmetric_vs_spoken_ref` queda solo como diagnóstico legado.",
             "- La salida JSON del `fingerprint.json` redacta cualquier UUID con forma UUID y "
             "en particular `root=UUID=<REDACTED>` en `kernel_cmdline`.",
             "- Nota de trazabilidad del run: "

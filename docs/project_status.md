@@ -13,9 +13,16 @@ desacoplado, adaptador Rust, API/CLI y tests unitarios/de contrato **completados
 en verde**; pendiente de revisión/auditoría. **M1-T2:** tests de integración reales,
 corpus de 12 frases, benchmark reproducible `M1-E01` (`run_id`
 `2026-12-18T13-43-40Z`), evaluación auxiliar Voxmancer/acústica y pack de escucha
-ciega **ejecutados**; `M1-AC-10` queda `pendiente_escucha_humana`, la auditoría
-independiente `M1-T3` está pendiente y **M1 sigue abierto y no aprobado** (ver
-[3.3](#33-m1-t2--integración-real-benchmark-y-evaluación-2026-12-18)).
+ciega **ejecutados**. **M1-T3a:** correcciones de seguridad (SSRF por `Host`,
+fail-closed fuera de loopback, `trust_env=False`), integridad de artefactos
+(coplas sin hardlink, descarga solo HTTPS con límite), `text_norm` 0.1.1 (enteros
+`≥ 10^9` sin excepción y rutas POSIX) y metodología de scoring no circular/simétrica
+**aplicadas**; `quality_summary.json` y `m1_report.md` regenerados desde la caché ASR
+de 212 transcripciones sin alterar WAV, `results.jsonl`, `warmups.jsonl` ni
+`fingerprint.json`. `M1-AC-10` queda `pendiente_escucha_humana`, la auditoría
+independiente de Gemini 4 Carbon (`M1-T3`) está pendiente y **M1 sigue abierto y no
+aprobado** (ver [3.3](#33-m1-t2--integración-real-benchmark-y-evaluación-2026-12-18)
+y [3.4](#34-m1-t3a--correcciones-de-seguridad-robustez-text_norm-y-scoring-2026-12-18)).
 
 **Rama de trabajo activa:** `m1/cpu-prototype` (creada desde el estado final aceptado
 de `m0/research-architecture`). `main` intacto en
@@ -248,6 +255,87 @@ Anomalías y límites observados (no ocultados):
   `voice_state_time_s` en `warm` es `null` (`not_separated_in_serve`); RAPL no
   legible sin `sudo` → `energy_j = null`, `energy_reason = "no_permission"`.
 
+### 3.4. M1-T3a — correcciones de seguridad, robustez, `text_norm` y scoring (2026-12-18)
+
+Estado: **correcciones aplicadas y puertas locales en verde; M1 sigue ABIERTO,
+pendiente de auditoría independiente de Gemini 4 Carbon (`M1-T3`) y de escucha
+humana (`M1-AC-10`).** No se re-ejecutó el benchmark de 23 minutos ni se alteraron
+`results.jsonl`, `warmups.jsonl`, `fingerprint.json`, los WAV de `M1-E01` ni la hoja
+ciega `human_listening_sheet.md` (`pendiente_escucha_humana`, 18 muestras ciegas
+intactas). No se inventaron puntuaciones humanas ni se modificó el umbral de
+`600 MB` de `M1-AC-11`.
+
+Correcciones aplicadas:
+
+- **SSRF por cabecera `Host` (HIGH):** `src/voxforge/api/app.py` ya no usa
+  `request.base_url`/`Host` para `voice_url_base`; deriva siempre
+  `http://127.0.0.1:<puerto>` desde el puerto del servidor en scope cuando el host
+  ligado es loopback o `cfg.port` en caso contrario. Defensa en profundidad en
+  `src/voxforge/engines/rust_pocket.py`: `validate_internal_voice_url` exige
+  `http`, hostname loopback (`127.0.0.1`/`localhost`/`::1`), path exacto
+  `/internal/voices/<archivo>.safetensors` sin `..` ni barras extra y rechaza
+  query/fragment/credenciales con `ValidationError(code="invalid_voice_url",
+  param="voice")`.
+- **Fail-closed fuera de loopback y proxies (MEDIUM):** `voxforge serve` rechaza
+  `--host 0.0.0.0` o `VOXFORGE_HOST` no loopback con error claro en `stderr` y
+  código de salida `2` (no hay autenticación en M1). Todos los
+  `httpx.AsyncClient` internos del adaptador Rust usan `trust_env=False` para que
+  `HTTP_PROXY`/`HTTPS_PROXY`/`ALL_PROXY` no intercepten el tráfico loopback.
+- **Integridad de artefactos (MEDIUM):** `_copy_verified` usa siempre
+  `shutil.copyfile` (sin `os.link`) para no compartir inodos con cachés
+  `/tmp/voxforge-m0-probe` o `~/.cache/huggingface`; `_download_to_temp` exige
+  `https://` y corta descargas que superen `size_bytes` del manifiesto.
+- **`text_norm` 0.1.1 (HIGH/MEDIUM):** `number_to_words` lee dígito a dígito en
+  español los enteros `≥ 1_000_000_000` en vez de lanzar `ValueError`, por lo que
+  `/api/v1/text/normalize` con un número de 12 dígitos devuelve `200`; nueva regla
+  `paths` convierte rutas POSIX absolutas (`/datos/Voxforge` →
+  `barra datos barra vóxforch`) sin afectar fechas (`18/12/2026`), unidades
+  (`km/h`) ni URLs; `NORMALIZER_VERSION = "0.1.1"`. La regla de rutas se incorporó
+  **después** de `M1-E01` (WAVs generados con `0.1`) y queda trazada así en el
+  informe; los golden tests y el diccionario por defecto incluyen `Voxforge`.
+- **Metodología de scoring (HIGH):** `tools/bench/score_m1.py` calcula dos métricas
+  limpias con Bootstrap IC95 (seed `20261218`) para cada muestra, sistema y
+  comparación pareada: `orthographic` (principal no circular, transcripción frente
+  a `raw_text` sin usar `text_norm`) y `spoken_canonical` (complementaria
+  simétrica, `normalize_spanish` con diccionario configurable en ambos lados). La
+  cifra antigua `asymmetric_vs_spoken_ref` se conserva solo como diagnóstico legado
+  documentado en el JSON/informe. `tools/bench/report_m1.py` muestra ambas métricas
+  y evalúa `M1-AC-06` con ellas.
+- **Tests nuevos:** cabecera `Host: evil.attacker.com:9999` con voz no por defecto
+  (el `voice_url` recibido por el motor sigue siendo loopback), rechazo de
+  `voice_url` externas/traversal, `trust_env=False` con proxies inválidos, CLI
+  `serve --host 0.0.0.0` → rc `2`, inodo distinto frente a caché y rechazo de
+  descargas no HTTPS/sobre-tamaño, enteros `≥ 10^9` (incluida API HTTP), rutas
+  POSIX y no regresión de fechas/unidades.
+
+Resultados regenerados de calidad (mismas 212 muestras/transcripciones de
+`M1-E01`, `quality_summary.json` regenerado):
+
+| Medida | Valor medido (JSON) |
+|---|---|
+| `P02_S_TECH` WER ortográfica OFF → ON | `0.740000` → `0.160000` (reducción `0.784`, cumple ≤0,30 y ≥50 %) |
+| `P02_S_TECH` WER canónica simétrica OFF → ON | `0.800000` → `0.147369` (reducción `0.816`, cumple ≤0,30 y ≥50 %) |
+| `P02_S_TECH` WER asimétrica legada OFF → ON | `0.815789` → `0.784211` (solo diagnóstico, no usada para aceptación) |
+| `text_norm` OFF vs ON (7 frases) ΔWER ortográfica | `0.303398` IC95 `[0.157899, 0.445306]`; ΔCER `0.458072` IC95 `[0.209111, 0.751132]` |
+| `text_norm` OFF vs ON (7 frases) ΔWER canónica | `0.445694` IC95 `[0.235775, 0.634207]`; ΔCER `0.378011` IC95 `[0.179542, 0.550503]` |
+| Q8_0 vs FP32 (6 frases) ΔWER ortográfica / canónica | `0.005325` IC95 `[0.001190, 0.010122]` / `0.007255` IC95 `[0.001852, 0.014230]` |
+| Q8_0 vs FP32 (6 frases) ΔCER ortográfica / canónica | `0.003410` IC95 `[-0.003226, 0.010023]` / `0.005964` IC95 `[0.001871, 0.010181]` |
+| `M1-AC-11` eco Spanish 6L Q8_0 | `VmHWM` `631.32 MB` (pico de cuantización al arranque) frente a RSS estable máximo `506.00 MB`; umbral `600 MB` sin cambios, criterio reportado honestamente como no cumplido con `VmHWM` |
+| `M1-AC-10` | `pendiente_escucha_humana` (18 muestras ciegas y hoja intactas; sin puntuaciones inventadas) |
+| Estado M1 | **ABIERTO**; pendiente auditoría independiente Gemini 4 Carbon (`M1-T3`) y aprobación |
+
+Verificación local M1-T3a (2026-12-18):
+- `uv run pytest -m "not integration" -q`: **205 passed**.
+- `uv run pytest -m integration -v`: **8 passed** (worker Rust real, WAV/PCM,
+  streaming, cancelación, offline; 58,90 s).
+- `uv run ruff check src tests tools`: **All checks passed**.
+- `uv run ruff format --check src tests tools`: **40 files already formatted**.
+- `uv run mypy src/voxforge`: **Success: no issues found in 21 source files**.
+- JSON válidos: **7/7** (`docs/benchmarks/m1/**/*.json` y
+  `deploy/models/manifests/*.json`).
+- Anti-fugas: **0** UUID raíz, **0** binarios/WAVs en `git ls-files` (81 ficheros
+  rastreados), `main` intacto en `a78f45546a4b4b4df2e49ad0c9cc976af7d09c87`.
+
 ## 4. Resumen cuantitativo de las sondas M0
 
 Son **sondas desechables** (`n = 1` por config/frase, 2 frases, un host), no
@@ -363,15 +451,18 @@ propietario el 2026-12-18. Ver detalle completo en
 2. **M1-T2 (`m1/cpu-prototype`, DeepSeek V4 Flash):** **ejecutado** (2026-12-18):
    tests de integración reales, benchmark `M1-E01` (`2026-12-18T13-43-40Z`),
    evaluación auxiliar y pack ciego generados; ver [3.3](#33-m1-t2--integración-real-benchmark-y-evaluación-2026-12-18).
-   Queda pendiente la escucha humana (`M1-AC-10`) y la auditoría independiente `M1-T3`.
-   Anomalías abiertas para revisión: `M1-AC-06` objetivo auxiliar no alcanzado en
-   `P02_S_TECH`, `M1-AC-11` perfil eco 6L excede 600 MB (631,32 MB), y revisión de
-   `text_norm`/ASR para `S_TECH`.
-3. **Escucha humana nativa (`M1-AC-10`):** completar
+3. **M1-T3a (correcciones previas a auditoría):** **aplicadas** (2026-12-18);
+   seguridad SSRF/fail-closed/proxies, integridad de artefactos, `text_norm` 0.1.1 y
+   scoring `orthographic`/`spoken_canonical` regenerado desde caché ASR; ver
+   [3.4](#34-m1-t3a--correcciones-de-seguridad-robustez-text_norm-y-scoring-2026-12-18).
+   `M1-AC-06` cumple ahora el umbral auxiliar en `P02_S_TECH` (pendiente de
+   confirmación humana); `M1-AC-11` sigue reportando honestamente `VmHWM` `631.32 MB`
+   frente a `506.00 MB` RSS estable sin cambiar el umbral de 600 MB.
+4. **Escucha humana nativa (`M1-AC-10`):** completar
    [`docs/benchmarks/m1/human_listening_sheet.md`](benchmarks/m1/human_listening_sheet.md)
    escuchando `artifacts/m1/listening_pack/SAMPLE_01.wav`..`SAMPLE_18.wav` sin leer
    `artifacts/m1/listening_pack/blind_key.json` hasta terminar.
-4. **M1-T3 / M1-T4:** auditoría independiente de M1 por Gemini 4 Carbon
+5. **M1-T3 / M1-T4:** auditoría independiente de M1 por Gemini 4 Carbon
    (`thought_level: "medium"` para revisión documental o según riesgo), remediación si
    aplica y revisión final de Neon. M1 no se cierra hasta completar `M1-AC-01..12`
    verificados, escucha humana y auditoría/aprobación.

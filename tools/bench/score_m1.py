@@ -18,6 +18,7 @@ from typing import Any
 from m1_common import (
     BOOTSTRAP_RESAMPLES,
     BOOTSTRAP_SEED,
+    CUSTOM_DICTIONARY_PATH,
     EXPERIMENT_ID,
     PHRASES_PATH,
     ROOT,
@@ -27,6 +28,10 @@ from m1_common import (
     wer_cer,
     write_json,
 )
+
+from voxforge.text_norm import NORMALIZER_VERSION, load_dictionary, normalize_spanish
+
+METRIC_NAMES = ("orthographic", "spoken_canonical", "asymmetric_vs_spoken_ref")
 
 READ_ONLY_CRISPASR = Path("/home/ai/voxmancer-validation/engines/crispasr-linux-x86_64/crispasr")
 READ_ONLY_ASR_MODEL = Path(
@@ -174,10 +179,18 @@ def _phrase_system_table(
     ]
 
 
-def _summarize_system_samples(samples: list[dict[str, Any]]) -> dict[str, Any]:
+def _summary_metric(sample: dict[str, Any], metric_name: str, field: str) -> Any:
+    return sample["metrics"][metric_name][field]
+
+
+def _summarize_system_samples(
+    samples: list[dict[str, Any]],
+    metric_name: str = "orthographic",
+) -> dict[str, Any]:
     ok = [sample for sample in samples if sample.get("status") == "ok"]
     if not ok:
         return {
+            "metric": metric_name,
             "n_samples": len(samples),
             "n_ok": 0,
             "corpus_wer": None,
@@ -186,41 +199,77 @@ def _summarize_system_samples(samples: list[dict[str, Any]]) -> dict[str, Any]:
             "macro_cer": None,
             "per_phrase": {},
         }
-    wer_edits = sum(int(sample["wer_edits"]) for sample in ok)
-    ref_words = sum(int(sample["reference_words"]) for sample in ok)
-    cer_edits = sum(int(sample["cer_edits"]) for sample in ok)
-    ref_chars = sum(int(sample["reference_chars"]) for sample in ok)
+    wer_edits = sum(int(_summary_metric(sample, metric_name, "wer_edits")) for sample in ok)
+    ref_words = sum(int(_summary_metric(sample, metric_name, "reference_words")) for sample in ok)
+    cer_edits = sum(int(_summary_metric(sample, metric_name, "cer_edits")) for sample in ok)
+    ref_chars = sum(int(_summary_metric(sample, metric_name, "reference_chars")) for sample in ok)
     per_phrase: dict[str, Any] = {}
     for phrase_id in sorted({sample["phrase_id"] for sample in ok}):
         group = [sample for sample in ok if sample["phrase_id"] == phrase_id]
-        phrase_wer_edits = sum(int(sample["wer_edits"]) for sample in group)
-        phrase_ref_words = sum(int(sample["reference_words"]) for sample in group)
-        phrase_cer_edits = sum(int(sample["cer_edits"]) for sample in group)
-        phrase_ref_chars = sum(int(sample["reference_chars"]) for sample in group)
+        phrase_wer_edits = sum(
+            int(_summary_metric(sample, metric_name, "wer_edits")) for sample in group
+        )
+        phrase_ref_words = sum(
+            int(_summary_metric(sample, metric_name, "reference_words")) for sample in group
+        )
+        phrase_cer_edits = sum(
+            int(_summary_metric(sample, metric_name, "cer_edits")) for sample in group
+        )
+        phrase_ref_chars = sum(
+            int(_summary_metric(sample, metric_name, "reference_chars")) for sample in group
+        )
         per_phrase[phrase_id] = {
             "n": len(group),
             "wer": round(phrase_wer_edits / max(1, phrase_ref_words), 6),
             "cer": round(phrase_cer_edits / max(1, phrase_ref_chars), 6),
             "exact_match_rate": round(
-                sum(1 for sample in group if sample["exact_normalized_match"]) / len(group),
+                sum(
+                    1
+                    for sample in group
+                    if _summary_metric(sample, metric_name, "exact_normalized_match")
+                )
+                / len(group),
                 6,
             ),
-            "mean_wer": round(sum(float(sample["wer"]) for sample in group) / len(group), 6),
-            "mean_cer": round(sum(float(sample["cer"]) for sample in group) / len(group), 6),
+            "mean_wer": round(
+                sum(float(_summary_metric(sample, metric_name, "wer")) for sample in group)
+                / len(group),
+                6,
+            ),
+            "mean_cer": round(
+                sum(float(_summary_metric(sample, metric_name, "cer")) for sample in group)
+                / len(group),
+                6,
+            ),
         }
-    macro_wer = sum(float(sample["wer"]) for sample in ok) / len(ok)
-    macro_cer = sum(float(sample["cer"]) for sample in ok) / len(ok)
+    macro_wer = sum(float(_summary_metric(sample, metric_name, "wer")) for sample in ok) / len(ok)
+    macro_cer = sum(float(_summary_metric(sample, metric_name, "cer")) for sample in ok) / len(ok)
     return {
+        "metric": metric_name,
         "n_samples": len(samples),
         "n_ok": len(ok),
         "corpus_wer": round(wer_edits / max(1, ref_words), 6),
         "corpus_cer": round(cer_edits / max(1, ref_chars), 6),
         "macro_wer": round(macro_wer, 6),
         "macro_cer": round(macro_cer, 6),
-        "median_wer": round(sorted(float(sample["wer"]) for sample in ok)[len(ok) // 2], 6),
-        "median_cer": round(sorted(float(sample["cer"]) for sample in ok)[len(ok) // 2], 6),
+        "median_wer": round(
+            sorted(float(_summary_metric(sample, metric_name, "wer")) for sample in ok)[
+                len(ok) // 2
+            ],
+            6,
+        ),
+        "median_cer": round(
+            sorted(float(_summary_metric(sample, metric_name, "cer")) for sample in ok)[
+                len(ok) // 2
+            ],
+            6,
+        ),
         "exact_match_rate": round(
-            sum(1 for sample in ok if sample["exact_normalized_match"]) / len(ok), 6
+            sum(
+                1 for sample in ok if _summary_metric(sample, metric_name, "exact_normalized_match")
+            )
+            / len(ok),
+            6,
         ),
         "per_phrase": per_phrase,
     }
@@ -234,6 +283,7 @@ def _paired_comparison(
     system_b: str,
     label: str,
     delta_definition: str,
+    metric_name: str,
 ) -> dict[str, Any]:
     per_phrase: list[dict[str, Any]] = []
     diffs_wer: list[float] = []
@@ -245,10 +295,18 @@ def _paired_comparison(
         rows_b = _phrase_system_table(samples, system_b, phrase_id)
         if not rows_a or not rows_b:
             continue
-        mean_wer_a = sum(float(row["wer"]) for row in rows_a) / len(rows_a)
-        mean_wer_b = sum(float(row["wer"]) for row in rows_b) / len(rows_b)
-        mean_cer_a = sum(float(row["cer"]) for row in rows_a) / len(rows_a)
-        mean_cer_b = sum(float(row["cer"]) for row in rows_b) / len(rows_b)
+        mean_wer_a = sum(float(_summary_metric(row, metric_name, "wer")) for row in rows_a) / len(
+            rows_a
+        )
+        mean_wer_b = sum(float(_summary_metric(row, metric_name, "wer")) for row in rows_b) / len(
+            rows_b
+        )
+        mean_cer_a = sum(float(_summary_metric(row, metric_name, "cer")) for row in rows_a) / len(
+            rows_a
+        )
+        mean_cer_b = sum(float(_summary_metric(row, metric_name, "cer")) for row in rows_b) / len(
+            rows_b
+        )
         # delta_definition describes a - b.
         diff_wer = mean_wer_a - mean_wer_b
         diff_cer = mean_cer_a - mean_cer_b
@@ -271,12 +329,15 @@ def _paired_comparison(
         by_repeat_b = {row["repeat_index"]: row for row in rows_b}
         for repeat_index in sorted(set(by_repeat_a) & set(by_repeat_b)):
             sample_diffs_wer.append(
-                float(by_repeat_a[repeat_index]["wer"]) - float(by_repeat_b[repeat_index]["wer"])
+                float(_summary_metric(by_repeat_a[repeat_index], metric_name, "wer"))
+                - float(_summary_metric(by_repeat_b[repeat_index], metric_name, "wer"))
             )
             sample_diffs_cer.append(
-                float(by_repeat_a[repeat_index]["cer"]) - float(by_repeat_b[repeat_index]["cer"])
+                float(_summary_metric(by_repeat_a[repeat_index], metric_name, "cer"))
+                - float(_summary_metric(by_repeat_b[repeat_index], metric_name, "cer"))
             )
     return {
+        "metric": metric_name,
         "label": label,
         "system_a": system_a,
         "system_b": system_b,
@@ -296,6 +357,42 @@ def _paired_comparison(
             ),
         },
     }
+
+
+def _paired_comparison_all_metrics(
+    samples: list[dict[str, Any]],
+    *,
+    phrase_ids: list[str],
+    system_a: str,
+    system_b: str,
+    label: str,
+    delta_definition: str,
+) -> dict[str, Any]:
+    result: dict[str, Any] = {
+        "label": label,
+        "system_a": system_a,
+        "system_b": system_b,
+        "delta_definition": delta_definition,
+        "phrases": phrase_ids,
+        "metrics": {},
+    }
+    for metric_name in METRIC_NAMES:
+        detail = _paired_comparison(
+            samples,
+            phrase_ids=phrase_ids,
+            system_a=system_a,
+            system_b=system_b,
+            label=label,
+            delta_definition=delta_definition,
+            metric_name=metric_name,
+        )
+        result["metrics"][metric_name] = {
+            "metric": metric_name,
+            "per_phrase": detail["per_phrase"],
+            "phrase_level": detail["phrase_level"],
+            "sample_level": detail["sample_level"],
+        }
+    return result
 
 
 def _acoustic_comparison(
@@ -665,6 +762,16 @@ def main(argv: list[str] | None = None) -> int:
     results = load_jsonl(run_dir / "results.jsonl")
     phrases_list = json.loads(PHRASES_PATH.read_text(encoding="utf-8"))
     phrases = {item["id"]: item for item in phrases_list}
+    dictionary = load_dictionary(CUSTOM_DICTIONARY_PATH)
+    fingerprint_path = run_dir / "fingerprint.json"
+    run_normalizer_version = None
+    if fingerprint_path.exists():
+        with contextlib.suppress(json.JSONDecodeError, OSError):
+            fingerprint_payload = json.loads(fingerprint_path.read_text(encoding="utf-8"))
+            if isinstance(fingerprint_payload, dict):
+                run_normalizer_version = fingerprint_payload.get("tools", {}).get(
+                    "normalizer_version"
+                )
     artifact_dir = artifacts_root / run_id
     asr_work_dir = artifact_dir / "asr"
     asr_cache_path = artifact_dir / "asr_cache.json"
@@ -710,7 +817,19 @@ def main(argv: list[str] | None = None) -> int:
             asr_runs += 1
         phrase = phrases[row["phrase_id"]]
         transcript = asr.get("transcript") or ""
-        metrics = wer_cer(phrase["spoken_reference"], transcript)
+        orthographic_metrics = wer_cer(phrase["raw_text"], transcript)
+        canonical_reference = normalize_spanish(
+            phrase["raw_text"], dictionary=dictionary
+        ).normalized_text
+        canonical_hypothesis = (
+            normalize_spanish(transcript, dictionary=dictionary).normalized_text
+            if transcript
+            else ""
+        )
+        spoken_canonical_metrics = wer_cer(canonical_reference, canonical_hypothesis)
+        spoken_canonical_metrics["canonical_reference"] = canonical_reference
+        spoken_canonical_metrics["canonical_hypothesis"] = canonical_hypothesis
+        asymmetric_metrics = wer_cer(phrase["spoken_reference"], transcript)
         sample: dict[str, Any] = {
             "system": row["system"],
             "status": row.get("status"),
@@ -729,7 +848,12 @@ def main(argv: list[str] | None = None) -> int:
             "asr_reason": asr.get("reason"),
             "asr_elapsed_s": asr.get("elapsed_s"),
             "reference": phrase["spoken_reference"],
-            **metrics,
+            "raw_text_reference": phrase["raw_text"],
+            "metrics": {
+                "orthographic": orthographic_metrics,
+                "spoken_canonical": spoken_canonical_metrics,
+                "asymmetric_vs_spoken_ref": asymmetric_metrics,
+            },
         }
         if (
             row.get("system")
@@ -755,19 +879,29 @@ def main(argv: list[str] | None = None) -> int:
             and sample.get("run_kind") == "warm"
             and not sample.get("reference_only")
         ]
+
+        def _pack_system(summary_samples: list[dict[str, Any]]) -> dict[str, Any]:
+            packed: dict[str, Any] = {
+                "n_samples": len(summary_samples),
+                "n_ok": sum(1 for sample in summary_samples if sample.get("status") == "ok"),
+            }
+            for metric_name in METRIC_NAMES:
+                packed[metric_name] = _summarize_system_samples(summary_samples, metric_name)
+            return packed
+
         if system_samples:
-            systems_quality[system] = _summarize_system_samples(system_samples)
+            systems_quality[system] = _pack_system(system_samples)
         elif system == "python-castilian24l-fp32-aux":
             ref_samples = [
                 sample
                 for sample in evaluated_samples
                 if sample["system"] == system and sample.get("reference_only")
             ]
-            systems_quality[system] = _summarize_system_samples(ref_samples)
+            systems_quality[system] = _pack_system(ref_samples)
             systems_quality[system]["reference_only"] = True
 
     comparisons = {
-        "text_norm_off_vs_on": _paired_comparison(
+        "text_norm_off_vs_on": _paired_comparison_all_metrics(
             evaluated_samples,
             phrase_ids=[
                 "P01_S_CAST",
@@ -786,7 +920,7 @@ def main(argv: list[str] | None = None) -> int:
                 "text_norm ON reduces WER/CER"
             ),
         ),
-        "q8_vs_fp32": _paired_comparison(
+        "q8_vs_fp32": _paired_comparison_all_metrics(
             evaluated_samples,
             phrase_ids=[
                 "P01_S_CAST",
@@ -804,7 +938,7 @@ def main(argv: list[str] | None = None) -> int:
                 "higher WER/CER than FP32"
             ),
         ),
-        "spanish6l_vs_castilian24l_q8": _paired_comparison(
+        "spanish6l_vs_castilian24l_q8": _paired_comparison_all_metrics(
             evaluated_samples,
             phrase_ids=[
                 "P01_S_CAST",
@@ -865,8 +999,10 @@ def main(argv: list[str] | None = None) -> int:
             "read_only_sources": True,
             "normalization": (
                 "lowercase + NFD accent stripping + punctuation -> spaces + whitespace "
-                "collapse; WER over whitespace tokens, CER over characters without spaces"
+                "collapse applied after each metric's reference/hypothesis alignment; "
+                "WER over whitespace tokens, CER over characters without spaces"
             ),
+            "scoring_metrics": list(METRIC_NAMES),
             "caveat": (
                 "Auxiliary ASR only; never replaces human listening and cannot verify "
                 "Castilian /θ/ vs /s/ distinction."
@@ -876,6 +1012,36 @@ def main(argv: list[str] | None = None) -> int:
             "cache_hits": cache_hits,
             "asr_unavailable_samples": sum(
                 1 for sample in evaluated_samples if not sample.get("asr_available")
+            ),
+        },
+        "methodology": {
+            "orthographic": (
+                "Primary non-circular metric: CrispASR transcript vs corpus raw_text, both "
+                "in orthographic space (numbers/acronyms preserved); text_norm is not used "
+                "in this scoring path."
+            ),
+            "spoken_canonical": (
+                "Complementary symmetric metric: normalize_spanish(..., dictionary=custom "
+                "dictionary) applied to BOTH raw_text and transcript before WER/CER, "
+                "resolving spoken/orthographic equivalences such as 21 <-> veintiún or "
+                "99,5% <-> noventa y nueve coma cinco por ciento."
+            ),
+            "asymmetric_vs_spoken_ref": (
+                "Legacy diagnostic retained only for transparency with the previous M1-E01 "
+                "scoring: raw transcript vs expanded spoken_reference; it penalised "
+                "orthographic ITN output from CrispASR and is not used for acceptance."
+            ),
+            "bootstrap": {
+                "seed": BOOTSTRAP_SEED,
+                "resamples": BOOTSTRAP_RESAMPLES,
+                "metric": "paired mean delta bootstrap CI95",
+            },
+            "spoken_canonical_normalizer_version": NORMALIZER_VERSION,
+            "run_normalizer_version": run_normalizer_version,
+            "normalizer_version_note": (
+                "M1-E01 WAVs were generated with normalizer 0.1; the POSIX path rule "
+                "(paths: /datos/Voxforge -> barra datos barra vóxforch) was added in 0.1.1 "
+                "after the benchmark run without regenerating WAVs, results or fingerprint."
             ),
         },
         "systems": systems_quality,

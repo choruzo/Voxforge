@@ -1,12 +1,14 @@
 # Hito M1 — Plan del prototipo CPU de síntesis castellana
 
 Estado: **EN CURSO — autorizado el 2026-12-18 (ver
-[ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md)); M1-T1 y M1-T2
-ejecutados, M1 ABIERTO y pendiente de escucha humana `M1-AC-10` y auditoría
-independiente `M1-T3`.** M0 quedó formalmente cerrado (`M0-T6 PASS`,
-`Q-001`..`Q-008` resueltas) y M1 se ejecuta en la rama `m1/cpu-prototype`. Duración
-orientativa: 5–8 jornadas efectivas (estimación, no compromiso). Ver resultados
-exactos de M1-T2 en [§11](#11-estado-de-ejecución-m1-t2-2026-12-18).
+[ADR 0004](../decisions/0004-m0-approval-and-m1-authorization.md)); M1-T1, M1-T2 y
+las correcciones M1-T3a ejecutados, M1 ABIERTO y pendiente de escucha humana
+`M1-AC-10` y auditoría independiente de Gemini 4 Carbon (`M1-T3`).** M0 quedó
+formalmente cerrado (`M0-T6 PASS`, `Q-001`..`Q-008` resueltas) y M1 se ejecuta en la
+rama `m1/cpu-prototype`. Duración orientativa: 5–8 jornadas efectivas (estimación, no
+compromiso). Ver resultados exactos de M1-T2 en
+[§11](#11-estado-de-ejecución-m1-t2-2026-12-18) y de M1-T3a en
+[§12](#12-estado-de-ejecución-m1-t3a-2026-12-18).
 
 ## 1. Objetivo
 
@@ -269,3 +271,43 @@ primer run (probe `slow-reader` con warmup para no disparar el watchdog antes de
 primer chunk y referencia Python auxiliar con 3 reps exactas). Límites: frío
 `cold_uncontrolled`; `voice_state_time_s = null` en warm (`not_separated_in_serve`);
 RAPL no legible → `energy_j = null`, `energy_reason = "no_permission"`.
+
+## 12. Estado de ejecución M1-T3a (2026-12-18)
+
+**M1 sigue ABIERTO.** M1-T3a aplica las correcciones detectadas en la revisión
+arquitectónica previa a la auditoría final de Gemini 4 Carbon, sin re-ejecutar el
+benchmark de 23 minutos ni alterar `results.jsonl`, `warmups.jsonl`,
+`fingerprint.json`, los WAV de `M1-E01` ni `human_listening_sheet.md`:
+
+- **Seguridad:** `voice_url_base` se deriva solo de loopback local
+  (`http://127.0.0.1:<puerto>`) y nunca de la cabecera `Host`; el adaptador Rust
+  valida `voice_url` con `validate_internal_voice_url` (`invalid_voice_url`);
+  `voxforge serve` falla cerrado con rc `2` si el host no es loopback; todos los
+  clientes HTTP internos usan `trust_env=False`.
+- **Integridad de artefactos:** copias siempre con `shutil.copyfile` (sin inodos
+  compartidos con cachés) y descargas solo `https` con corte al superar
+  `size_bytes`.
+- **`text_norm` 0.1.1:** enteros `≥ 10^9` leídos dígito a dígito (la API responde
+  `200` a un número de 12 dígitos) y regla `paths` para rutas POSIX
+  (`/datos/Voxforge` → `barra datos barra vóxforch`) sin romper fechas, unidades ni
+  URLs. La regla de rutas se añadió después de `M1-E01` (WAVs generados con `0.1`).
+- **Scoring:** `quality_summary.json` y `m1_report.md` regenerados desde la caché
+  ASR de 212 transcripciones con dos métricas limpias y Bootstrap IC95 (seed
+  `20261218`): `orthographic` (principal no circular, frente a `raw_text`) y
+  `spoken_canonical` (simétrica, `normalize_spanish` en ambos lados); la antigua
+  `asymmetric_vs_spoken_ref` queda como diagnóstico legado.
+- **`M1-AC-06`:** `P02_S_TECH` cumple el umbral auxiliar en ambas métricas limpias:
+  ortográfica OFF `0.740000` → ON `0.160000` (reducción `0.784`); canónica OFF
+  `0.800000` → ON `0.147369` (reducción `0.816`); confirmación humana pendiente
+  (`M1-AC-10`).
+- **`M1-AC-11`:** se mantiene el umbral `600 MB` sin cambios; el `VmHWM` del perfil
+  eco Spanish 6L Q8_0 es `631.32 MB` (pico de cuantización al arranque) frente a
+  RSS estable máximo `506.00 MB`, documentado honestamente como no cumplimiento de
+  `VmHWM`.
+- **Puertas locales M1-T3a:** `pytest -m "not integration" -q` **205 passed**;
+  `pytest -m integration -v` **8 passed**; `ruff check`/`ruff format --check`/`mypy`
+  en verde; JSON de benchmarks/manifiestos válidos (7/7); 0 UUID raíz y 0
+  binarios/WAVs en `git ls-files`; `main` intacto.
+- **Pendiente:** escucha humana `M1-AC-10` (`pendiente_escucha_humana`, 18 muestras
+  ciegas intactas) y auditoría independiente de Gemini 4 Carbon `M1-T3`; el
+  implementador no concede el cierre de M1.
